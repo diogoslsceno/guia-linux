@@ -35,4 +35,4 @@ install_jetbrains_nerd_font desktop
 sync_dotfiles "$SCRIPT_DIR/../dotfiles" false
 set_default_zsh true
 
-echo "==> [Debian/Ubuntu] Instalação concluída com sucesso! Reinicie a sessão para aplicar todas as mudanças."
+echo "==> [Debian/Ubuntu] Instalação concluída com sucesso! Execute 'exec zsh' ou reinicie a sessão para aplicar todas as mudanças."

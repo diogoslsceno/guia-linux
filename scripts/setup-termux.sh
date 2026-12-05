@@ -31,4 +31,4 @@ sync_dotfiles "$SCRIPT_DIR/../dotfiles" true
 termux-reload-settings
 set_default_zsh false
 
-echo "==> [Termux] Configuração concluída! Abra uma nova sessão para aproveitar o novo terminal."
+echo "==> [Termux] Configuração concluída! Execute 'exec zsh' ou abra uma nova sessão para aproveitar o novo terminal."

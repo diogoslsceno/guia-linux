@@ -31,4 +31,4 @@ install_jetbrains_nerd_font desktop
 sync_dotfiles "$SCRIPT_DIR/../dotfiles" false
 set_default_zsh true
 
-echo "==> [Fedora] Instalação concluída com sucesso! Reinicie a sessão para aplicar todas as mudanças."
+echo "==> [Fedora] Instalação concluída com sucesso! Execute 'exec zsh' ou reinicie a sessão para aplicar todas as mudanças."
