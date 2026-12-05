@@ -24,7 +24,7 @@ sudo pacman -Sc --noconfirm
 echo "==> Instalando dependências base, Starship e Fonte..."
 sudo pacman -S --needed --noconfirm \
     curl wget git zsh base-devel ca-certificates gnupg \
-    tar unzip python tree fastfetch btop htop gparted \
+    tar unzip python tree fastfetch btop fzf htop gparted \
     starship ttf-jetbrains-mono-nerd
 
 install_oh_my_zsh

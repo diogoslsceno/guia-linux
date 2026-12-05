@@ -1339,40 +1339,69 @@ plugins=(git sudo)
 HISTFILE="$HOME/.zsh_history"
 HISTSIZE=10000
 SAVEHIST=10000
+setopt HIST_FCNTL_LOCK
 setopt HIST_IGNORE_ALL_DUPS
 setopt HIST_FIND_NO_DUPS
 setopt HIST_IGNORE_SPACE
+setopt HIST_REDUCE_BLANKS
 setopt HIST_SAVE_NO_DUPS
 setopt SHARE_HISTORY
-setopt INC_APPEND_HISTORY
 
 ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
 if [[ -f "${ZINIT_HOME}/zinit.zsh" ]]; then
     source "${ZINIT_HOME}/zinit.zsh"
-    zinit light zdharma-continuum/fast-syntax-highlighting
-    zinit light zsh-users/zsh-autosuggestions
-    zinit light zsh-users/zsh-completions
-    zinit light zsh-users/zsh-history-substring-search
-    zinit light hlissner/zsh-autopair
-    # Opcionais (fzf-tab requer o pacote fzf instalado):
-    # zinit light Aloxaf/fzf-tab
-    # zinit light agkozak/zsh-z
-    # zinit light zdharma-continuum/history-search-multi-word
+    autoload -Uz _zinit
+    (( ${+_comps} )) && _comps[zinit]=_zinit
+
+    zinit wait lucid light-mode for \
+        zdharma-continuum/fast-syntax-highlighting \
+        zsh-users/zsh-autosuggestions \
+        zsh-users/zsh-completions \
+        zsh-users/zsh-history-substring-search \
+        hlissner/zsh-autopair \
+        agkozak/zsh-z
+
+    (( $+commands[fzf] )) && zinit wait lucid light-mode for Aloxaf/fzf-tab
 fi
 
-if command -v starship &> /dev/null; then
+if (( $+commands[starship] )); then
     eval "$(starship init zsh)"
 fi
 
 export EDITOR="nano"
-typeset -U path
-for dir in /usr/local/go/bin "$HOME/.cargo/bin" "$HOME/bin" "$HOME/.local/bin"; do
-    [[ -d "$dir" ]] && path=("$dir" $path)
-done
+export NVM_DIR="$HOME/.nvm"
+typeset -U path PATH
+() {
+    local dir
+    for dir in /usr/local/go/bin "$HOME/.cargo/bin" "$HOME/bin" "$HOME/.local/bin"; do
+        [[ -d "$dir" ]] && path=("$dir" $path)
+    done
+    if [[ -d "$NVM_DIR/versions/node" ]]; then
+        local -a nvm_bins
+        nvm_bins=("$NVM_DIR"/versions/node/*/bin(Nn))
+        (( ${#nvm_bins} )) && path=("${nvm_bins[-1]}" $path)
+    fi
+}
 export PATH
 
+# Lazy-loading para NVM e SDKMAN (mantém abertura em < 0.1s)
+if [[ -s "$NVM_DIR/nvm.sh" ]]; then
+    nvm() {
+        unset -f nvm
+        source "$NVM_DIR/nvm.sh"
+        [[ -s "$NVM_DIR/bash_completion" ]] && source "$NVM_DIR/bash_completion"
+        nvm "$@"
+    }
+fi
+
 export SDKMAN_DIR="$HOME/.sdkman"
-[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+if [[ -s "$SDKMAN_DIR/bin/sdkman-init.sh" ]]; then
+    sdk() {
+        unset -f sdk
+        source "$SDKMAN_DIR/bin/sdkman-init.sh"
+        sdk "$@"
+    }
+fi
 
 alias cp="cp -i"
 alias mv="mv -i"

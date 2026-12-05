@@ -876,23 +876,41 @@ nano ~/.zshrc
 Adicione ao final do arquivo:
 
 ```zsh
-### Plugins via Zinit
+### Histórico Resiliente
+
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=10000
+SAVEHIST=10000
+setopt HIST_FCNTL_LOCK
+setopt HIST_IGNORE_ALL_DUPS
+setopt HIST_FIND_NO_DUPS
+setopt HIST_IGNORE_SPACE
+setopt HIST_REDUCE_BLANKS
+setopt HIST_SAVE_NO_DUPS
+setopt SHARE_HISTORY
+
+### Plugins via Zinit (Turbo Mode)
 
 ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
-[[ -f "${ZINIT_HOME}/zinit.zsh" ]] && source "${ZINIT_HOME}/zinit.zsh"
-
-zinit light zdharma-continuum/fast-syntax-highlighting
-zinit light zsh-users/zsh-autosuggestions
-zinit light zsh-users/zsh-completions
-zinit light zsh-users/zsh-history-substring-search
-zinit light hlissner/zsh-autopair
+if [[ -f "${ZINIT_HOME}/zinit.zsh" ]]; then
+    source "${ZINIT_HOME}/zinit.zsh"
+    zinit wait lucid light-mode for \
+        zdharma-continuum/fast-syntax-highlighting \
+        zsh-users/zsh-autosuggestions \
+        zsh-users/zsh-completions \
+        zsh-users/zsh-history-substring-search \
+        hlissner/zsh-autopair \
+        agkozak/zsh-z
+    (( $+commands[fzf] )) && zinit wait lucid light-mode for Aloxaf/fzf-tab
+fi
 
 ### Starship Prompt
 
-eval "$(starship init zsh)"
+(( $+commands[starship] )) && eval "$(starship init zsh)"
 
 ### Variáveis e Caminhos do Termux
 
+typeset -U path PATH
 export PATH="$HOME/.local/bin:$PREFIX/bin:$PATH"
 export EDITOR="nano"
 ```

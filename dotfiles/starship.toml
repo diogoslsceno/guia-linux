@@ -74,4 +74,4 @@ format = '[[  $time ](fg:#a0a9cb bg:#1d2230)]($style)'
 # 🎨 TEMA AZUL ALTERNATIVO (Substitua as cores e o formato acima se preferir)
 # ------------------------------------------------------------------------------
 # format = """
-# [░▒▓](#021644)[   ](bg:#021644 fg:#E6ECFF)[](bg:#0A2A66 fg:#021644)$directory[](fg:#0A2A66 bg:#0F2F73)$git_branch$git_status[](fg:#0F2F73 bg:#081D4A)$rust$golang$php[](fg:#081D4A bg:#061738)$time[ ](fg:#061738)\n$character"""
+# [░▒▓](#021644)[   ](bg:#021644 fg:#E6ECFF)[](bg:#0A2A66 fg:#021644)$directory[](fg:#0A2A66 bg:#0F2F73)$git_branch$git_status[](fg:#0F2F73 bg:#081D4A)$nodejs$rust$golang$php[](fg:#081D4A bg:#061738)$time[ ](fg:#061738)\n$character"""

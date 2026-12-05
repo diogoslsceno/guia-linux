@@ -21,7 +21,7 @@ echo "==> Instalando dependências base..."
 pkg install -y \
     curl wget git zsh ca-certificates gnupg \
     tar unzip zip jq build-essential clang make \
-    tree fastfetch btop htop tmux ncdu micro cmatrix termux-tools starship
+    tree fastfetch btop fzf htop tmux ncdu micro cmatrix termux-tools starship
 
 install_oh_my_zsh
 install_zinit

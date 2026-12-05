@@ -21,7 +21,7 @@ sudo apt autoclean
 
 echo "==> Instalando dependências base..."
 BASE_PKGS=(curl wget git zsh ca-certificates gnupg tree htop gparted unzip build-essential)
-for optional_pkg in fastfetch btop software-properties-common; do
+for optional_pkg in fastfetch btop fzf software-properties-common; do
     if apt-cache show "$optional_pkg" >/dev/null 2>&1; then
         BASE_PKGS+=("$optional_pkg")
     fi

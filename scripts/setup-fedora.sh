@@ -21,7 +21,7 @@ sudo dnf clean all
 echo "==> Instalando dependências base..."
 sudo dnf install -y \
     curl wget git zsh ca-certificates gnupg2 tar unzip \
-    tree fastfetch btop htop gparted gcc gcc-c++ make python3 \
+    tree fastfetch btop fzf htop gparted gcc gcc-c++ make python3 \
     util-linux-user
 
 install_oh_my_zsh
