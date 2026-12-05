@@ -1,0 +1,1108 @@
+# ==============================================================================
+# [LEGADO] GuiaBaseDebian.txt — Anotações originais brutas do projeto
+# Arquivo mantido apenas como referência histórica (dados pessoais sanitizados).
+# Para comandos atualizados e organizados em blocos únicos, use: guias/debian.md
+# ==============================================================================
+
+GUIA ORGANIZADO - TERMINAL LINUX
+USO PARA UBUNTU - PODE NÃO FUNCIONAR PARA OUTRAS DISTROS BASEADO NO DEBIAN
+TENHA CUIDADO NA INSTALAÇÃO
+
+COMANDOS BÁSICOS
+
+pwd
+Mostra o caminho completo do diretório atual.
+
+clear
+Limpa a tela do terminal.
+
+Ctrl + L
+Atalho para limpar a tela (mesma função do clear).
+
+ls
+Lista arquivos e pastas do diretório atual.
+
+exit
+Encerra a sessão do terminal.
+
+history
+Mostra o histórico de comandos digitados.
+
+man comando
+Mostra o manual de um comando específico. Exemplo: man ls.
+
+==============================
+
+GERENCIAMENTO DE PACOTES (APT)
+
+sudo apt update
+Atualiza a lista de pacotes disponíveis.
+
+sudo apt upgrade -y
+Atualiza todos os pacotes instalados.
+
+sudo apt autoremove -y
+Remove pacotes desnecessários.
+
+sudo apt update && sudo apt full-upgrade -y && sudo apt autoremove -y && sudo apt autoclean
+Atualiza o sistema completamente em um único comando.
+
+sudo apt install nome-do-pacote -y
+Instala um pacote.
+
+sudo apt remove nome-do-pacote
+Remove um pacote instalado.
+
+sudo apt install nvidia-driver-595
+Instala automaticamente drivers recomendados.
+
+sudo reboot
+Reinicia o computador imediatamente.
+
+sudo shutdown now
+Desliga o computador imediatamente.
+
+gsettings set org.gnome.Ptyxis.Profile:/org/gnome/Ptyxis/Profiles/$(gsettings get org.gnome.Ptyxis default-profile-uuid | tr -d \')/ opacity 0.55
+
+Para 5 áreas de trabahlo:
+gsettings set org.gnome.mutter dynamic-workspaces false
+gsettings set org.gnome.desktop.wm.preferences num-workspaces 5
+
+Para verficar se estão funcionando:
+gsettings get org.gnome.mutter dynamic-workspaces
+gsettings get org.gnome.desktop.wm.preferences num-workspaces
+
+======================
+
+NAVEGAÇÃO E DIRETÓRIOS
+
+cd nome-da-pasta
+Entra em uma pasta específica.
+
+cd ..
+Volta para o diretório anterior.
+
+cd ~
+Vai para o diretório home do usuário.
+
+mkdir nome-da-pasta
+Cria uma nova pasta.
+
+mkdir -p caminho/completo
+Cria múltiplas pastas caso não existam.
+
+touch arquivo.txt
+Cria um arquivo vazio.
+
+tree
+Mostra a estrutura de diretórios em formato de árvore. Precisa instalação.
+
+mv antigo novo
+Renomeia arquivo ou pasta.
+
+mv arquivo destino/
+Move arquivo ou pasta para outro diretório.
+
+cp arquivo destino/
+Copia arquivo para outro diretório.
+
+cp -r pasta destino/
+Copia uma pasta e todo seu conteúdo.
+
+=============================
+
+EXCLUSÃO DE ARQUIVOS E PASTAS
+
+rm arquivo.txt
+Remove um arquivo.
+
+rm -r pasta
+Remove uma pasta e seu conteúdo.
+
+rm -rf pasta
+Remove pasta e conteúdo forçando a exclusão sem
+confirmação.
+
+rmdir pasta
+Remove uma pasta vazia.
+
+=================================
+
+EDIÇÃO E VISUALIZAÇÃO DE ARQUIVOS
+
+cat arquivo.txt
+Exibe o conteúdo do arquivo.
+
+nano arquivo.txt
+Abre o arquivo no editor nano.
+
+code .
+Abre o diretório atual no Visual Studio Code.
+
+code arquivo.txt
+Abre um arquivo específico no Visual Studio Code.
+
+source ~/.zshrc
+Recarrega o arquivo de configuração do ZSH.
+
+chmod +x arquivo.sh
+Adiciona permissão de execução a um arquivo.
+
+chown usuario:usuario arquivo
+Altera o proprietário de um arquivo.
+
+=============================
+
+INSTALAÇÃO DE PROGRAMAS ÚTEIS
+
+sudo apt install gnome-tweaks -y
+Instala ferramenta de personalização do
+GNOME.
+
+sudo apt install chrome-gnome-shell -y
+Instala integração de extensões
+do GNOME com navegador.
+
+sudo apt install gnome-shell-extension-manager -y
+Instala gerenciador de
+extensões do GNOME.
+
+sudo apt install neofetch -y
+sudo apt install fastfetch -y
+Instala ferramenta que mostra informações
+do sistema no terminal.
+
+sudo apt install tree -y
+Instala o comando tree.
+
+sudo apt install timeshift -y
+Serve para criar backups
+
+sudo apt install cmatrix -y
+Tema do filme Matrix no terminal
+
+sudo apt install cava -y
+Para som
+
+sudo apt install nodejs npm -y
+Instala o node
+
+sudo apt install htop -y
+sudo npm install gtop -g
+Verifica o sistema
+
+sudo apt install gparted -y
+Instala um gerenciador de disco
+
+==============================
+
+INSTALAR GEMINI CLI E ANTIGRAVITY:
+
+curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+sudo apt install -y nodejs
+
+sudo npm install -g @google/gemini-cli
+
+curl -fsSL https://antigravity.google/cli/install.sh | bash
+
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
+source ~/.zshrc
+
+node -v
+npm -v
+gemini --version
+agy --version
+
+==============================
+
+INSTALAR IDEAs
+PRESTE ATENÇÃO E LEIA ATÉ O FINAL DESSA SESSÃO:
+
+# INSTALAR IDEs E FERRAMENTAS (UBUNTU 26.04)
+
+sudo snap install --classic code
+Instala o Visual Studio Code via Snap.
+
+sudo apt install meld -y
+sudo snap install sublime-merge --classic
+
+## Atualizar sistema
+
+```bash
+sudo apt update && sudo apt upgrade -y
+```
+
+---
+
+
+# ============================================================
+# CONFIGURAÇÃO DO GIT + SSH + GITHUB NO UBUNTU 26.04
+# ============================================================
+
+# 1. Verificar a pasta SSH
+ls -la ~/.ssh
+
+
+# 2. Remover a chave SSH antiga, caso tenha sido criada
+# com o e-mail incorreto
+rm -f ~/.ssh/id_ed25519 ~/.ssh/id_ed25519.pub
+
+
+# 3. Criar uma nova chave SSH usando o e-mail correto
+# SUBSTITUA pelo e-mail associado à sua conta do GitHub
+ssh-keygen -t ed25519 -C "SEU_EMAIL_REAL"
+
+
+# Quando aparecer:
+# Enter file in which to save the key (/home/SEU_USUARIO/.ssh/id_ed25519):
+# Pressione ENTER.
+#
+# Quando aparecer:
+# Enter passphrase (empty for no passphrase):
+# Digite uma senha para a chave ou pressione ENTER para não usar senha.
+
+
+# 4. Iniciar o SSH Agent
+eval "$(ssh-agent -s)"
+
+
+# 5. Adicionar a chave ao SSH Agent
+ssh-add ~/.ssh/id_ed25519
+
+
+# 6. Verificar se a chave foi adicionada
+ssh-add -l
+
+
+# 7. Exibir a chave pública
+# COPIE A LINHA INTEIRA exibida pelo comando
+cat ~/.ssh/id_ed25519.pub
+
+
+# ============================================================
+# NO GITHUB
+# ============================================================
+#
+# Acesse:
+# GitHub → Settings → SSH and GPG keys → New SSH key
+#
+# Title:
+# Ubuntu 26.04
+#
+# Key type:
+# Authentication Key
+#
+# Key:
+# Cole o conteúdo de ~/.ssh/id_ed25519.pub
+#
+# Depois clique em:
+# Add SSH key
+
+
+# ============================================================
+# TESTAR A CONEXÃO COM O GITHUB
+# ============================================================
+
+ssh -T git@github.com
+
+
+# Resultado esperado:
+# Hi SEU_USUARIO! You've successfully authenticated,
+# but GitHub does not provide shell access.
+
+
+# ============================================================
+# CONFIGURAR NOME E E-MAIL DO GIT
+# ============================================================
+
+git config --global user.name "Seu Nome"
+git config --global user.email "SEU_EMAIL_REAL"
+
+
+# Verificar configuração
+git config --global --list
+
+
+# ============================================================
+# CONFIGURAR O REPOSITÓRIO PARA USAR SSH
+# ============================================================
+
+# Entre na pasta do seu repositório
+cd CAMINHO/DO/SEU/REPOSITORIO
+
+
+# Verificar o endereço remoto atual
+git remote -v
+
+
+# Trocar HTTPS por SSH
+# Exemplo para o seu repositório:
+git remote set-url origin git@github.com:SEU_USUARIO_GITHUB/SEU_REPOSITORIO.git
+
+
+# Conferir novamente
+git remote -v
+
+
+# Deve aparecer:
+# origin  git@github.com:SEU_USUARIO_GITHUB/SEU_REPOSITORIO.git (fetch)
+# origin  git@github.com:SEU_USUARIO_GITHUB/SEU_REPOSITORIO.git (push)
+
+
+# ============================================================
+# TESTAR O GIT
+# ============================================================
+
+git status
+
+
+# Se houver alterações para enviar:
+git add .
+git commit -m "Atualiza projeto"
+git push
+
+
+================================
+# INSTALAR DEPENDÊNCIAS BÁSICAS
+
+Essas dependências evitam erros comuns com certificados, downloads, repositórios e pacotes.
+
+```bash
+sudo apt install -y \
+curl \
+wget \
+git \
+ca-certificates \
+gnupg \
+software-properties-common \
+apt-transport-https
+```
+
+---
+
+# INSTALAR FLATPAK
+
+## Instalar Flatpak
+
+```bash
+sudo apt install flatpak -y
+```
+
+## Plugin do Flatpak para GNOME Software
+
+Melhora integração com a loja de aplicativos do Ubuntu.
+
+```bash
+sudo apt install gnome-software-plugin-flatpak -y
+```
+
+## Adicionar Flathub
+
+```bash
+sudo flatpak remote-add --if-not-exists flathub \
+https://flathub.org/repo/flathub.flatpakrepo
+```
+
+## Reiniciar sessão
+
+Após configurar o Flatpak:
+
+```bash
+sudo reboot
+```
+
+## Verificar instalação
+
+```bash
+flatpak remotes
+```
+
+---
+
+
+===================================
+# INSTALAR DOCKER E DOCKER COMPOSE
+# DOCKER:
+
+sudo apt remove $(dpkg --get-selections docker.io docker-compose docker-compose-v2 docker-doc docker-buildx podman-docker containerd runc | cut -f1)
+
+# Add Docker's official GPG key:
+sudo apt update
+sudo apt install ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+# Add the repository to Apt sources:
+sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+
+sudo apt update
+
+sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+
+docker --version
+
+=================
+# DOCKER COMPOSE:
+sudo apt-get update
+sudo apt-get install docker-compose-plugin
+
+docker compose version
+
+sudo apt-get update
+sudo apt-get install docker-compose-plugin
+
+sudo usermod -aG docker $USER
+
+docker compose version
+
+
+
+===================
+# INSTALAR DISCORD
+cd ~/Downloads
+
+wget 'https://discord.com/api/download?platform=linux&format=deb' -O discord.deb
+
+ls -lh discord.deb
+
+sudo apt install ./discord.deb
+
+which discord
+
+discord --version
+
+
+================
+# INSTALAR JAVA
+# 1. Atualizar a lista de pacotes
+sudo apt update
+
+# 2. Instalar o OpenJDK 25 completo, JDK + compilador
+sudo apt install -y openjdk-25-jdk
+
+# 3. Verificar a versão do Java
+java --version
+
+# 4. Verificar a versão do compilador Java
+javac --version
+
+# 5. Verificar qual Java está configurado como padrão
+update-alternatives --config java
+
+# 6. Verificar qual compilador Java está configurado como padrão
+update-alternatives --config javac
+
+# 7. Verificar os caminhos dos executáveis
+which java
+which javac
+
+# 8. Verificar o caminho real do Java
+readlink -f "$(which java)"
+
+
+===================
+#INSTALAR ANACONDA
+
+# 1. Atualizar o sistema
+sudo apt update
+sudo apt upgrade -y
+
+# 2. Instalar dependências necessárias
+sudo apt install -y curl wget bzip2 ca-certificates
+
+# 3. Ir para Downloads
+cd ~/Downloads
+
+# 4. Baixar o instalador do Anaconda 2026.07-1
+wget https://repo.anaconda.com/archive/Anaconda3-2026.07-1-Linux-x86_64.sh
+
+# 5. Executar o instalador
+bash Anaconda3-2026.07-1-Linux-x86_64.sh
+
+# Durante a instalação:
+# Aceitar a licença: yes
+# Local de instalação: pressionar Enter
+# Inicializar o shell: yes
+
+# 6. Inicializar o Conda especificamente para Zsh
+~/anaconda3/bin/conda init zsh
+
+# 7. Aplicar as alterações do Zsh
+source ~/.zshrc
+
+# 8. Não ativar o ambiente base automaticamente
+conda config --set auto_activate_base false
+
+# 9. Remover a configuração do Conda que foi adicionada ao Bash
+~/anaconda3/bin/conda init --reverse bash
+
+# 10. Desativar o ambiente base da sessão atual
+conda deactivate
+
+# 11. Verificar a instalação
+conda --version
+conda info --base
+
+# 12. Confirmar o shell em execução
+echo $SHELL
+ps -p $$ -o comm=
+
+===============================================
+# INSTALAR VS CODE (RECOMENDADO: .DEB OFICIAL)
+
+Flatpak funciona, mas a versão `.deb` costuma integrar melhor com terminal, extensões, Docker, permissões e ferramentas do sistema.
+
+## Baixar e instalar automaticamente
+
+```bash
+cd ~/Downloads
+
+wget -O code.deb \
+"https://code.visualstudio.com/sha/download?build=stable&os=linux-deb-x64"
+
+sudo apt install ./code.deb -y
+```
+
+## Verificar instalação
+
+```bash
+code --version
+```
+
+---
+
+
+===========================================
+# INSTALAR JETBRAINS TOOLBOX (RECOMENDADO)
+
+Para Ubuntu, o Toolbox é a forma mais estável de gerenciar IDEs JetBrains.
+
+Vantagens:
+
+* Atualizações automáticas
+* Gerenciamento centralizado
+* Melhor integração com SDKs
+* Menos problemas com Docker
+* Menos conflitos com permissões
+* Melhor suporte para Android e C/C++
+
+## Baixar JetBrains Toolbox
+
+```bash
+cd ~/Downloads
+
+wget https://download.jetbrains.com/toolbox/jetbrains-toolbox-2.8.0.51918.tar.gz
+```
+
+## Extrair
+
+```bash
+tar -xzf jetbrains-toolbox-*.tar.gz
+```
+
+## Entrar na pasta
+
+```bash
+cd jetbrains-toolbox-*/
+```
+
+## Executar instalador
+
+```bash
+./jetbrains-toolbox
+```
+
+Após abrir o Toolbox, instale:
+
+* IntelliJ IDEA Community
+* PyCharm Community
+* CLion
+* PhpStorm
+
+---
+
+# INSTALAR ANDROID STUDIO (RECOMENDADO: OFICIAL)
+
+Evita problemas com SDK, Gradle, Emulator, ADB e virtualização.
+
+## Baixar
+
+```bash
+cd ~/Downloads
+
+wget -O android-studio.tar.gz \
+https://redirector.gvt1.com/edgedl/android/studio/install/current/android-studio-*.tar.gz
+```
+
+## Criar pasta de instalação
+
+```bash
+sudo mkdir -p /opt/android-studio
+```
+
+## Extrair
+
+```bash
+sudo tar -xzf android-studio.tar.gz \
+-C /opt/android-studio \
+--strip-components=1
+```
+
+## Criar atalho global
+
+```bash
+sudo ln -s /opt/android-studio/bin/studio /usr/local/bin/android-studio
+```
+
+## Abrir Android Studio
+
+```bash
+android-studio
+```
+
+Na primeira inicialização:
+
+* Instale Android SDK
+* Android SDK Command-line Tools
+* Android Emulator
+* Android SDK Platform Tools
+
+---
+
+# OPÇÃO ALTERNATIVA: USAR FLATPAK
+
+Se quiser padronização ou um ambiente mais isolado, pode usar Flatpak.
+
+## JetBrains
+
+```bash
+flatpak install flathub com.jetbrains.IntelliJ-IDEA-Community -y
+flatpak install flathub com.jetbrains.PyCharm-Community -y
+flatpak install flathub com.jetbrains.CLion -y
+flatpak install flathub com.jetbrains.PhpStorm -y
+```
+
+## Android Studio
+
+```bash
+flatpak install flathub com.google.AndroidStudio -y
+```
+
+## VS Code
+
+```bash
+flatpak install flathub com.visualstudio.code -y
+```
+
+---
+
+# PERMISSÕES FLATPAK
+
+Necessário apenas se estiver usando IDEs via Flatpak.
+
+## VS Code
+
+```bash
+flatpak override --user --filesystem=host com.visualstudio.code
+flatpak override --user --device=all com.visualstudio.code
+```
+
+## Android Studio
+
+```bash
+flatpak override --user --filesystem=host com.google.AndroidStudio
+flatpak override --user --device=all com.google.AndroidStudio
+```
+
+## IDEs JetBrains
+
+```bash
+flatpak override --user --filesystem=host com.jetbrains.IntelliJ-IDEA-Community
+flatpak override --user --filesystem=host com.jetbrains.PyCharm-Community
+flatpak override --user --filesystem=host com.jetbrains.CLion
+flatpak override --user --filesystem=host com.jetbrains.PhpStorm
+
+flatpak override --user --device=all com.jetbrains.IntelliJ-IDEA-Community
+flatpak override --user --device=all com.jetbrains.PyCharm-Community
+flatpak override --user --device=all com.jetbrains.CLion
+flatpak override --user --device=all com.jetbrains.PhpStorm
+```
+
+---
+
+# COMANDOS ÚTEIS
+
+## Ver apps Flatpak instalados
+
+```bash
+flatpak list
+```
+
+## Atualizar apps Flatpak
+
+```bash
+flatpak update -y
+```
+
+## Remover app Flatpak
+
+Exemplo:
+
+```bash
+flatpak uninstall com.jetbrains.IntelliJ-IDEA-Community
+```
+
+---
+
+# RECOMENDAÇÃO FINAL
+
+Para uma máquina de desenvolvimento Ubuntu, especialmente Android, Java, C/C++ e backend:
+
+**Melhor combinação prática:**
+
+* VS Code via `.deb`
+* Android Studio oficial
+* IDEs JetBrains via Toolbox
+* Flatpak apenas para apps secundários
+
+Isso costuma gerar menos atrito com:
+
+* SDKs
+* JDK
+* Docker
+* ADB
+* Emuladores Android
+* Toolchains nativas
+* Permissões do sistema
+
+
+=======================================================
+Nova Instalação do ZSH + Oh My ZSH + Zinit + Starship
+1. Instalar o ZSH
+sudo apt-get install zsh -y
+Verifique a instalação:
+zsh --version
+Defina o ZSH como shell padrão:
+chsh -s $(which zsh)
+
+2. Instalar o Curl
+sudo apt-get install curl -y
+Verifique a instalação:
+curl --version
+
+3. Instalar o Git
+sudo add-apt-repository ppa:git-core/ppa
+sudo apt update
+sudo apt-get install git -y
+Verifique a instalação:
+git --version
+
+4. Instalar o Oh My ZSH
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+Abra o arquivo de configuração do ZSH:
+nano ~/.zshrc
+Recarregue as configurações:
+source ~/.zshrc
+
+5. Instalar Plugins do Oh My ZSH
+zsh-syntax-highlighting
+git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
+zsh-autosuggestions
+git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
+
+6. Instalar o Zinit
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/zdharma-continuum/zinit/HEAD/scripts/install.sh)"
+
+7. Instalar o Starship Prompt
+curl -sS https://starship.rs/install.sh | sh
+Verifique a instalação:
+starship --version
+
+8. Configurar o ZSH
+Abra novamente o arquivo:
+nano ~/.zshrc
+Cole o conteúdo abaixo ao final do arquivo:
+
+### Fim do trecho de instalação do Zinit
+
+
+zinit light zdharma-continuum/fast-syntax-highlighting
+zinit light zsh-users/zsh-autosuggestions
+zinit light zsh-users/zsh-completions
+zinit light zsh-users/zsh-history-substring-search
+zinit light hlissner/zsh-autopair
+zinit light Aloxaf/fzf-tab
+zinit light agkozak/zsh-z
+zinit light zdharma-continuum/history-search-multi-word
+
+### Starship Prompt
+eval "$(starship init zsh)"
+
+### SDKMAN
+export SDKMAN_DIR="$HOME/.sdkman"
+[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+
+
+Salve o arquivo:
+    1. Pressione Ctrl + O
+    2. Pressione Enter
+    3. Pressione Ctrl + X
+Recarregue as configurações:
+source ~/.zshrc
+
+Instalar Nerd Fonts (Opcional)
+Esta etapa é opcional e serve para melhorar a aparência do terminal, especialmente ao utilizar temas e ícones.
+1. Baixar e instalar a fonte
+mkdir -p ~/.local/share/fonts
+cd ~/.local/share/fonts
+
+wget https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip
+
+unzip JetBrainsMono.zip
+
+fc-cache -fv
+
+2. Selecionar a fonte no terminal
+Abra as configurações do seu terminal e selecione:
+JetBrainsMono Nerd Font
+
+3. Criar a configuração do Starship
+Crie a pasta de configuração caso ela não exista:
+mkdir -p ~/.config
+Abra o arquivo de configuração:
+nano ~/.config/starship.toml
+ou
+code ~/.config/starship.toml
+
+
+====================================
+
+INSTALAÇÃO DO ZSH E OH MY ZSH
+
+sudo apt-get install zsh -y
+
+zsh --version
+
+chsh -s $(which zsh)
+
+sudo apt-get install curl -y
+
+curl --version
+
+sudo add-apt-repository ppa:git-core/ppa ; sudo apt update ; sudo apt-get install git -y
+
+git --version
+
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+
+nano . ~/.zshrc
+
+source ~/.zshrc
+
+git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
+
+git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
+
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/zdharma-continuum/zinit/HEAD/scripts/install.sh)"
+
+curl -sS https://starship.rs/install.sh | sh
+
+starship --version
+
+nano ~/.zshrc
+
+Colar no final do código nano ou code:
+
+
+### Fim do trecho de instalação do Zinit
+
+zinit light zdharma-continuum/fast-syntax-highlighting
+zinit light zsh-users/zsh-autosuggestions
+zinit light zsh-users/zsh-completions
+zinit light zsh-users/zsh-history-substring-search
+zinit light hlissner/zsh-autopair
+zinit light Aloxaf/fzf-tab
+zinit light agkozak/zsh-z
+zinit light zdharma-continuum/history-search-multi-word
+
+### Starship Prompt
+eval "$(starship init zsh)"
+
+### SDKMAN
+export SDKMAN_DIR="$HOME/.sdkman"
+[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+
+
+De ctrl + O, dê enter e dê ctrl + X
+E cole no terminal:
+
+source ~/.zshrc
+
+==================
+
+INSTALAR NERD FONTS
+Isso é para caso você decida personalizar ainda mais o terminal, não obrigátorio:
+
+mkdir -p ~/.local/share/fonts
+cd ~/.local/share/fonts
+wget https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip
+unzip JetBrainsMono.zip
+fc-cache -fv
+
+Nas configurações do terminal e selecione nas Preferências:
+JetBrainsMono Nerd Font
+
+Crie a pasta config se não existir:
+mkdir -p ~/.config
+
+Agora abra:
+nano ~/.config/starship.toml
+ou
+code ~/.config/starship.toml
+
+
+===============================
+
+Cole o Original:
+
+format = """
+[░▒▓](#a3aed2)\
+[  ](bg:#a3aed2 fg:#090c0c)\
+[](bg:#769ff0 fg:#a3aed2)\
+$directory\
+[](fg:#769ff0 bg:#394260)\
+$git_branch\
+$git_status\
+[](fg:#394260 bg:#212736)\
+$nodejs\
+$rust\
+$golang\
+$php\
+[](fg:#212736 bg:#1d2230)\
+$time\
+[ ](fg:#1d2230)\
+\n$character"""
+
+[directory]
+style = "fg:#e3e5e5 bg:#769ff0"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = " "
+"Pictures" = " "
+
+[git_branch]
+symbol = ""
+style = "bg:#394260"
+format = '[[ $symbol $branch ](fg:#769ff0 bg:#394260)]($style)'
+
+[git_status]
+style = "bg:#394260"
+format = '[[($all_status$ahead_behind )](fg:#769ff0 bg:#394260)]($style)'
+
+[nodejs]
+symbol = ""
+style = "bg:#212736"
+format = '[[ $symbol ($version) ](fg:#769ff0 bg:#212736)]($style)'
+
+[rust]
+symbol = ""
+style = "bg:#212736"
+format = '[[ $symbol ($version) ](fg:#769ff0 bg:#212736)]($style)'
+
+[golang]
+symbol = ""
+style = "bg:#212736"
+format = '[[ $symbol ($version) ](fg:#769ff0 bg:#212736)]($style)'
+
+[php]
+symbol = ""
+style = "bg:#212736"
+format = '[[ $symbol ($version) ](fg:#769ff0 bg:#212736)]($style)'
+
+[time]
+disabled = false
+time_format = "%R" # Hour:Minute Format
+style = "bg:#1d2230"
+format = '[[  $time ](fg:#a0a9cb bg:#1d2230)]($style)'
+
+
+
+=============================================================================
+Ou peça para que o chat troques as cores do toml, como essa azul triangular:
+
+format = """
+[░▒▓](#021644)\
+[   ](bg:#021644 fg:#E6ECFF)\
+[](bg:#0A2A66 fg:#021644)\
+$directory\
+[](fg:#0A2A66 bg:#0F2F73)\
+$git_branch\
+$git_status\
+[](fg:#0F2F73 bg:#081D4A)\
+$rust\
+$golang\
+$php\
+[](fg:#081D4A bg:#061738)\
+$time\
+[ ](fg:#061738)\
+\n$character"""
+
+[directory]
+style = "fg:#E6ECFF bg:#0A2A66"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = " "
+"Pictures" = " "
+
+[git_branch]
+symbol = ""
+style = "bg:#0F2F73"
+format = '[[ $symbol $branch ](fg:#8FB3FF bg:#0F2F73)]($style)'
+
+[git_status]
+style = "bg:#0F2F73"
+format = '[[($all_status$ahead_behind )](fg:#8FB3FF bg:#0F2F73)]($style)'
+
+[nodejs]
+symbol = ""
+style = "bg:#081D4A"
+format = '[[ $symbol ($version) ](fg:#8FB3FF bg:#081D4A)]($style)'
+
+[rust]
+symbol = ""
+style = "bg:#081D4A"
+format = '[[ $symbol ($version) ](fg:#8FB3FF bg:#081D4A)]($style)'
+
+[golang]
+symbol = ""
+style = "bg:#081D4A"
+format = '[[ $symbol ($version) ](fg:#8FB3FF bg:#081D4A)]($style)'
+
+[php]
+symbol = ""
+style = "bg:#081D4A"
+format = '[[ $symbol ($version) ](fg:#8FB3FF bg:#081D4A)]($style)'
+
+[time]
+disabled = false
+time_format = "%R"
+style = "bg:#061738"
+format = '[[  $time ](fg:#C6D4FF bg:#061738)]($style)'

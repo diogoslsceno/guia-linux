@@ -69,29 +69,51 @@
 
 No openSUSE, o gerenciador principal de linha de comando é o **`zypper`**:
 
+Atualiza os índices dos repositórios:
+
 ```bash
-# Atualiza os índices dos repositórios
 sudo zypper refresh
+```
 
-# Atualização do sistema para openSUSE Tumbleweed (Rolling Release)
+Atualização do sistema para openSUSE Tumbleweed (Rolling Release):
+
+```bash
 sudo zypper dup -y
+```
 
-# Atualização de pacotes para openSUSE Leap
+Atualização de pacotes para openSUSE Leap:
+
+```bash
 sudo zypper update -y
+```
 
-# Instala um pacote
+Instala um pacote:
+
+```bash
 sudo zypper install -y nome-do-pacote
+```
 
-# Remove um pacote e suas dependências não utilizadas
+Remove um pacote e suas dependências não utilizadas:
+
+```bash
 sudo zypper remove -u nome-do-pacote
+```
 
-# Procura um pacote nos repositórios
+Procura um pacote nos repositórios:
+
+```bash
 zypper search nome-do-pacote
+```
 
-# Exibe informações detalhadas de um pacote
+Exibe informações detalhadas de um pacote:
+
+```bash
 zypper info nome-do-pacote
+```
 
-# Limpa o cache local de pacotes
+Limpa o cache local de pacotes:
+
+```bash
 sudo zypper clean --all
 ```
 
@@ -101,8 +123,16 @@ sudo zypper clean --all
 
 ## 2.1 🧰 Dependências básicas
 
+Atualiza os índices dos repositórios:
+
 ```bash
-sudo zypper refresh && sudo zypper install -y \
+sudo zypper refresh
+```
+
+Instala utilitários de compilação, terminal e monitoramento (incluindo `btop` no lugar do obsoleto `gtop`):
+
+```bash
+sudo zypper install -y \
     curl \
     wget \
     git \
@@ -117,70 +147,121 @@ sudo zypper refresh && sudo zypper install -y \
     tree \
     fastfetch \
     htop \
+    btop \
     gparted
 ```
 
 ## 2.2 🟢 Node.js e npm
 
+Instala Node.js e npm:
+
 ```bash
-# Instala Node.js e npm
 sudo zypper install -y nodejs npm
-
-# Verifica versões
-node -v
-npm -v
-
-# Opcional: Instala o monitor de recursos interativo de terminal gtop
-sudo npm install -g gtop
 ```
+
+Verifica a versão do Node.js:
+
+```bash
+node -v
+```
+
+Verifica a versão do npm:
+
+```bash
+npm -v
+```
+
+> Nota: Para monitoramento de sistema no terminal, utilize `btop` ou `htop` instalados na seção 2.1 (o pacote `gtop` foi descontinuado).
 
 ## 2.3 🚀 Antigravity CLI (agy)
 
 O **Antigravity CLI** (`agy`) é o assistente inteligente avançado de terminal e desenvolvimento.
 
+Instala o Antigravity CLI via HTTPS seguro:
+
 ```bash
-# Instala o Antigravity CLI
-curl -fsSL https://antigravity.google/cli/install.sh | bash
+curl --proto '=https' --tlsv1.2 -fsSL https://antigravity.google/cli/install.sh | bash
+```
 
-# Exporta binários locais para o PATH
+Garante `~/.local/bin` no `PATH` do Zsh:
+
+```bash
 echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
-source ~/.zshrc
+```
 
-# Validação
+Recarrega a configuração do Zsh:
+
+```bash
+source ~/.zshrc
+```
+
+Valida a instalação:
+
+```bash
 agy --version
 ```
 
 ## 2.4 🧑‍💻 Visual Studio Code
 
+Importa a chave GPG oficial da Microsoft:
+
 ```bash
-# Importa chave GPG da Microsoft
 sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
+```
 
-# Adiciona o repositório oficial do VS Code
+Adiciona o repositório oficial do VS Code no Zypper:
+
+```bash
 sudo zypper addrepo https://packages.microsoft.com/yumrepos/vscode vscode
+```
 
-# Atualiza repositórios e instala o Code
+Atualiza os índices de repositórios:
+
+```bash
 sudo zypper refresh
-sudo zypper install -y code
+```
 
-# Verifica versão
+Instala o Visual Studio Code:
+
+```bash
+sudo zypper install -y code
+```
+
+Verifica a versão instalada:
+
+```bash
 code --version
 ```
 
 ## 2.5 🐳 Docker Engine e Docker Compose
 
+Instala o Docker Engine e o Docker Compose v2:
+
 ```bash
-# Instala Docker e Compose v2
 sudo zypper install -y docker docker-compose docker-compose-switch
+```
 
-# Habilita e inicia o daemon do Docker
+Habilita e inicia o daemon do Docker:
+
+```bash
 sudo systemctl enable --now docker
+```
 
-# Adiciona o usuário ao grupo docker
-sudo usermod -aG docker $USER
+Adiciona seu usuário ao grupo `docker`:
 
-# Verifica versões
+```bash
+sudo usermod -aG docker "$USER"
+```
+
+Verifica a versão do Docker:
+
+```bash
 docker --version
+```
+
+Verifica a versão do Docker Compose:
+
+```bash
 docker compose version
 ```
 
@@ -188,49 +269,81 @@ docker compose version
 
 ## 2.6 🧲 qBittorrent
 
-```bash
-# Instala o qBittorrent oficial dos repositórios openSUSE
-sudo zypper install -y qbittorrent
+Instala o qBittorrent oficial dos repositórios openSUSE:
 
-# Verifica a versão
+```bash
+sudo zypper install -y qbittorrent
+```
+
+Verifica a versão instalada:
+
+```bash
 qbittorrent --version
 ```
 
 ## 2.7 📦 Flatpak & Flathub
 
+Instala o suporte a Flatpak:
+
 ```bash
-# Instala o suporte a Flatpak
 sudo zypper install -y flatpak
+```
 
-# Adiciona o repositório Flathub
+Adiciona o repositório Flathub:
+
+```bash
 sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+```
 
-# Exemplo: Instalação do Discord
+Exemplo — instala o Discord via Flathub:
+
+```bash
 flatpak install flathub com.discordapp.Discord -y
 ```
 
 ## 2.8 ☕ Java / OpenJDK
 
-```bash
-# Instala o OpenJDK 21 LTS
-sudo zypper install -y java-21-openjdk java-21-openjdk-devel
+Instala o OpenJDK 21 LTS e ferramentas de desenvolvimento:
 
-# Valida runtime e compilador
+```bash
+sudo zypper install -y java-21-openjdk java-21-openjdk-devel
+```
+
+Valida o runtime Java:
+
+```bash
 java --version
+```
+
+Valida o compilador `javac`:
+
+```bash
 javac --version
 ```
 
 ## 2.9 🔧 Git + SSH + GitHub
 
+Gera uma chave SSH Ed25519:
+
 ```bash
-# Gera chave SSH Ed25519
 ssh-keygen -t ed25519 -C "SEU_EMAIL_REAL"
+```
 
-# Inicia SSH Agent e adiciona chave
+Inicia o agente SSH na sessão atual:
+
+```bash
 eval "$(ssh-agent -s)"
-ssh-add ~/.ssh/id_ed25519
+```
 
-# Exibe a chave pública para adicionar no GitHub
+Adiciona a chave privada ao agente SSH:
+
+```bash
+ssh-add ~/.ssh/id_ed25519
+```
+
+Exibe a chave pública para copiar no GitHub:
+
+```bash
 cat ~/.ssh/id_ed25519.pub
 ```
 
@@ -249,13 +362,13 @@ sudo zypper install -y zsh
 Define como shell padrão:
 
 ```bash
-chsh -s $(which zsh)
+chsh -s "$(command -v zsh)"
 ```
 
 Instala Oh My Zsh:
 
 ```bash
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
+sh -c "$(curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
 ```
 
 ## 3.2 Zinit & Starship
@@ -281,8 +394,10 @@ git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
 Instala o Starship Prompt:
 
 ```bash
-curl -fsSL https://starship.rs/install.sh | sh -s -- -y
+curl --proto '=https' --tlsv1.2 -fsSL https://starship.rs/install.sh | sh -s -- -y
 ```
+
+> Os dotfiles completos estão em `dotfiles/.zshrc` e `dotfiles/starship.toml` na raiz deste repositório.
 
 ## 3.3 Nerd Fonts (JetBrains Mono)
 
@@ -298,16 +413,22 @@ Entra na pasta:
 cd ~/.local/share/fonts
 ```
 
-Baixa a JetBrains Mono Nerd Font:
+Baixa a JetBrains Mono Nerd Font via HTTPS seguro:
 
 ```bash
-wget https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip
+curl --proto '=https' --tlsv1.2 -fLO https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip
 ```
 
-Extrai:
+Extrai o pacote de fontes:
 
 ```bash
 unzip -o JetBrainsMono.zip
+```
+
+Remove o arquivo compactado temporário:
+
+```bash
+rm -f JetBrainsMono.zip
 ```
 
 Atualiza o cache de fontes:
@@ -322,9 +443,14 @@ fc-cache -fv
 
 O openSUSE utiliza o GRUB2 integrado com snapshots do **Btrfs** e **Snapper**. Caso deseje personalizar o tema ou as entradas do bootloader:
 
+Atualiza a configuração do GRUB usando a ferramenta nativa do openSUSE:
+
 ```bash
-# Atualizar configuração do GRUB no openSUSE
 sudo update-bootloader --refresh
-# Ou alternativamente:
-# sudo grub2-mkconfig -o /boot/grub2/grub.cfg
+```
+
+Ou, alternativamente, gera o `grub.cfg` diretamente:
+
+```bash
+sudo grub2-mkconfig -o /boot/grub2/grub.cfg
 ```

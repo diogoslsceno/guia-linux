@@ -1,0 +1,35 @@
+name: CI - Validação de Scripts e Guias
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: ShellCheck, Bash Syntax & Markdown Guides
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verificar ShellCheck e sintaxe Bash
+        run: |
+          shellcheck --version
+          shellcheck -x --source-path=SCRIPTDIR scripts/lib/common.sh scripts/install.sh scripts/setup-*.sh
+          for f in scripts/lib/common.sh scripts/install.sh scripts/setup-*.sh; do
+            bash -n "$f"
+          done
+
+      - name: Validar guias, segurança e legado
+        run: python3 tests/validate_repo.py

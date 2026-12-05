@@ -12,6 +12,9 @@ O Windows 10 e 11 vêm de fábrica com serviços de telemetria, propagandas no m
 
 ## 1.1 🚀 Script de Otimização e Debloat (Win11Debloat)
 
+> [!CAUTION]
+> **Segurança ao executar scripts remotos (`irm | iex`):** Scripts obtidos diretamente da internet rodam com privilégios de Administrador. Antes de executar qualquer script remoto, abra a URL no navegador ou inspecione o código-fonte oficial do projeto.
+
 Execute o comando abaixo no **PowerShell como Administrador** para iniciar a interface de debloat oficial do projeto Raphi:
 
 ```powershell
@@ -27,6 +30,9 @@ Execute o comando abaixo no **PowerShell como Administrador** para iniciar a int
 ---
 
 ## 1.2 ⚡ Chris Titus Tech Windows Utility (WinUtil) — Alternativa Complementar
+
+> [!CAUTION]
+> Revise o repositório e a documentação oficial antes de executar utilitários administrativos via `irm | iex`.
 
 Caso deseje instalar pacotes em massa, ajustar serviços do sistema e desativar recursos avançados de telemetria através de uma interface gráfica completa:
 
@@ -71,15 +77,27 @@ Set-ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
 
 ## 2.3 🔄 Reiniciar e Desligar via Linha de Comando
 
-```powershell
-# Reinicia o computador imediatamente
-Restart-Computer
-# Ou via comando clássico:
-shutdown /r /t 0
+Reinicia o computador imediatamente (PowerShell):
 
-# Desliga o computador imediatamente
+```powershell
+Restart-Computer
+```
+
+Ou via comando clássico (`shutdown`):
+
+```powershell
+shutdown /r /t 0
+```
+
+Desliga o computador imediatamente (PowerShell):
+
+```powershell
 Stop-Computer
-# Ou via comando clássico:
+```
+
+Ou via comando clássico (`shutdown`):
+
+```powershell
 shutdown /s /t 0
 ```
 
@@ -141,26 +159,45 @@ O **Winget** (Windows Package Manager) é a ferramenta oficial e moderna da Micr
 
 ## 4.1 🛠️ Comandos Essenciais do Winget
 
+Atualiza os índices de repositórios do Winget:
+
 ```powershell
-# Atualiza os índices de repositórios do Winget
 winget source update
+```
 
-# Pesquisa um aplicativo no repositório oficial
+Pesquisa um aplicativo no repositório oficial:
+
+```powershell
 winget search <nome-do-programa>
+```
 
-# Instala um pacote pelo seu ID exato de forma silenciosa
+Instala um pacote pelo seu ID exato de forma silenciosa:
+
+```powershell
 winget install --id <ID-do-Pacote> -e --silent --accept-package-agreements --accept-source-agreements
+```
 
-# Lista todos os programas instalados no computador
+Lista todos os programas instalados no computador:
+
+```powershell
 winget list
+```
 
-# Verifica todos os aplicativos que possuem atualizações disponíveis
+Verifica todos os aplicativos que possuem atualizações disponíveis:
+
+```powershell
 winget upgrade
+```
 
-# Atualiza todos os programas instalados automaticamente
+Atualiza todos os programas instalados automaticamente:
+
+```powershell
 winget upgrade --all --include-unknown --accept-package-agreements --accept-source-agreements
+```
 
-# Desinstala um aplicativo pelo ID
+Desinstala um aplicativo pelo ID:
+
+```powershell
 winget uninstall --id <ID-do-Pacote>
 ```
 
@@ -178,11 +215,15 @@ winget uninstall --id <ID-do-Pacote>
 
 O **Windows Terminal** e o **PowerShell 7** oferecem suporte a fontes Nerd Fonts, renderização acelerada por GPU, múltiplos painéis e abas:
 
-```powershell
-# Instala o Windows Terminal Moderno
-winget install --id Microsoft.WindowsTerminal -e
+Instala o Windows Terminal moderno:
 
-# Instala o PowerShell 7 (muito mais rápido e compatível que o Windows PowerShell 5.1 legado)
+```powershell
+winget install --id Microsoft.WindowsTerminal -e
+```
+
+Instala o PowerShell 7 (mais rápido e compatível que o Windows PowerShell 5.1 legado):
+
+```powershell
 winget install --id Microsoft.PowerShell -e
 ```
 
@@ -200,32 +241,55 @@ winget install --id Git.Git -e
 
 No Windows, o serviço do agente SSH vem desativado por padrão. Habilite-o no PowerShell como Administrador:
 
-```powershell
-# Configura o serviço ssh-agent para inicialização automática
-Get-Service -Name ssh-agent | Set-Service -StartupType Automatic
+Configura o serviço `ssh-agent` para inicialização automática:
 
-# Inicia o serviço do SSH Agent
+```powershell
+Get-Service -Name ssh-agent | Set-Service -StartupType Automatic
+```
+
+Inicia o serviço do SSH Agent:
+
+```powershell
 Start-Service ssh-agent
 ```
 
 ### 3. Gerar Chave SSH Ed25519 e Configurar GitHub
 
+Cria a chave SSH (substitua pelo seu e-mail do GitHub):
+
 ```powershell
-# Cria a chave SSH (substitua pelo seu e-mail do GitHub)
 ssh-keygen -t ed25519 -C "seu-email@exemplo.com"
+```
 
-# Adiciona a chave gerada ao SSH Agent
+Adiciona a chave privada gerada ao SSH Agent:
+
+```powershell
 ssh-add $HOME\.ssh\id_ed25519
+```
 
-# Exibe a chave pública para copiar e colar no GitHub (Settings -> SSH Keys)
+Exibe a chave pública para copiar e colar no GitHub (*Settings → SSH Keys*):
+
+```powershell
 Get-Content $HOME\.ssh\id_ed25519.pub
 ```
 
 ### 4. Configurar Identidade Global do Git
 
+Define seu nome global no Git:
+
 ```powershell
 git config --global user.name "Seu Nome"
+```
+
+Define seu e-mail global no Git:
+
+```powershell
 git config --global user.email "seu-email@exemplo.com"
+```
+
+Define `main` como branch padrão ao iniciar repositórios:
+
+```powershell
 git config --global init.defaultBranch main
 ```
 
@@ -233,32 +297,45 @@ git config --global init.defaultBranch main
 
 ## 5.3 📊 Fastfetch & Utilitários CLI do Sistema
 
+Instala o **Fastfetch** (informações do sistema e hardware no terminal):
+
 ```powershell
-# Instala Fastfetch (informações do sistema e hardware no terminal)
 winget install --id Fastfetch-cli.Fastfetch -e
-
-# Instala 7-Zip (compactador e descompactador de arquivos)
-winget install --id 7zip.7zip -e
-
-# Visualização de diretórios em árvore (utilitário nativo ou via Winget)
-# O Windows já possui o comando nativo: tree /F
-# Caso queira a versão GNU Tree colorida:
-winget install --id GnuWin32.Tree -e
-
-# Monitor de recursos em tempo real de terminal (gtop — execute após instalar o Node.js/npm na Seção 5.4)
-npm install -g gtop
 ```
+
+Instala o **7-Zip** (compactador e descompactador de arquivos):
+
+```powershell
+winget install --id 7zip.7zip -e
+```
+
+Instala o **btop4win** (monitor moderno de recursos no terminal, substituto nativo recomendado para o obsoleto `gtop`):
+
+```powershell
+winget install --id aristocratos.btop4win -e
+```
+
+> 💡 **Dica para visualizar diretórios em árvore:** O Windows já inclui nativamente `tree /F` no CMD/PowerShell (sem necessidade de pacotes obsoletos como `GnuWin32.Tree`).
 
 ---
 
 ## 5.4 🟢 Node.js e npm
 
-```powershell
-# Instala a versão LTS oficial do Node.js (inclui o gerenciador npm)
-winget install --id OpenJS.NodeJS.LTS -e
+Instala a versão LTS oficial do Node.js (inclui o gerenciador `npm`):
 
-# Feche e reabra o terminal e confirme as versões
+```powershell
+winget install --id OpenJS.NodeJS.LTS -e
+```
+
+Feche e reabra o terminal para atualizar o `PATH`, depois confirme a versão do Node.js:
+
+```powershell
 node -v
+```
+
+Confirme a versão do npm:
+
+```powershell
 npm -v
 ```
 
@@ -268,15 +345,18 @@ npm -v
 
 O **Antigravity CLI** (`agy`) é o assistente inteligente avançado de terminal e desenvolvimento.
 
+> [!NOTE]
+> Caso prefira executar a versão Linux via WSL 2, consulte `guias/wsl.md`.
+
+Instala o Antigravity CLI no PowerShell:
+
 ```powershell
-# Instalação do Antigravity CLI para Windows
-# Executar no PowerShell:
 irm "https://antigravity.google/cli/install.ps1" | iex
+```
 
-# Ou caso utilize o WSL 2:
-# curl -fsSL https://antigravity.google/cli/install.sh | bash
+Valida a instalação em um novo terminal:
 
-# Validação
+```powershell
 agy --version
 ```
 
@@ -284,11 +364,15 @@ agy --version
 
 ## 5.6 🧑‍💻 Visual Studio Code
 
-```powershell
-# Instala o Visual Studio Code estável oficial
-winget install --id Microsoft.VisualStudioCode -e
+Instala o Visual Studio Code estável oficial:
 
-# Confere a instalação
+```powershell
+winget install --id Microsoft.VisualStudioCode -e
+```
+
+Confere a versão instalada (em um novo terminal):
+
+```powershell
 code --version
 ```
 
@@ -296,17 +380,21 @@ code --version
 
 ## 5.7 ☕ Java / OpenJDK
 
-Instale o **Microsoft Build of OpenJDK 21 LTS** ou **Eclipse Temurin OpenJDK 21**:
+Instale o **Microsoft Build of OpenJDK 21 LTS** (ou substitua o ID por `EclipseAdoptium.Temurin.21.JDK` caso prefira Eclipse Temurin):
 
 ```powershell
-# Opção 1: Microsoft Build of OpenJDK 21 LTS
 winget install --id Microsoft.OpenJDK.21 -e
+```
 
-# Opção 2: Eclipse Temurin OpenJDK 21 LTS
-# winget install --id EclipseAdoptium.Temurin.21.JDK -e
+Valida o runtime Java (em um novo terminal):
 
-# Validação (em um novo terminal)
+```powershell
 java -version
+```
+
+Valida o compilador `javac`:
+
+```powershell
 javac -version
 ```
 
@@ -314,12 +402,21 @@ javac -version
 
 ## 5.8 🐍 Python 3
 
-```powershell
-# Instala o interpretador oficial Python 3
-winget install --id Python.Python.3.12 -e
+Instala o interpretador oficial Python 3.13:
 
-# Valida as versões
+```powershell
+winget install --id Python.Python.3.13 -e
+```
+
+Valida a versão do Python (em um novo terminal):
+
+```powershell
 python --version
+```
+
+Valida a versão do `pip`:
+
+```powershell
 pip --version
 ```
 
@@ -349,21 +446,39 @@ winget install --id qBittorrent.qBittorrent -e
 
 ## 5.11 💬 Discord, OBS Studio e Ferramentas Multimídia
 
+Discord:
+
 ```powershell
-# Discord
 winget install --id Discord.Discord -e
+```
 
-# OBS Studio
+OBS Studio:
+
+```powershell
 winget install --id OBSProject.OBSStudio -e
+```
 
-# JetBrains Toolbox (Gerenciador de IDEs IntelliJ, PyCharm, CLion, etc.)
+JetBrains Toolbox (gerenciador de IDEs IntelliJ, PyCharm, CLion, etc.):
+
+```powershell
 winget install --id JetBrains.Toolbox -e
+```
 
-# Android Studio Oficial
+Android Studio Oficial:
+
+```powershell
 winget install --id Google.AndroidStudio -e
+```
 
-# Utilitários de Diff e Git
+Meld (comparador visual de arquivos e diff):
+
+```powershell
 winget install --id Meld.Meld -e
+```
+
+Sublime Merge (cliente gráfico para Git):
+
+```powershell
 winget install --id SublimeHQ.SublimeMerge -e
 ```
 
@@ -375,9 +490,10 @@ Você pode desfrutar da mesma estética moderna do Starship e fontes Nerd Fonts 
 
 ## 6.1 🔤 Instalar a Fonte JetBrains Mono Nerd Font
 
+Instala a fonte JetBrains Mono Nerd Font oficial via Winget:
+
 ```powershell
-# Instala a fonte JetBrains Mono Nerd Font oficial via Winget
-winget install --id RomanSetik.JetBrainsMonoNerdFont -e
+winget install --id DEVCOM.JetBrainsMonoNerdFont -e
 ```
 
 ### Configurar a fonte no Windows Terminal:
@@ -391,8 +507,9 @@ winget install --id RomanSetik.JetBrainsMonoNerdFont -e
 
 ## 6.2 🚀 Instalar o Starship Prompt
 
+Instala o Starship Prompt via Winget:
+
 ```powershell
-# Instala o Starship Prompt via Winget
 winget install --id Starship.Starship -e
 ```
 
@@ -402,28 +519,32 @@ winget install --id Starship.Starship -e
 
 O arquivo `$PROFILE` no Windows equivale ao `~/.zshrc` ou `~/.bashrc` do Linux.
 
-### 1. Instalar o Módulo `PSReadLine` (Autosuggestions & Syntax Highlighting)
+### 1. Atualizar o Módulo `PSReadLine` (Autosuggestions & Syntax Highlighting)
 
-O módulo PSReadLine oferece no PowerShell o mesmo comportamento preditivo do ZSH:
+> [!NOTE]
+> O **PowerShell 7** já inclui o `PSReadLine` integrado nativamente. Execute o comando abaixo apenas se desejar atualizar para a versão mais recente ou se estiver no Windows PowerShell 5.1 legado.
 
 ```powershell
-Install-Module -Name PSReadLine -Scope CurrentUser -Force -SkipPublisherCheck
+Install-Module -Name PSReadLine -Scope CurrentUser -Force
 ```
 
 ### 2. Criar e Editar o Perfil do PowerShell
 
-```powershell
-# Cria o arquivo de perfil caso ainda não exista
-if (!(Test-Path -Path $PROFILE)) {
-    New-Item -ItemType File -Path $PROFILE -Force
-}
+Cria o arquivo de perfil caso ainda não exista:
 
-# Abre o arquivo no Bloco de Notas ou VS Code
+```powershell
+if (!(Test-Path -Path $PROFILE)) { New-Item -ItemType File -Path $PROFILE -Force }
+```
+
+Abre o arquivo no Bloco de Notas (ou use `code $PROFILE` para abrir no VS Code):
+
+```powershell
 notepad $PROFILE
-# Ou: code $PROFILE
 ```
 
 ### 3. Cole a Configuração Abaixo no Seu `$PROFILE`
+
+Conteúdo do arquivo `$PROFILE` (copie e salve no arquivo aberto no passo anterior):
 
 ```powershell
 # ==============================================================================
@@ -450,13 +571,17 @@ function ... { Set-Location ..\.. }
 
 ### 4. Usar o Arquivo `starship.toml` Compartilhado do Repositório
 
-Copie o arquivo de tema `dotfiles/starship.toml` deste repositório para o seu diretório de configurações do usuário no Windows:
+Execute os comandos abaixo a partir da raiz do repositório `guia-linux` clonado:
+
+Cria a pasta de configuração caso ainda não exista:
 
 ```powershell
-# Cria a pasta de configuração caso não exista
 New-Item -ItemType Directory -Path "$HOME\.config" -Force
+```
 
-# Copia a configuração do tema Starship
+Copia a configuração do tema Starship para o diretório do usuário:
+
+```powershell
 Copy-Item ".\dotfiles\starship.toml" "$HOME\.config\starship.toml"
 ```
 
@@ -513,9 +638,9 @@ Como a partição EFI é protegida e oculta pelo Windows, vamos atribuir a ela u
    ```text
    Volume 1         ESP          FAT32  Partição     512 MB  Íntegro    Sistema
    ```
-5. Selecione o volume correspondente (substitua o número `1` pelo número identificado no seu computador):
+5. Selecione o volume correspondente (substitua `<N>` pelo número exato identificado no passo anterior — **nunca** selecione às cegas):
    ```cmd
-   select vol 1
+   select vol <N>
    ```
 6. Atribua uma letra de unidade temporária (por exemplo, a letra **`J:`** ou outra letra livre):
    ```cmd
@@ -534,18 +659,26 @@ Como a partição EFI é protegida e oculta pelo Windows, vamos atribuir a ela u
 
 Você pode realizar a exclusão dos arquivos do GRUB diretamente via **Terminal** (mais rápido) ou pelo **Método Gráfico**:
 
-### Opção A: Exclusão Rápida via Terminal (Recomendado)
+### Opção A: Exclusão Rápida via Terminal (Recomendado — execute no **Prompt de Comando / CMD** como Administrador)
 
-No mesmo terminal administrativo em que você estava:
+> [!IMPORTANT]
+> Os comandos abaixo (`j:`, `dir` clássico e `rmdir /s /q`) são específicos do **Prompt de Comando (`cmd.exe`)**. Caso esteja no PowerShell, digite `cmd` antes de executá-los (ou use `Remove-Item -Recurse -Force J:\EFI\<distro>` diretamente no PowerShell).
+
+Entra na unidade EFI montada (`J:`):
 
 ```cmd
-# Entra na unidade EFI montada
 j:
+```
 
-# Acessa o diretório de inicializadores UEFI
+Acessa o diretório de inicializadores UEFI:
+
+```cmd
 cd EFI
+```
 
-# Lista os inicializadores instalados
+Lista os inicializadores instalados:
+
+```cmd
 dir
 ```
 
@@ -553,19 +686,29 @@ Você verá a pasta `Microsoft`, a pasta `Boot` e as pastas correspondentes às 
 
 > ⚠️ **ATENÇÃO MÁXIMA:** **NUNCA** apague as pastas `Microsoft` ou `Boot`! Elas são os inicializadores do próprio Windows.
 
-Remova apenas a pasta da sua distribuição Linux:
+Remova apenas a pasta correspondente à sua distribuição Linux (execute **somente o comando da distro instalada**):
+
+Para **Ubuntu / Linux Mint / Pop!_OS**:
 
 ```cmd
-# Para Ubuntu / Mint / Pop:
 rmdir /s /q ubuntu
+```
 
-# Para Debian:
+Para **Debian**:
+
+```cmd
 rmdir /s /q debian
+```
 
-# Para Fedora:
+Para **Fedora**:
+
+```cmd
 rmdir /s /q fedora
+```
 
-# Para Arch Linux:
+Para **Arch Linux**:
+
+```cmd
 rmdir /s /q arch
 ```
 
@@ -588,14 +731,31 @@ Caso prefira excluir com o mouse:
 
 ## Passo 4: Desmontar a Partição EFI e Liberar a Letra
 
-Após apagar a pasta do Linux, remova a letra de montagem para que a partição EFI volte a ficar oculta e segura contra modificações acidentais:
+Após apagar a pasta do Linux, remova a letra de montagem para que a partição EFI volte a ficar oculta e segura contra modificações acidentais.
 
-No prompt de comando administrativo:
+No prompt de comando administrativo, execute os comandos abaixo em sequência dentro do utilitário `diskpart`:
+
+Abre o utilitário DiskPart:
 
 ```cmd
 diskpart
-select vol 1
+```
+
+Seleciona o mesmo volume EFI `<N>` identificado no Passo 2:
+
+```cmd
+select vol <N>
+```
+
+Remove a letra de montagem `J:`:
+
+```cmd
 remove letter=j
+```
+
+Encerra o DiskPart:
+
+```cmd
 exit
 ```
 
@@ -619,7 +779,7 @@ Para evitar tentativas de executar comandos incompatíveis, veja o comparativo d
 | Recurso do Linux | Por que não se aplica no Windows | O que utilizar no Windows |
 |---|---|---|
 | **GRUB / Vimix Theme** | O Windows não utiliza o bootloader GRUB; ele usa o **Windows Boot Manager (BCD)** gerenciado pela partição EFI. | Para dual boot, o GRUB fica no Linux. Se desejar remover o dual boot, siga a [Seção 8](#8--guia-completo--remoção-limpa-e-segura-do-dual-boot-desinstalar-linux). |
-| **APT / DNF / Pacman / Zypper** | São gerenciadores de pacotes específicos de distribuições Linux baseadas em `.deb`, `.rpm` ou binários Arch. | Utilize o **`winget`** oficial ou o **`scoop`** (Seção 4). |
+| **APT / DNF / Pacman / Zypper** | São gerenciadores de pacotes específicos de distribuições Linux baseadas em `.deb`, `.rpm` ou binários Arch. | Utilize o **`winget`** oficial (Seção 4). |
 | **ZSH / Zinit / Oh My Zsh** | ZSH é um interpretador de shell POSIX para ambientes Unix-like. | Utilize o **PowerShell 7 moderno** com **PSReadLine** e **Starship Prompt** (Seção 6), ou utilize o **WSL 2**. |
 | **Ptyxis / GNOME Tweaks / GSettings** | Ptyxis e GNOME são parte do ambiente de desktop GNOME para Linux. | Utilize o **Windows Terminal** e as **Configurações do Windows**. |
 | **Permissões POSIX (`chmod`, `chown`)** | O sistema de arquivos NTFS no Windows utiliza Listas de Controle de Acesso (ACLs) em vez de octais de permissão Unix. | O PowerShell gerencia arquivos diretamente no escopo do seu usuário sem necessidade de `chmod +x`. |

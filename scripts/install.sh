@@ -1,21 +1,18 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# 🚀 Instalador Universal - Hub Guia Linux
+# Instalador Universal - Hub Guia Linux
 # ==============================================================================
 set -euo pipefail
 
-# 0. Verificação de Segurança: Impede execução incorreta com sudo
-if [ "$(id -u)" -eq 0 ] && [ -n "${SUDO_USER:-}" ]; then
-    echo "❌ Erro de segurança: Não execute este script com 'sudo'."
-    echo "Execute diretamente como seu usuário regular: $0"
-    echo "O script solicitará privilégios administrativos (sudo) pontualmente quando necessário."
-    exit 1
-fi
-
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source-path=SCRIPTDIR
+# shellcheck source=lib/common.sh
+source "$SCRIPT_DIR/lib/common.sh"
+
+guard_no_sudo
 
 echo "=================================================================="
-echo "          🚀 Hub Guia Linux - Provisionamento Automático          "
+echo "          Hub Guia Linux - Provisionamento Automático             "
 echo "=================================================================="
 
 # 1. Detecção do Termux
@@ -27,8 +24,10 @@ fi
 
 # 2. Detecção de Distribuições Desktop / Servidor via /etc/os-release
 if [ -f /etc/os-release ]; then
+    ID=""
+    # shellcheck disable=SC1091
     . /etc/os-release
-    case "$ID" in
+    case "${ID:-}" in
         ubuntu|debian|linuxmint|pop|zorin)
             echo "==> Ecossistema Debian/Ubuntu detectado ($ID)."
             bash "$SCRIPT_DIR/setup-debian.sh"
@@ -46,12 +45,12 @@ if [ -f /etc/os-release ]; then
             echo "Consulte o guia dedicado: guias/opensuse.md"
             ;;
         *)
-            echo "==> Distribuição '$ID' detectada."
-            echo "Por favor, execute o script específico manualmente em scripts/ ou siga os guias em guias/."
+            echo "==> Distribuição '${ID:-desconhecida}' detectada."
+            echo "Execute o script específico em scripts/ ou siga os guias em guias/."
             exit 1
             ;;
     esac
 else
-    echo "Erro: Não foi possível identificar o sistema operacional via /etc/os-release."
+    echo "Erro: Não foi possível identificar o sistema operacional via /etc/os-release." >&2
     exit 1
 fi

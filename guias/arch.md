@@ -73,77 +73,146 @@
 
 No Arch Linux, o gerenciador oficial de pacotes é o **Pacman**. Para pacotes comunitários no **AUR (Arch User Repository)**, utiliza-se um helper como o **Yay** ou **Paru**.
 
+Atualiza os repositórios e todo o sistema (Rolling Release):
+
 ```bash
-# Atualiza os repositórios e todo o sistema (Rolling Release)
 sudo pacman -Syu
+```
 
-# Instala um pacote dos repositórios oficiais
-sudo pacman -S nome-do-pacote
+Instala um pacote dos repositórios oficiais (sem reinstalar se já estiver atualizado):
 
-# Remove um pacote e suas dependências não utilizadas
+```bash
+sudo pacman -S --needed nome-do-pacote
+```
+
+Remove um pacote e suas dependências não utilizadas:
+
+```bash
 sudo pacman -Rns nome-do-pacote
+```
 
-# Pesquisa um pacote nos repositórios oficiais
+Pesquisa um pacote nos repositórios oficiais:
+
+```bash
 pacman -Ss nome-do-pacote
+```
 
-# Mostra informações detalhadas de um pacote
+Mostra informações detalhadas de um pacote:
+
+```bash
 pacman -Si nome-do-pacote
+```
 
-# Lista pacotes instalados explicitamente
+Lista pacotes instalados explicitamente:
+
+```bash
 pacman -Qe
+```
 
-# Remove pacotes órfãos (dependências não utilizadas por nenhum app)
-pacman -Qtdq | sudo pacman -Rns - 2>/dev/null || echo "Nenhum pacote órfão encontrado."
+Remove pacotes órfãos (dependências não utilizadas por nenhum app; passa `--noconfirm` pois `-Rns -` lê os nomes pela entrada padrão):
 
-# Limpa a cache de pacotes antigos do pacman
+```bash
+pacman -Qtdq | sudo pacman -Rns --noconfirm -
+```
+
+Limpa a cache de pacotes antigos do `pacman`:
+
+```bash
 sudo pacman -Sc
 ```
 
+> [!IMPORTANT]
+> **Boas práticas no Arch Linux (Rolling Release):**
+> - Sempre execute `sudo pacman -Syu` antes de instalar novos pacotes para evitar *partial upgrades* (atualizações parciais não suportadas).
+> - Nunca passe `--noconfirm` ao `yay` ao instalar pacotes do AUR: revise sempre o `PKGBUILD` antes de confirmar a compilação.
+
 ### 📦 Instalando e configurando o Helper AUR (Yay)
 
+Instala dependências de compilação:
+
 ```bash
-# Instala dependências de compilação
-sudo pacman -S --needed --noconfirm base-devel git
+sudo pacman -Syu --needed base-devel git
+```
 
-# Clona o repositório do yay
+Acessa a pasta `Downloads`:
+
+```bash
 cd ~/Downloads
+```
+
+Clona o repositório oficial do `yay`:
+
+```bash
 git clone https://aur.archlinux.org/yay.git
+```
 
-# Compila e instala o yay
+Entra na pasta clonada:
+
+```bash
 cd yay
+```
+
+Compila e instala o `yay`:
+
+```bash
 makepkg -si
+```
 
-# Verifica a instalação
+Verifica a instalação do `yay`:
+
+```bash
 yay --version
+```
 
-# Atualiza todo o sistema + AUR
+Atualiza todo o sistema + pacotes do AUR:
+
+```bash
 yay -Syu
 ```
 
 ### 🔄 Reiniciar e desligar
 
-```bash
-# Reinicia o computador
-sudo reboot
+Reinicia o computador:
 
-# Desliga o computador imediatamente
+```bash
+sudo reboot
+```
+
+Desliga o computador imediatamente:
+
+```bash
 sudo shutdown now
 ```
 
 ### 🖥️ Configurações do GNOME
 
+Define a opacidade do perfil padrão do Ptyxis para 55%:
+
 ```bash
-# Define a opacidade do perfil padrão do Ptyxis para 55%
 gsettings set org.gnome.Ptyxis.Profile:/org/gnome/Ptyxis/Profiles/$(gsettings get org.gnome.Ptyxis default-profile-uuid | tr -d \')/ opacity 0.55
+```
 
-# Desativa áreas de trabalho dinâmicas
+Desativa áreas de trabalho dinâmicas:
+
+```bash
 gsettings set org.gnome.mutter dynamic-workspaces false
+```
 
-# Define 5 áreas de trabalho
+Define 5 áreas de trabalho fixas:
+
+```bash
 gsettings set org.gnome.desktop.wm.preferences num-workspaces 5
+```
 
-# Verifica a configuração
+Verifica a configuração de áreas dinâmicas:
+
+```bash
 gsettings get org.gnome.mutter dynamic-workspaces
+```
+
+Verifica o número de áreas de trabalho:
+
+```bash
 gsettings get org.gnome.desktop.wm.preferences num-workspaces
 ```
 
@@ -153,64 +222,112 @@ gsettings get org.gnome.desktop.wm.preferences num-workspaces
 
 ## 2.1 🧰 Dependências básicas
 
+Sincroniza e atualiza o sistema antes de instalar novos pacotes:
+
+```bash
+sudo pacman -Syu
+```
+
+Instala utilitários de compilação, download, compactação e Python:
+
 ```bash
 sudo pacman -S --needed \
-curl \
-wget \
-git \
-base-devel \
-ca-certificates \
-gnupg \
-tar \
-unzip \
-python
+    curl \
+    wget \
+    git \
+    base-devel \
+    ca-certificates \
+    gnupg \
+    tar \
+    unzip \
+    python
 ```
 
 ## 2.2 🖥️ Ferramentas do sistema
 
+Estrutura de diretórios em formato de árvore:
+
 ```bash
-# Estrutura de diretórios em formato de árvore
-sudo pacman -S tree --noconfirm
+sudo pacman -S --needed tree
+```
 
-# Personalização do GNOME
-sudo pacman -S gnome-tweaks --noconfirm
+Personalização do GNOME:
 
-# Integração de extensões do GNOME com navegador
-sudo pacman -S gnome-browser-connector --noconfirm
+```bash
+sudo pacman -S --needed gnome-tweaks
+```
 
-# Gerenciador de extensões do GNOME
-sudo pacman -S extension-manager --noconfirm
+Integração de extensões do GNOME com o navegador:
 
-# Informações do sistema e hardware
-sudo pacman -S fastfetch --noconfirm
+```bash
+sudo pacman -S --needed gnome-browser-connector
+```
 
-# Backup do sistema
-sudo pacman -S timeshift --noconfirm
+Gerenciador de extensões do GNOME:
 
-# Efeito Matrix no terminal
-sudo pacman -S cmatrix --noconfirm
+```bash
+sudo pacman -S --needed extension-manager
+```
 
-# Visualizador de áudio
-sudo pacman -S cava --noconfirm
+Informações do sistema e hardware:
 
-# Monitoramento de processos
-sudo pacman -S htop --noconfirm
+```bash
+sudo pacman -S --needed fastfetch
+```
 
-# Monitor interativo de recursos via terminal (gtop — execute após instalar Node.js/npm na Seção 2.3)
-sudo npm install -g gtop
+Backup do sistema:
 
-# Gerenciador de partições
-sudo pacman -S gparted --noconfirm
+```bash
+sudo pacman -S --needed timeshift
+```
+
+Efeito Matrix no terminal:
+
+```bash
+sudo pacman -S --needed cmatrix
+```
+
+Visualizador de áudio:
+
+```bash
+sudo pacman -S --needed cava
+```
+
+Monitoramento de processos:
+
+```bash
+sudo pacman -S --needed htop
+```
+
+Monitor interativo moderno de recursos via terminal (substituto recomendado para o antigo `gtop`):
+
+```bash
+sudo pacman -S --needed btop
+```
+
+Gerenciador de partições:
+
+```bash
+sudo pacman -S --needed gparted
 ```
 
 ## 2.3 🟢 Node.js e npm
 
-```bash
-# Instala Node.js e npm dos repositórios oficiais do Arch
-sudo pacman -S nodejs npm --noconfirm
+Instala Node.js e npm dos repositórios oficiais do Arch:
 
-# Verifica as versões instaladas
+```bash
+sudo pacman -S --needed nodejs npm
+```
+
+Verifica a versão do Node.js:
+
+```bash
 node -v
+```
+
+Verifica a versão do npm:
+
+```bash
 npm -v
 ```
 
@@ -218,17 +335,27 @@ npm -v
 
 O **Antigravity CLI** (`agy`) é o assistente inteligente avançado de terminal e desenvolvimento.
 
+Instala o Antigravity CLI via HTTPS seguro:
+
 ```bash
-# Instala o Antigravity CLI
-curl -fsSL https://antigravity.google/cli/install.sh | bash
+curl --proto '=https' --tlsv1.2 -fsSL https://antigravity.google/cli/install.sh | bash
+```
 
-# Adiciona os binários locais ao PATH do ZSH
+Adiciona os binários locais ao `PATH` do Zsh:
+
+```bash
 echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
+```
 
-# Recarrega o ZSH
+Recarrega a configuração do Zsh:
+
+```bash
 source ~/.zshrc
+```
 
-# Verifica a instalação
+Verifica a instalação:
+
+```bash
 agy --version
 ```
 
@@ -237,47 +364,73 @@ agy --version
 ### Opção 1: Code - OSS (Repositório Oficial Arch)
 
 ```bash
-sudo pacman -S code --noconfirm
+sudo pacman -S --needed code
 ```
 
 ### Opção 2: Visual Studio Code Oficial (Proprietário via AUR)
 
-```bash
-# Instala o binário oficial da Microsoft via yay
-yay -S visual-studio-code-bin --noconfirm
+Instala o binário oficial da Microsoft via `yay` (revise o PKGBUILD quando solicitado):
 
-# Verifica a instalação
+```bash
+yay -S visual-studio-code-bin
+```
+
+Verifica a versão instalada:
+
+```bash
 code --version
 ```
 
 ## 2.6 🔀 Meld e Sublime Merge
 
-```bash
-# Meld (Oficial)
-sudo pacman -S meld --noconfirm
+Instala o Meld (oficial):
 
-# Sublime Merge (via AUR)
-yay -S sublime-merge --noconfirm
+```bash
+sudo pacman -S --needed meld
+```
+
+Instala o Sublime Merge (via AUR):
+
+```bash
+yay -S sublime-merge
 ```
 
 ## 2.7 🐳 Docker e Docker Compose
 
+Instala Docker e Docker Compose dos repositórios oficiais:
+
 ```bash
-# Instala Docker e Docker Compose dos repositórios oficiais
-sudo pacman -S docker docker-compose --noconfirm
+sudo pacman -S --needed docker docker-compose
+```
 
-# Inicia e habilita o serviço do Docker no inicializador do sistema
+Inicia e habilita o serviço do Docker:
+
+```bash
 sudo systemctl enable --now docker.service
+```
 
-# Verifica a versão
+Verifica a versão do Docker:
+
+```bash
 docker --version
+```
+
+Verifica a versão do Docker Compose:
+
+```bash
 docker compose version
+```
 
-# Testa a execução do Docker
+Testa a execução do Docker:
+
+```bash
 sudo docker run hello-world
+```
 
-# Permite executar Docker sem necessidade de sudo
-sudo usermod -aG docker $USER
+Permite executar Docker sem necessidade de `sudo`:
+
+```bash
+sudo usermod -aG docker "$USER"
 ```
 
 > Após adicionar seu usuário ao grupo `docker`, encerre a sessão do usuário ou rode `newgrp docker` para aplicar o grupo.
@@ -286,11 +439,15 @@ sudo usermod -aG docker $USER
 
 No Arch Linux, o Discord está disponível diretamente no repositório oficial.
 
-```bash
-# Instala o Discord oficial
-sudo pacman -S discord --noconfirm
+Instala o Discord oficial:
 
-# Verifica a instalação
+```bash
+sudo pacman -S --needed discord
+```
+
+Verifica a versão instalada:
+
+```bash
 discord --version
 ```
 
@@ -298,81 +455,154 @@ discord --version
 
 No Arch Linux, o Java é gerenciado facilmente via `archlinux-java`.
 
+Instala o OpenJDK 21 LTS (ou `jdk-openjdk` para a versão mais recente):
+
 ```bash
-# Instala o OpenJDK 21 LTS (ou jdk-openjdk para a versão mais recente)
-sudo pacman -S jdk21-openjdk --noconfirm
+sudo pacman -S --needed jdk21-openjdk
+```
 
-# Verifica todas as versões de Java instaladas no sistema
+Verifica todas as versões de Java instaladas no sistema:
+
+```bash
 archlinux-java status
+```
 
-# Define o Java 21 como a versão padrão do sistema
+Define o Java 21 como a versão padrão do sistema:
+
+```bash
 sudo archlinux-java set java-21-openjdk
+```
 
-# Verifica o runtime e o compilador
+Verifica o runtime Java:
+
+```bash
 java --version
+```
+
+Verifica o compilador `javac`:
+
+```bash
 javac --version
 ```
 
 ## 2.10 🐍 Anaconda
 
+Atualiza o sistema:
+
 ```bash
-# Atualiza o sistema
 sudo pacman -Syu
+```
 
-# Baixa o instalador do Anaconda
+Acessa a pasta `Downloads`:
+
+```bash
 cd ~/Downloads
-wget https://repo.anaconda.com/archive/Anaconda3-2024.10-1-Linux-x86_64.sh -O Anaconda3-latest.sh
+```
 
-# Executa o instalador
+Baixa o instalador oficial do Anaconda (substitua a versão caso haja lançamento mais recente):
+
+```bash
+curl --proto '=https' --tlsv1.2 -fLo Anaconda3-latest.sh https://repo.anaconda.com/archive/Anaconda3-2026.07-1-Linux-x86_64.sh
+```
+
+Verifica o hash SHA-256 do instalador antes de executar (compare com o hash oficial da Anaconda):
+
+```bash
+sha256sum Anaconda3-latest.sh
+```
+
+Executa o instalador interativo:
+
+```bash
 bash Anaconda3-latest.sh
+```
 
-# Inicializa o Conda para ZSH
+Inicializa o Conda para Zsh:
+
+```bash
 ~/anaconda3/bin/conda init zsh
+```
 
-# Aplica as alterações no terminal
+Aplica as alterações no terminal atual:
+
+```bash
 source ~/.zshrc
+```
 
-# Desativa a inicialização automática do ambiente base
+Desativa a inicialização automática do ambiente `base`:
+
+```bash
 conda config --set auto_activate_base false
+```
 
-# Desativa o ambiente base da sessão atual
+Desativa o ambiente `base` da sessão atual:
+
+```bash
 conda deactivate
+```
 
-# Verifica a instalação
+Verifica a versão do Conda:
+
+```bash
 conda --version
+```
+
+Exibe o diretório base do Conda:
+
+```bash
 conda info --base
 ```
 
 ## 2.11 📦 Flatpak
 
+Instala o Flatpak:
+
 ```bash
-# Instala o Flatpak
-sudo pacman -S flatpak --noconfirm
+sudo pacman -S --needed flatpak
+```
 
-# Adiciona o repositório Flathub
+Adiciona o repositório oficial Flathub:
+
+```bash
 sudo flatpak remote-add --if-not-exists flathub \
-https://flathub.org/repo/flathub.flatpakrepo
+    https://flathub.org/repo/flathub.flatpakrepo
+```
 
-# Verifica os repositórios ativados
+Verifica os repositórios ativados:
+
+```bash
 flatpak remotes
 ```
 
 ### Apps Flatpak (Opcional)
 
+IntelliJ IDEA Community:
+
 ```bash
-# IntelliJ IDEA Community
 flatpak install flathub com.jetbrains.IntelliJ-IDEA-Community -y
+```
 
-# PyCharm Community
+PyCharm Community:
+
+```bash
 flatpak install flathub com.jetbrains.PyCharm-Community -y
+```
 
-# CLion
+CLion:
+
+```bash
 flatpak install flathub com.jetbrains.CLion -y
+```
 
-# PhpStorm
+PhpStorm:
+
+```bash
 flatpak install flathub com.jetbrains.PhpStorm -y
+```
 
-# Android Studio
+Android Studio:
+
+```bash
 flatpak install flathub com.google.AndroidStudio -y
 ```
 
@@ -383,28 +613,44 @@ No Arch Linux, você pode instalar o JetBrains Toolbox diretamente via AUR ou pe
 ### Opção 1: Via AUR (Yay)
 
 ```bash
-yay -S jetbrains-toolbox --noconfirm
+yay -S jetbrains-toolbox
 ```
 
 ### Opção 2: Download Oficial
 
+Acessa a pasta `Downloads`:
+
 ```bash
 cd ~/Downloads
+```
 
-# Baixa o JetBrains Toolbox
-wget https://download.jetbrains.com/toolbox/jetbrains-toolbox-2.8.0.51918.tar.gz
+Baixa a versão mais recente do JetBrains Toolbox pelo endpoint oficial:
 
-# Extrai o arquivo
-tar -xzf jetbrains-toolbox-*.tar.gz
+```bash
+curl --proto '=https' --tlsv1.2 -fLo jetbrains-toolbox.tar.gz "https://data.services.jetbrains.com/products/download?platform=linux&code=TBA"
+```
 
-# Entra no diretório e executa
-cd jetbrains-toolbox-*/
-./jetbrains-toolbox
+Extrai o arquivo baixado:
+
+```bash
+tar -xzf jetbrains-toolbox.tar.gz
+```
+
+Remove o arquivo `.tar.gz` baixado:
+
+```bash
+rm -f jetbrains-toolbox.tar.gz
+```
+
+Executa o JetBrains Toolbox (substitua `<VERSAO>` pela pasta extraída):
+
+```bash
+./jetbrains-toolbox-<VERSAO>/bin/jetbrains-toolbox
 ```
 
 Pelo Toolbox, você pode instalar e gerenciar com facilidade:
-- IntelliJ IDEA Community
-- PyCharm Community
+- IntelliJ IDEA
+- PyCharm
 - CLion
 - PhpStorm
 
@@ -413,28 +659,50 @@ Pelo Toolbox, você pode instalar e gerenciar com facilidade:
 ### Opção 1: Via AUR (Recomendado no Arch)
 
 ```bash
-yay -S android-studio --noconfirm
+yay -S android-studio
 ```
 
 ### Opção 2: Download Oficial Tarball
 
+Acessa a pasta `Downloads`:
+
 ```bash
 cd ~/Downloads
+```
 
-# Baixa a versão oficial
-wget -O android-studio.tar.gz \
-https://redirector.gvt1.com/edgedl/android/studio/install/current/android-studio-*.tar.gz
+Baixa o tarball oficial (consulte a versão mais recente em `https://developer.android.com/studio` e substitua `<VERSAO>`):
 
-# Cria a pasta de instalação
+```bash
+curl --proto '=https' --tlsv1.2 -fLo android-studio.tar.gz "https://redirector.gvt1.com/edgedl/android/studio/install/<VERSAO>/android-studio-<VERSAO>-linux.tar.gz"
+```
+
+Cria a pasta de instalação em `/opt`:
+
+```bash
 sudo mkdir -p /opt/android-studio
+```
 
-# Extrai em /opt
+Extrai o pacote para `/opt/android-studio`:
+
+```bash
 sudo tar -xzf android-studio.tar.gz -C /opt/android-studio --strip-components=1
+```
 
-# Cria o link simbólico global
+Remove o arquivo `.tar.gz` temporário:
+
+```bash
+rm -f android-studio.tar.gz
+```
+
+Cria o link simbólico global:
+
+```bash
 sudo ln -sf /opt/android-studio/bin/studio /usr/local/bin/android-studio
+```
 
-# Executa
+Executa o Android Studio:
+
+```bash
 android-studio
 ```
 
@@ -446,11 +714,15 @@ Na primeira inicialização, certifique-se de marcar e instalar:
 
 ## 2.14 🎥 OBS Studio
 
-```bash
-# Instala o OBS Studio dos repositórios oficiais do Arch
-sudo pacman -S obs-studio --noconfirm
+Instala o OBS Studio dos repositórios oficiais do Arch:
 
-# Verifica a versão
+```bash
+sudo pacman -S --needed obs-studio
+```
+
+Verifica a versão instalada:
+
+```bash
 obs --version
 ```
 
@@ -458,54 +730,70 @@ obs --version
 
 ### Opção 1: Via repositórios oficiais (Pacman)
 
-```bash
-# Instala o qBittorrent oficial dos repositórios do Arch
-sudo pacman -S qbittorrent --noconfirm
+Instala o qBittorrent oficial dos repositórios do Arch:
 
-# Verifica a versão instalada
+```bash
+sudo pacman -S --needed qbittorrent
+```
+
+Verifica a versão instalada:
+
+```bash
 qbittorrent --version
 ```
 
 ### Opção 2: Via Flatpak (Flathub)
 
-```bash
-# Instala o qBittorrent pelo Flathub
-flatpak install flathub org.qbittorrent.qBittorrent -y
+Instala o qBittorrent pelo Flathub:
 
-# Executa via Flatpak
+```bash
+flatpak install flathub org.qbittorrent.qBittorrent -y
+```
+
+Executa via Flatpak:
+
+```bash
 flatpak run org.qbittorrent.qBittorrent
 ```
 
-## 2.16 🛠️ GRUB Customizer
+## 2.16 🛠️ Customização do Bootloader (substituindo o GRUB Customizer)
 
-> ⚠️ O GRUB Customizer altera a configuração do bootloader. No Arch Linux, recomenda-se cautela pois atualizações do GRUB podem conflitar com customizações manuais.
+> [!WARNING]
+> **GRUB Customizer não recomendado no Arch Linux:** O `grub-customizer` gera scripts customizados em `/etc/grub.d/` que conflitam com atualizações frequentes dos pacotes `grub` e kernels do Arch.
 
-```bash
-# Instala via AUR
-yay -S grub-customizer --noconfirm
-
-# Executa
-grub-customizer
-```
+Para configurar timeout, tema ou parâmetros do GRUB com segurança no Arch Linux, edite `/etc/default/grub` diretamente e regenere com `grub-mkconfig`, conforme detalhado na **Seção 4** deste guia.
 
 ## 2.17 🔧 Git + SSH + GitHub
 
 ### Criar/configurar uma chave SSH
 
+Verifica se já existem chaves SSH:
+
 ```bash
-# Verifica se já existem chaves
 ls -la ~/.ssh
+```
 
-# Cria uma nova chave SSH ed25519
+Cria uma nova chave SSH Ed25519:
+
+```bash
 ssh-keygen -t ed25519 -C "SEU_EMAIL_REAL"
+```
 
-# Inicia o SSH Agent
+Inicia o agente SSH:
+
+```bash
 eval "$(ssh-agent -s)"
+```
 
-# Adiciona a chave ao agente
+Adiciona a chave privada ao agente SSH:
+
+```bash
 ssh-add ~/.ssh/id_ed25519
+```
 
-# Exibe a chave pública para copiar
+Exibe a chave pública para copiar no GitHub:
+
+```bash
 cat ~/.ssh/id_ed25519.pub
 ```
 
@@ -524,11 +812,21 @@ ssh -T git@github.com
 
 ### Configurar identidade global do Git
 
+Define seu nome global no Git:
+
 ```bash
 git config --global user.name "SEU NOME"
-git config --global user.email "SEU_EMAIL_REAL"
+```
 
-# Verifica a configuração
+Define seu e-mail global no Git:
+
+```bash
+git config --global user.email "SEU_EMAIL_REAL"
+```
+
+Verifica a configuração global aplicada:
+
+```bash
 git config --global --list
 ```
 
@@ -541,7 +839,7 @@ git config --global --list
 Instala ZSH e `zsh-completions`:
 
 ```bash
-sudo pacman -S zsh zsh-completions --noconfirm
+sudo pacman -S --needed zsh zsh-completions
 ```
 
 Verifica a versão instalada:
@@ -553,7 +851,7 @@ zsh --version
 Define o ZSH como shell padrão do usuário:
 
 ```bash
-chsh -s $(which zsh)
+chsh -s "$(command -v zsh)"
 ```
 
 > Faça logout e login novamente para aplicar a alteração do shell padrão.
@@ -561,13 +859,13 @@ chsh -s $(which zsh)
 ## 3.2 Instalar Curl e Git
 
 ```bash
-sudo pacman -S curl git --noconfirm
+sudo pacman -S --needed curl git
 ```
 
 ## 3.3 Instalar Oh My Zsh
 
 ```bash
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+sh -c "$(curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 ```
 
 ## 3.4 Instalar plugins
@@ -577,27 +875,27 @@ sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/too
 Syntax Highlighting:
 
 ```bash
-git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
+git clone https://github.com/zsh-users/zsh-syntax-highlighting.git "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting"
 ```
 
 Autosuggestions:
 
 ```bash
-git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
+git clone https://github.com/zsh-users/zsh-autosuggestions "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-autosuggestions"
 ```
 
 ## 3.5 Instalar Zinit
 
 ```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/zdharma-continuum/zinit/HEAD/scripts/install.sh)"
+bash -c "$(curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/zdharma-continuum/zinit/HEAD/scripts/install.sh)"
 ```
 
 ## 3.6 Instalar Starship Prompt
 
-Instala o Starship:
+Instala o Starship diretamente dos repositórios oficiais do Arch (`extra`):
 
 ```bash
-curl -fsSL https://starship.rs/install.sh | sh
+sudo pacman -S --needed starship
 ```
 
 Verifica a versão:
@@ -672,16 +970,22 @@ Entra na pasta:
 cd ~/.local/share/fonts
 ```
 
-Baixa a JetBrains Mono Nerd Font:
+Baixa a JetBrains Mono Nerd Font via HTTPS seguro:
 
 ```bash
-wget https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip
+curl --proto '=https' --tlsv1.2 -fLO https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip
 ```
 
 Extrai:
 
 ```bash
-unzip JetBrainsMono.zip
+unzip -o JetBrainsMono.zip
+```
+
+Remove o arquivo compactado após extrair:
+
+```bash
+rm -f JetBrainsMono.zip
 ```
 
 Atualiza o cache de fontes:
@@ -789,6 +1093,7 @@ $directory\
 $git_branch\
 $git_status\
 [](fg:#0F2F73 bg:#081D4A)\
+$nodejs\
 $rust\
 $golang\
 $php\
@@ -875,11 +1180,27 @@ Este guia fornece todo o ecossistema necessário para uma instalação moderna, 
 
 ### 1. Criar backup do GRUB
 
+Cria o diretório de backup:
+
 ```bash
 mkdir -p ~/backup-grub
+```
 
+Faz backup do arquivo `/etc/default/grub`:
+
+```bash
 sudo cp -a /etc/default/grub ~/backup-grub/grub
+```
+
+Faz backup do `/boot/grub/grub.cfg`:
+
+```bash
 sudo cp -a /boot/grub/grub.cfg ~/backup-grub/grub.cfg
+```
+
+Faz backup dos scripts em `/etc/grub.d`:
+
+```bash
 sudo cp -a /etc/grub.d ~/backup-grub/grub.d
 ```
 
@@ -901,16 +1222,31 @@ sudo grub-mkconfig -o /boot/grub/grub.cfg
 sudo grep -i "windows" /boot/grub/grub.cfg
 ```
 
-### 5. Ir para o diretório do tema
+### 5. Obter e acessar o diretório do tema
+
+Clona o repositório oficial do `grub2-themes`:
 
 ```bash
-cd ~/Documentos/codes/grub2-themes
+git clone https://github.com/vinceliuice/grub2-themes.git ~/grub2-themes
+```
+
+Entra no diretório do tema:
+
+```bash
+cd ~/grub2-themes
 ```
 
 ### 6. Verificar o repositório
 
+Verifica o status do repositório:
+
 ```bash
 git status
+```
+
+Verifica os remotos configurados:
+
+```bash
 git remote -v
 ```
 
@@ -984,9 +1320,9 @@ sudo vim /etc/grub.d/10_linux
 ```
 
 ### 18. Alteração no final do `/etc/grub.d/10_linux`
-O bloco original que criava o submenu e Recovery Mode foi substituído por:
+O bloco original do arquivo `/etc/grub.d/10_linux` que criava o submenu e Recovery Mode foi substituído por:
 
-```bash
+```sh
 if [ "x$is_top_level" = xtrue ]; then
   linux_entry "${OS}" "${version}" simple \
               "${GRUB_CMDLINE_LINUX} ${GRUB_CMDLINE_LINUX_DEFAULT}"
@@ -1054,7 +1390,7 @@ sudo pacman -Rns linux-lts # (exemplo, se aplicável)
 ### 27. Limpar pacotes órfãos desnecessários
 
 ```bash
-pacman -Qtdq | sudo pacman -Rns - 2>/dev/null || true
+pacman -Qtdq | sudo pacman -Rns --noconfirm -
 ```
 
 ### 28. Confirmar imagens no `/boot`

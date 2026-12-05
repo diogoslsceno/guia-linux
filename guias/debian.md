@@ -1,8 +1,8 @@
 # 🐧 GuiaLinuxDebian
 
-> Guia pessoal de comandos e configurações para **Ubuntu/Debian**.
+> Guia pessoal de comandos e configurações para **Ubuntu, Debian e derivados** (Linux Mint, Pop!_OS, Zorin OS).
 >
-> ⚠️ **Atenção:** alguns comandos são específicos do Ubuntu/GNOME ou podem variar conforme a versão da distribuição. Leia cada seção antes de executar comandos com `sudo`, remoção de pacotes ou alteração de configurações.
+> ⚠️ **Atenção:** alguns comandos são específicos do Ubuntu/GNOME ou variam entre Debian 12/13 e Ubuntu 24.04/26.04. Leia cada seção antes de executar comandos com `sudo`, remoção de pacotes ou alteração de bootloader.
 
 ---
 
@@ -56,7 +56,7 @@
 | Comando | Função |
 |---|---|
 | `chmod +x arquivo.sh` | Adiciona permissão de execução a um arquivo. |
-| `sudo chown $USER:$USER arquivo` | Altera o proprietário de um arquivo para o usuário e grupo atuais. |
+| `sudo chown "$USER:$USER" arquivo` | Altera o proprietário de um arquivo para o usuário e grupo atuais. |
 
 ## 1.6 🖥️ Terminal e sessão
 
@@ -71,52 +71,91 @@
 
 ## 1.7 📦 Gerenciamento de pacotes com APT
 
+Atualiza o índice de pacotes disponíveis:
+
 ```bash
-# Atualiza a lista de pacotes disponíveis
 sudo apt update
+```
 
-# Atualiza os pacotes instalados
+Atualiza os pacotes instalados mantendo dependências atuais:
+
+```bash
 sudo apt upgrade -y
+```
 
-# Remove pacotes desnecessários
+Atualiza o sistema resolvendo novas dependências ou substituições:
+
+```bash
+sudo apt full-upgrade -y
+```
+
+Remove dependências órfãs não mais necessárias:
+
+```bash
 sudo apt autoremove -y
+```
 
-# Atualiza o sistema, remove dependências desnecessárias e limpa o cache
-sudo apt update && sudo apt full-upgrade -y && sudo apt autoremove -y && sudo apt autoclean
+Limpa arquivos `.deb` obsoletos do cache local do APT:
 
-# Instala um pacote
-sudo apt install nome-do-pacote -y
+```bash
+sudo apt autoclean
+```
 
-# Remove um pacote instalado
-sudo apt remove nome-do-pacote -y
+Instala um pacote específico:
+
+```bash
+sudo apt install -y nome-do-pacote
+```
+
+Remove um pacote instalado:
+
+```bash
+sudo apt remove -y nome-do-pacote
 ```
 
 ### 🔄 Reiniciar e desligar
 
-```bash
-# Reinicia o computador
-sudo reboot
+Reinicia o computador imediatamente:
 
-# Desliga o computador imediatamente
+```bash
+sudo reboot
+```
+
+Desliga o computador imediatamente:
+
+```bash
 sudo shutdown now
 ```
 
 ### 🖥️ Configurações do GNOME
 
+Define a opacidade do perfil padrão do terminal **Ptyxis** (Ubuntu 25.10+/26.04) para 55%:
+
 ```bash
-# Define a opacidade do perfil padrão do Ptyxis para 55%
 gsettings set org.gnome.Ptyxis.Profile:/org/gnome/Ptyxis/Profiles/$(gsettings get org.gnome.Ptyxis default-profile-uuid | tr -d \')/ opacity 0.55
+```
 
-# Desativa áreas de trabalho dinâmicas
+Desativa áreas de trabalho dinâmicas:
+
+```bash
 gsettings set org.gnome.mutter dynamic-workspaces false
+```
 
-# Define 5 áreas de trabalho
+Define 5 áreas de trabalho fixas:
+
+```bash
 gsettings set org.gnome.desktop.wm.preferences num-workspaces 5
+```
 
-# Verifica a configuração de áreas de trabalho dinâmicas
+Verifica a configuração de áreas de trabalho dinâmicas:
+
+```bash
 gsettings get org.gnome.mutter dynamic-workspaces
+```
 
-# Verifica a quantidade de áreas de trabalho
+Verifica a quantidade configurada de áreas de trabalho:
+
+```bash
 gsettings get org.gnome.desktop.wm.preferences num-workspaces
 ```
 
@@ -126,144 +165,266 @@ gsettings get org.gnome.desktop.wm.preferences num-workspaces
 
 ## 2.1 🧰 Dependências básicas
 
-Essas dependências são usadas para evitar problemas comuns com certificados, downloads, repositórios e pacotes.
+Atualiza o índice do APT antes de instalar as dependências:
 
 ```bash
-sudo apt update && sudo apt install -y \
-curl \
-wget \
-git \
-ca-certificates \
-gnupg \
-software-properties-common \
-apt-transport-https
+sudo apt update
+```
+
+Instala utilitários básicos de download, certificados e compilação:
+
+```bash
+sudo apt install -y curl wget git ca-certificates gnupg unzip build-essential
+```
+
+Opcional (apenas Ubuntu/Mint para suporte a PPAs — removido no Debian 13 Trixie):
+
+```bash
+sudo apt install -y software-properties-common
 ```
 
 ## 2.2 🖥️ Ferramentas do sistema
 
+Exibe a estrutura de diretórios em formato de árvore:
+
 ```bash
-# Estrutura de diretórios em formato de árvore
-sudo apt install tree -y
-
-# Informações do sistema e hardware
-sudo apt install fastfetch -y
-
-# Monitoramento de processos do sistema
-sudo apt install htop -y
-
-# Monitor interativo de recursos via terminal (gtop — execute após instalar Node.js/npm na Seção 2.3)
-sudo npm install -g gtop
-
-# Gerenciador de partições e discos
-sudo apt install gparted -y
-
-# Personalização do GNOME
-sudo apt install gnome-tweaks -y
-
-# Integração de extensões do GNOME com navegador
-sudo apt install chrome-gnome-shell -y
-
-# Gerenciador de extensões do GNOME
-sudo apt install gnome-shell-extension-manager -y
-
-# Backup do sistema
-sudo apt install timeshift -y
-
-# Efeito inspirado no filme Matrix
-sudo apt install cmatrix -y
-
-# Visualização de áudio no terminal
-sudo apt install cava -y
+sudo apt install -y tree
 ```
 
-> 💡 Nota: O `neofetch` foi descontinuado na maioria dos repositórios Debian/Ubuntu mais recentes, sendo recomendado utilizar o `fastfetch`.
+Exibe informações de sistema e hardware (disponível nativamente no Debian 13+ e Ubuntu 25.04+):
+
+```bash
+sudo apt install -y fastfetch
+```
+
+Monitor interativo moderno de recursos do sistema (substitui o legado `gtop`):
+
+```bash
+sudo apt install -y btop
+```
+
+Monitor clássico de processos no terminal:
+
+```bash
+sudo apt install -y htop
+```
+
+Gerenciador gráfico de partições e discos:
+
+```bash
+sudo apt install -y gparted
+```
+
+Personalização avançada do GNOME:
+
+```bash
+sudo apt install -y gnome-tweaks
+```
+
+Gerenciador nativo de extensões do GNOME (substitui o antigo `chrome-gnome-shell`):
+
+```bash
+sudo apt install -y gnome-shell-extension-manager
+```
+
+Ferramenta de backup/snapshots do sistema:
+
+```bash
+sudo apt install -y timeshift
+```
+
+Efeito visual inspirado em Matrix no terminal:
+
+```bash
+sudo apt install -y cmatrix
+```
+
+Visualizador de espectro de áudio no terminal:
+
+```bash
+sudo apt install -y cava
+```
+
+> 💡 Nota: `neofetch` e `gtop` foram descontinuados; prefira `fastfetch` e `btop`.
 
 ## 2.3 🟢 Node.js e npm
 
 ### Opção 1: Via repositórios oficiais da distribuição
 
-```bash
-# Instala Node.js e npm pelos pacotes padrão do APT
-sudo apt install nodejs npm -y
+Instala Node.js e npm pelos pacotes padrão do APT:
 
-# Verifica as versões instaladas
+```bash
+sudo apt install -y nodejs npm
+```
+
+Verifica a versão do Node.js:
+
+```bash
 node -v
+```
+
+Verifica a versão do npm:
+
+```bash
 npm -v
 ```
 
-### Opção 2: Via NodeSource (Versão LTS Recomendada / v22)
+### Opção 2: Via NodeSource (Versão Active LTS Recomendada)
+
+> ⚠️ **Atenção:** revise scripts remotos antes de executar com `sudo -E`.
+
+Configura o repositório oficial do NodeSource para a versão LTS atual:
 
 ```bash
-# Configura o repositório oficial do NodeSource para a versão LTS mais recente
-curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
-# Nota: Caso prefira travar especificamente na versão 22:
-# curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+curl --proto '=https' --tlsv1.2 -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
+```
 
-# Instala o Node.js LTS e npm
+Instala o pacote `nodejs` (inclui `npm`):
+
+```bash
 sudo apt install -y nodejs
+```
 
-# Verifica as versões instaladas
+Verifica a versão do Node.js:
+
+```bash
 node -v
+```
+
+Verifica a versão do npm:
+
+```bash
 npm -v
 ```
 
-## 2.4 🚀 Antigravity CLI (agy)
+## 2.4 🚀 Antigravity CLI (`agy`) e Gemini CLI
 
-O **Antigravity CLI** (`agy`) é o assistente inteligente avançado de terminal e desenvolvimento.
+> 💡 **Pré-requisito:** se ainda não instalou o ZSH (Seção 3), aplique a linha de `PATH` no `~/.bashrc` ou após configurar o `~/.zshrc`.
+
+Instala o Antigravity CLI (`agy`):
 
 ```bash
-# Instala o Antigravity CLI
-curl -fsSL https://antigravity.google/cli/install.sh | bash
+curl --proto '=https' --tlsv1.2 -fsSL https://antigravity.google/cli/install.sh | bash
+```
 
-# Adiciona os binários locais ao PATH do ZSH
+Adiciona `~/.local/bin` ao `PATH` no `~/.zshrc`:
+
+```bash
 echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
+```
 
-# Recarrega a sessão do shell
+Recarrega as configurações do ZSH:
+
+```bash
 source ~/.zshrc
+```
 
-# Verifica a instalação
+Verifica a instalação do Antigravity CLI:
+
+```bash
 agy --version
+```
+
+Opcional — instala o Gemini CLI globalmente via `npm` (configure prefixo de usuário para evitar `sudo npm`):
+
+```bash
+npm install -g @google/gemini-cli
+```
+
+Verifica a instalação do Gemini CLI:
+
+```bash
+gemini --version
 ```
 
 ## 2.5 🧑‍💻 Visual Studio Code
 
-### Opção 1: Via Repositório Oficial Microsoft APT (Atualizações Automáticas)
+### Opção 1: Via Repositório Oficial Microsoft APT (DEB822 `.sources`)
+
+Instala dependências de repositório:
 
 ```bash
-# Instala dependências para adicionar repositório seguro
-sudo apt install -y wget gpg apt-transport-https
+sudo apt install -y wget gpg
+```
 
-# Adiciona a chave GPG oficial da Microsoft no formato de chaveiro moderno
+Garante o diretório de chaveiros do APT:
+
+```bash
+sudo install -m 0755 -d /etc/apt/keyrings
+```
+
+Baixa e converte a chave GPG oficial da Microsoft:
+
+```bash
 wget -qO- https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor | sudo tee /etc/apt/keyrings/packages.microsoft.gpg > /dev/null
+```
 
-# Adiciona o repositório do VS Code
-echo "deb [arch=amd64,arm64,armhf signed-by=/etc/apt/keyrings/packages.microsoft.gpg] https://packages.microsoft.com/repos/code stable main" | sudo tee /etc/apt/sources.list.d/vscode.list > /dev/null
+Ajusta permissão de leitura na chave GPG:
 
-# Atualiza a lista de pacotes e instala o VS Code
+```bash
+sudo chmod a+r /etc/apt/keyrings/packages.microsoft.gpg
+```
+
+Cria o arquivo de repositório moderno no formato DEB822 (`/etc/apt/sources.list.d/vscode.sources`):
+
+```bash
+sudo tee /etc/apt/sources.list.d/vscode.sources > /dev/null <<'EOF'
+Types: deb
+URIs: https://packages.microsoft.com/repos/code
+Suites: stable
+Components: main
+Architectures: amd64 arm64 armhf
+Signed-By: /etc/apt/keyrings/packages.microsoft.gpg
+EOF
+```
+
+Atualiza a lista de pacotes:
+
+```bash
 sudo apt update
-sudo apt install -y code
+```
 
-# Verifica a instalação
+Instala o Visual Studio Code:
+
+```bash
+sudo apt install -y code
+```
+
+Verifica a instalação:
+
+```bash
 code --version
 ```
 
 ### Opção 2: Pacote `.deb` avulso oficial
 
+Entra na pasta `~/Downloads`:
+
 ```bash
 cd ~/Downloads
+```
 
-# Baixa a versão estável para Linux Debian/Ubuntu
-wget -O code.deb \
-"https://code.visualstudio.com/sha/download?build=stable&os=linux-deb-x64"
+Baixa a versão estável para Debian/Ubuntu (`amd64`):
 
-# Instala o pacote
-sudo apt install ./code.deb -y
+```bash
+wget -O code.deb "https://code.visualstudio.com/sha/download?build=stable&os=linux-deb-x64"
+```
 
-# Verifica a instalação
+Instala o pacote `.deb` baixado:
+
+```bash
+sudo apt install -y ./code.deb
+```
+
+Verifica a instalação:
+
+```bash
 code --version
 ```
 
-### Opção 3: Snap
+### Opção 3: Snap (Ubuntu e derivados com Snapd)
+
+Instala o VS Code via Snap:
 
 ```bash
 sudo snap install --classic code
@@ -271,37 +432,62 @@ sudo snap install --classic code
 
 ## 2.6 🔀 Meld e Sublime Merge
 
-```bash
-# Meld
-sudo apt install meld -y
+Instala o comparador visual de arquivos Meld:
 
-# Sublime Merge (via Snap)
+```bash
+sudo apt install -y meld
+```
+
+Instala o Sublime Merge via Snap (apenas sistemas com Snapd):
+
+```bash
 sudo snap install sublime-merge --classic
 ```
 
 ## 2.7 🐳 Docker e Docker Compose
 
-### Para Ubuntu:
+### Para Ubuntu
+
+Remove pacotes antigos ou conflitantes, caso existam:
 
 ```bash
-# Remove instalações antigas/conflitantes
-sudo apt remove $(dpkg --get-selections docker.io docker-compose docker-compose-v2 docker-doc docker-buildx podman-docker containerd runc 2>/dev/null | cut -f1)
+dpkg --get-selections docker.io docker-compose docker-compose-v2 docker-doc docker-buildx podman-docker containerd runc 2>/dev/null | cut -f1 | xargs -r sudo apt remove -y
+```
 
-# Atualiza os pacotes
+Atualiza os índices do APT:
+
+```bash
 sudo apt update
+```
 
-# Instala dependências
-sudo apt install ca-certificates curl gnupg
+Instala dependências para repositório HTTPS:
 
-# Cria o diretório das chaves
+```bash
+sudo apt install -y ca-certificates curl gnupg
+```
+
+Cria o diretório `/etc/apt/keyrings`:
+
+```bash
 sudo install -m 0755 -d /etc/apt/keyrings
+```
 
-# Adiciona a chave GPG oficial do Docker
-sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+Baixa a chave GPG oficial do Docker (Ubuntu):
+
+```bash
+sudo curl --proto '=https' --tlsv1.2 -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+```
+
+Ajusta permissão de leitura da chave:
+
+```bash
 sudo chmod a+r /etc/apt/keyrings/docker.asc
+```
 
-# Adiciona o repositório do Docker para Ubuntu
-sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+Adiciona o repositório oficial do Docker para Ubuntu:
+
+```bash
+sudo tee /etc/apt/sources.list.d/docker.sources > /dev/null <<EOF
 Types: deb
 URIs: https://download.docker.com/linux/ubuntu
 Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
@@ -309,32 +495,68 @@ Components: stable
 Architectures: $(dpkg --print-architecture)
 Signed-By: /etc/apt/keyrings/docker.asc
 EOF
-
-# Atualiza a lista de pacotes
-sudo apt update
-
-# Instala Docker Engine, CLI, containerd, Buildx e Compose
-sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
-
-# Inicia e habilita o serviço do Docker
-sudo systemctl enable --now docker
-
-# Verifica o Docker e Compose
-docker --version
-docker compose version
-
-# Permite executar Docker sem sudo
-sudo usermod -aG docker $USER
 ```
 
-### Para Debian puro:
+Atualiza o índice do APT com o novo repositório:
 
 ```bash
-# Para Debian, substitua a URL do repositório por debian:
-sudo curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc
-sudo chmod a+r /etc/apt/keyrings/docker.asc
+sudo apt update
+```
 
-sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+Instala Docker Engine, CLI, containerd, Buildx e Compose:
+
+```bash
+sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+```
+
+Habilita e inicia o serviço do Docker:
+
+```bash
+sudo systemctl enable --now docker
+```
+
+Verifica a versão do Docker:
+
+```bash
+docker --version
+```
+
+Verifica a versão do plugin Docker Compose v2:
+
+```bash
+docker compose version
+```
+
+Adiciona o usuário atual ao grupo `docker`:
+
+```bash
+sudo usermod -aG docker "$USER"
+```
+
+### Para Debian puro
+
+Cria o diretório `/etc/apt/keyrings`:
+
+```bash
+sudo install -m 0755 -d /etc/apt/keyrings
+```
+
+Baixa a chave GPG oficial do Docker (Debian):
+
+```bash
+sudo curl --proto '=https' --tlsv1.2 -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc
+```
+
+Ajusta permissão de leitura da chave:
+
+```bash
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+```
+
+Adiciona o repositório oficial do Docker para Debian:
+
+```bash
+sudo tee /etc/apt/sources.list.d/docker.sources > /dev/null <<EOF
 Types: deb
 URIs: https://download.docker.com/linux/debian
 Suites: $(. /etc/os-release && echo "$VERSION_CODENAME")
@@ -342,227 +564,417 @@ Components: stable
 Architectures: $(dpkg --print-architecture)
 Signed-By: /etc/apt/keyrings/docker.asc
 EOF
-
-sudo apt update && sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
-sudo systemctl enable --now docker
-sudo usermod -aG docker $USER
 ```
 
-> Depois de adicionar o usuário ao grupo `docker`, encerre a sessão ou execute `newgrp docker` para a alteração entrar em vigor.
+Atualiza o índice do APT:
+
+```bash
+sudo apt update
+```
+
+Instala Docker Engine e Docker Compose v2:
+
+```bash
+sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+```
+
+Habilita e inicia o serviço do Docker:
+
+```bash
+sudo systemctl enable --now docker
+```
+
+Adiciona o usuário atual ao grupo `docker`:
+
+```bash
+sudo usermod -aG docker "$USER"
+```
+
+> 💡 Após adicionar o usuário ao grupo `docker`, reinicie a sessão ou execute `newgrp docker` para usar sem `sudo`.
 
 ## 2.8 💬 Discord
 
+Entra na pasta `~/Downloads`:
+
 ```bash
 cd ~/Downloads
+```
 
-# Baixa o pacote .deb do Discord
-wget 'https://discord.com/api/download?platform=linux&format=deb' -O discord.deb
+Baixa o pacote `.deb` oficial mais recente do Discord:
 
-# Confere o arquivo baixado
+```bash
+wget -O discord.deb 'https://discord.com/api/download?platform=linux&format=deb'
+```
+
+Confere o tamanho do pacote baixado:
+
+```bash
 ls -lh discord.deb
+```
 
-# Instala o Discord
-sudo apt install ./discord.deb -y
+Instala o pacote `.deb`:
 
-# Verifica o executável
-which discord
+```bash
+sudo apt install -y ./discord.deb
+```
 
-# Verifica a versão
-discord --version
+Verifica o caminho do executável instalado:
+
+```bash
+command -v discord
 ```
 
 ## 2.9 ☕ Java / OpenJDK
 
+Atualiza os índices do APT:
+
 ```bash
-# Atualiza a lista de pacotes
 sudo apt update
+```
 
-# Instala a versão LTS do OpenJDK (ex: OpenJDK 21) ou OpenJDK 25 se disponível
+Instala o OpenJDK 21 LTS (disponível no Ubuntu 24.04+ e Debian 13+):
+
+```bash
 sudo apt install -y openjdk-21-jdk openjdk-21-jre
+```
 
-# Para versão mais recente (OpenJDK 25) quando disponível no repositório:
-# sudo apt install -y openjdk-25-jdk
+Opcional — instala o OpenJDK 25 (quando disponível no repositório da versão):
 
-# Verifica o Java
+```bash
+sudo apt install -y openjdk-25-jdk
+```
+
+Verifica a versão do runtime Java:
+
+```bash
 java --version
+```
 
-# Verifica o compilador
+Verifica a versão do compilador `javac`:
+
+```bash
 javac --version
+```
 
-# Escolhe/verifica o Java padrão
+Alterna a versão padrão do `java`:
+
+```bash
 sudo update-alternatives --config java
+```
 
-# Escolhe/verifica o compilador padrão
+Alterna a versão padrão do `javac`:
+
+```bash
 sudo update-alternatives --config javac
+```
 
-# Verifica os caminhos dos executáveis
-which java
-which javac
+Localiza o binário ativo do `java`:
 
-# Verifica o caminho real do Java
-readlink -f "$(which java)"
+```bash
+command -v java
+```
+
+Localiza o binário ativo do `javac`:
+
+```bash
+command -v javac
+```
+
+Exibe o caminho real completo do executável Java:
+
+```bash
+readlink -f "$(command -v java)"
 ```
 
 ## 2.10 🐍 Anaconda
 
+Atualiza os pacotes antes da instalação:
+
 ```bash
-# Atualiza o sistema
-sudo apt update && sudo apt upgrade -y
+sudo apt update
+```
 
-# Instala dependências
+Instala dependências gráficas e de rede necessárias ao instalador:
+
+```bash
 sudo apt install -y curl wget bzip2 ca-certificates
+```
 
-# Vai para Downloads
+Entra na pasta `~/Downloads`:
+
+```bash
 cd ~/Downloads
+```
 
-# Baixa o instalador do Anaconda
-wget https://repo.anaconda.com/archive/Anaconda3-2024.10-1-Linux-x86_64.sh -O Anaconda3-latest.sh
+Baixa o instalador do Anaconda (confira a versão e o hash SHA-256 em `repo.anaconda.com/archive/`):
 
-# Executa o instalador
+```bash
+wget -O Anaconda3-latest.sh https://repo.anaconda.com/archive/Anaconda3-2026.07-1-Linux-x86_64.sh
+```
+
+Exibe o hash SHA-256 do instalador baixado para conferência:
+
+```bash
+sha256sum Anaconda3-latest.sh
+```
+
+Executa o instalador interativo:
+
+```bash
 bash Anaconda3-latest.sh
+```
 
-# Inicializa o Conda para ZSH
+Inicializa o Conda no ZSH (após instalar o ZSH na Seção 3):
+
+```bash
 ~/anaconda3/bin/conda init zsh
+```
 
-# Aplica as alterações
+Recarrega as configurações do ZSH:
+
+```bash
 source ~/.zshrc
+```
 
-# Desativa a inicialização automática do ambiente base
+Desativa a ativação automática do ambiente `base`:
+
+```bash
 conda config --set auto_activate_base false
+```
 
-# Remove a configuração do Conda adicionada ao Bash se preferir apenas no ZSH
+Remove a configuração do Conda adicionada ao Bash, se desejar usar apenas no ZSH:
+
+```bash
 ~/anaconda3/bin/conda init --reverse bash
+```
 
-# Desativa o ambiente base da sessão atual
+Desativa o ambiente `base` na sessão atual:
+
+```bash
 conda deactivate
+```
 
-# Verifica a instalação
+Verifica a versão do Conda:
+
+```bash
 conda --version
+```
+
+Exibe o diretório base do Conda:
+
+```bash
 conda info --base
 ```
 
 ## 2.11 📦 Flatpak
 
+Instala o gerenciador Flatpak:
+
 ```bash
-# Instala o Flatpak
-sudo apt install flatpak -y
+sudo apt install -y flatpak
+```
 
-# Integra o Flatpak ao GNOME Software
-sudo apt install gnome-software-plugin-flatpak -y
+Integra o Flatpak à loja gráfica GNOME Software:
 
-# Adiciona o repositório Flathub
-sudo flatpak remote-add --if-not-exists flathub \
-https://flathub.org/repo/flathub.flatpakrepo
+```bash
+sudo apt install -y gnome-software-plugin-flatpak
+```
 
-# Verifica os repositórios Flatpak
+Adiciona o repositório oficial Flathub:
+
+```bash
+sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+```
+
+Lista os repositórios Flatpak configurados:
+
+```bash
 flatpak remotes
 ```
 
 ### Apps Flatpak recomendados
 
+> 💡 A JetBrains unificou as edições Community/Ultimate no IntelliJ IDEA e PyCharm a partir da linha 2025.3; caso algum ID antigo esteja arquivado no Flathub, utilize o JetBrains Toolbox (Seção 2.12).
+
+Instala o IntelliJ IDEA Community:
+
 ```bash
-# IntelliJ IDEA Community
-flatpak install flathub com.jetbrains.IntelliJ-IDEA-Community -y
+flatpak install -y flathub com.jetbrains.IntelliJ-IDEA-Community
+```
 
-# PyCharm Community
-flatpak install flathub com.jetbrains.PyCharm-Community -y
+Instala o PyCharm Community:
 
-# CLion
-flatpak install flathub com.jetbrains.CLion -y
+```bash
+flatpak install -y flathub com.jetbrains.PyCharm-Community
+```
 
-# PhpStorm
-flatpak install flathub com.jetbrains.PhpStorm -y
+Instala o CLion:
 
-# Android Studio
-flatpak install flathub com.google.AndroidStudio -y
+```bash
+flatpak install -y flathub com.jetbrains.CLion
+```
 
-# Visual Studio Code
-flatpak install flathub com.visualstudio.code -y
+Instala o PhpStorm:
+
+```bash
+flatpak install -y flathub com.jetbrains.PhpStorm
+```
+
+Instala o Android Studio:
+
+```bash
+flatpak install -y flathub com.google.AndroidStudio
+```
+
+Instala o Visual Studio Code:
+
+```bash
+flatpak install -y flathub com.visualstudio.code
 ```
 
 ### Permissões para IDEs via Flatpak
 
+> ⚠️ **Aviso de Segurança:** `--filesystem=host` e `--device=all` reduzem significativamente o isolamento (sandbox) do Flatpak. Aplique apenas se a IDE precisar acessar SDKs/ferramentas do sistema host.
+
+Libera acesso ao sistema de arquivos host para o VS Code:
+
 ```bash
-# VS Code
 flatpak override --user --filesystem=host com.visualstudio.code
+```
+
+Libera acesso a dispositivos para o VS Code:
+
+```bash
 flatpak override --user --device=all com.visualstudio.code
+```
 
-# Android Studio
+Libera acesso ao sistema de arquivos host para o Android Studio:
+
+```bash
 flatpak override --user --filesystem=host com.google.AndroidStudio
+```
+
+Libera acesso a dispositivos (ADB/emulador) para o Android Studio:
+
+```bash
 flatpak override --user --device=all com.google.AndroidStudio
+```
 
-# IDEs JetBrains
+Libera acesso ao sistema de arquivos host para o IntelliJ IDEA:
+
+```bash
 flatpak override --user --filesystem=host com.jetbrains.IntelliJ-IDEA-Community
-flatpak override --user --filesystem=host com.jetbrains.PyCharm-Community
-flatpak override --user --filesystem=host com.jetbrains.CLion
-flatpak override --user --filesystem=host com.jetbrains.PhpStorm
+```
 
-flatpak override --user --device=all com.jetbrains.IntelliJ-IDEA-Community
-flatpak override --user --device=all com.jetbrains.PyCharm-Community
-flatpak override --user --device=all com.jetbrains.CLion
-flatpak override --user --device=all com.jetbrains.PhpStorm
+Libera acesso ao sistema de arquivos host para o PyCharm:
+
+```bash
+flatpak override --user --filesystem=host com.jetbrains.PyCharm-Community
+```
+
+Libera acesso ao sistema de arquivos host para o CLion:
+
+```bash
+flatpak override --user --filesystem=host com.jetbrains.CLion
+```
+
+Libera acesso ao sistema de arquivos host para o PhpStorm:
+
+```bash
+flatpak override --user --filesystem=host com.jetbrains.PhpStorm
 ```
 
 ### Comandos úteis do Flatpak
 
+Lista os aplicativos Flatpak instalados:
+
 ```bash
-# Lista os aplicativos instalados
 flatpak list
+```
 
-# Atualiza os aplicativos
+Atualiza todos os aplicativos Flatpak:
+
+```bash
 flatpak update -y
+```
 
-# Remove um aplicativo
+Remove um aplicativo Flatpak pelo ID:
+
+```bash
 flatpak uninstall com.jetbrains.IntelliJ-IDEA-Community
 ```
 
 ## 2.12 🧰 JetBrains Toolbox
 
-> O JetBrains Toolbox é a forma recomendada de instalar e gerenciar IDEs JetBrains de forma centralizada.
+> O JetBrains Toolbox é a forma recomendada de instalar e gerenciar IDEs JetBrains com atualizações automáticas. Em Ubuntu 24.04+ / Debian 13+, caso falte suporte FUSE para AppImages, instale `libfuse2t64` (`libfuse2` em versões anteriores).
+
+Instala dependência de execução FUSE (Ubuntu 24.04+ / Debian 13+):
+
+```bash
+sudo apt install -y libfuse2t64
+```
+
+Entra na pasta `~/Downloads`:
 
 ```bash
 cd ~/Downloads
-
-# Baixa o JetBrains Toolbox
-wget https://download.jetbrains.com/toolbox/jetbrains-toolbox-2.8.0.51918.tar.gz
-
-# Extrai
-tar -xzf jetbrains-toolbox-*.tar.gz
-
-# Entra na pasta extraída
-cd jetbrains-toolbox-*/
-
-# Executa o Toolbox
-./jetbrains-toolbox
 ```
 
-Pelo Toolbox, é recomendado instalar:
-- IntelliJ IDEA Community
-- PyCharm Community
-- CLion
-- PhpStorm
+Baixa o pacote oficial Linux do JetBrains Toolbox (via redirecionador oficial da JetBrains):
+
+```bash
+wget -O jetbrains-toolbox.tar.gz "https://data.services.jetbrains.com/products/download?platform=linux&code=TBA"
+```
+
+Extrai o arquivo baixado:
+
+```bash
+tar -xzf jetbrains-toolbox.tar.gz
+```
+
+Executa o instalador gráfico do JetBrains Toolbox:
+
+```bash
+./jetbrains-toolbox-*/bin/jetbrains-toolbox
+```
 
 ## 2.13 📱 Android Studio
 
+> 💡 Confira a versão mais recente em `developer.android.com/studio` antes de baixar (substitua `<VERSAO>`, ex.: `2025.1.1.14`, na URL abaixo).
+
+Entra na pasta `~/Downloads`:
+
 ```bash
 cd ~/Downloads
+```
 
-# Baixa o Android Studio
-wget -O android-studio.tar.gz \
-https://redirector.gvt1.com/edgedl/android/studio/install/current/android-studio-*.tar.gz
+Baixa o tarball oficial do Android Studio:
 
-# Cria a pasta de instalação
+```bash
+wget -O android-studio.tar.gz "https://redirector.gvt1.com/edgedl/android/studio/ide-zips/<VERSAO>/android-studio-<VERSAO>-linux.tar.gz"
+```
+
+Cria o diretório de instalação em `/opt/android-studio`:
+
+```bash
 sudo mkdir -p /opt/android-studio
+```
 
-# Extrai para /opt
-sudo tar -xzf android-studio.tar.gz \
--C /opt/android-studio \
---strip-components=1
+Extrai o Android Studio para `/opt/android-studio`:
 
-# Cria um link simbólico global
+```bash
+sudo tar -xzf android-studio.tar.gz -C /opt/android-studio --strip-components=1
+```
+
+Cria um link simbólico global no `PATH`:
+
+```bash
 sudo ln -sf /opt/android-studio/bin/studio /usr/local/bin/android-studio
+```
 
-# Abre o Android Studio
+Abre o Android Studio:
+
+```bash
 android-studio
 ```
 
@@ -574,104 +986,135 @@ Na primeira inicialização, certifique-se de marcar e instalar:
 
 ## 2.14 🎥 OBS Studio
 
+Atualiza a lista de pacotes:
+
 ```bash
-# Atualiza a lista de pacotes
 sudo apt update
+```
 
-# Instala o OBS Studio
-sudo apt install obs-studio -y
+Instala o OBS Studio:
 
-# Verifica a instalação
+```bash
+sudo apt install -y obs-studio
+```
+
+Verifica a versão instalada:
+
+```bash
 obs --version
 ```
 
-Para abrir:
+Abre o OBS Studio:
+
 ```bash
 obs
 ```
 
 ## 2.15 🧲 qBittorrent
 
-### Opção 1: Via PPA oficial (Recomendado para Ubuntu e derivados)
+### Opção 1: Via PPA oficial (Apenas Ubuntu e derivados)
+
+Adiciona o PPA oficial estável do qBittorrent:
 
 ```bash
-# Adiciona o repositório PPA oficial do qBittorrent
-sudo add-apt-repository ppa:qbittorrent-team/qbittorrent-stable -y
+sudo add-apt-repository -y ppa:qbittorrent-team/qbittorrent-stable
+```
 
-# Atualiza a lista de pacotes
+Atualiza o índice do APT:
+
+```bash
 sudo apt update
+```
 
-# Instala o qBittorrent
-sudo apt install qbittorrent -y
+Instala o qBittorrent:
 
-# Verifica a versão instalada
+```bash
+sudo apt install -y qbittorrent
+```
+
+Verifica a versão instalada:
+
+```bash
 qbittorrent --version
 ```
 
 ### Opção 2: Via repositório oficial do sistema (Debian puro / APT padrão)
 
+Atualiza o índice do APT:
+
 ```bash
-# Atualiza a lista de pacotes
 sudo apt update
+```
 
-# Instala o qBittorrent disponível no repositório da distribuição
-sudo apt install qbittorrent -y
+Instala o qBittorrent:
 
-# Verifica a instalação
+```bash
+sudo apt install -y qbittorrent
+```
+
+Verifica a versão instalada:
+
+```bash
 qbittorrent --version
 ```
 
 ### Opção 3: Via Flatpak (Flathub)
 
-```bash
-# Instala o qBittorrent pelo Flathub
-flatpak install flathub org.qbittorrent.qBittorrent -y
+Instala o qBittorrent pelo Flathub:
 
-# Executa via Flatpak
+```bash
+flatpak install -y flathub org.qbittorrent.qBittorrent
+```
+
+Executa via Flatpak:
+
+```bash
 flatpak run org.qbittorrent.qBittorrent
 ```
 
-## 2.16 🛠️ GRUB Customizer
+## 2.16 🛠️ Bootloader e Alternativa ao GRUB Customizer
 
-> ⚠️ O GRUB Customizer altera a configuração do bootloader. Use com cuidado e mantenha uma forma de recuperação do sistema caso alguma alteração impeça o sistema de iniciar.
-
-```bash
-# Atualiza a lista de pacotes
-sudo apt update
-
-# Instala o GRUB Customizer
-sudo apt install grub-customizer -y
-```
-
-Para abrir:
-```bash
-grub-customizer
-```
+> ⚠️ **Aviso:** O antigo `grub-customizer` foi removido dos repositórios padrão do Debian moderno/Ubuntu por gerar scripts proxy em `/etc/grub.d/` que conflitam com atualizações do GRUB e com edições manuais (Seção 4). Para ajustes de bootloader, edite `/etc/default/grub` diretamente e execute `sudo update-grub`.
 
 ## 2.17 🔧 Git + SSH + GitHub
 
 ### Criar/configurar uma chave SSH
 
+Lista as chaves existentes na pasta `~/.ssh`:
+
 ```bash
-# Verifica a pasta SSH
 ls -la ~/.ssh
+```
 
-# Remove a chave antiga, caso necessário
-rm -f ~/.ssh/id_ed25519 ~/.ssh/id_ed25519.pub
+Cria uma nova chave Ed25519 (substitua pelo e-mail da sua conta GitHub):
 
-# Cria uma nova chave (substitua pelo e-mail associado ao GitHub)
+```bash
 ssh-keygen -t ed25519 -C "SEU_EMAIL_REAL"
+```
 
-# Inicia o SSH Agent
+> ⚠️ Só remova chaves antigas manualmente se tiver certeza de que não são mais usadas em outros serviços.
+
+Inicia o `ssh-agent` na sessão atual:
+
+```bash
 eval "$(ssh-agent -s)"
+```
 
-# Adiciona a chave ao agente
+Adiciona a chave privada ao agente SSH:
+
+```bash
 ssh-add ~/.ssh/id_ed25519
+```
 
-# Verifica a chave adicionada
+Lista as chaves carregadas no agente:
+
+```bash
 ssh-add -l
+```
 
-# Exibe a chave pública para copiar
+Exibe a chave pública para copiar e colar no GitHub:
+
+```bash
 cat ~/.ssh/id_ed25519.pub
 ```
 
@@ -683,6 +1126,8 @@ No GitHub:
 5. Clique em **Add SSH key**.
 
 ### Testar a conexão
+
+Testa a autenticação SSH com o GitHub:
 
 ```bash
 ssh -T git@github.com
@@ -696,43 +1141,73 @@ but GitHub does not provide shell access.
 
 ### Configurar identidade do Git
 
+Define o nome global nos commits:
+
 ```bash
 git config --global user.name "SEU NOME"
-git config --global user.email "SEU_EMAIL_REAL"
+```
 
-# Verifica a configuração
+Define o e-mail global nos commits:
+
+```bash
+git config --global user.email "SEU_EMAIL_REAL"
+```
+
+Lista todas as configurações globais aplicadas:
+
+```bash
 git config --global --list
 ```
 
 ### Configurar um repositório para usar SSH
 
+Entra na pasta do repositório local:
+
 ```bash
-# Entre na pasta do repositório
 cd CAMINHO/DO/SEU/REPOSITORIO
+```
 
-# Verifica o endereço remoto atual
+Verifica a URL remota atual:
+
+```bash
 git remote -v
+```
 
-# Troca HTTPS por SSH (substitua pelo endereço do seu repositório)
+Altera o remoto `origin` de HTTPS para SSH:
+
+```bash
 git remote set-url origin git@github.com:USUARIO/REPOSITORIO.git
+```
 
-# Confere novamente
+Confere o novo endereço remoto:
+
+```bash
 git remote -v
 ```
 
 ### Fluxo básico para enviar alterações
 
+Verifica o estado dos arquivos no repositório:
+
 ```bash
-# Verifica o estado do repositório
 git status
+```
 
-# Adiciona alterações
+Adiciona as alterações ao stage:
+
+```bash
 git add .
+```
 
-# Cria um commit
+Cria o commit com uma mensagem descritiva:
+
+```bash
 git commit -m "Atualiza projeto"
+```
 
-# Envia para o remoto
+Envia os commits para o repositório remoto:
+
+```bash
 git push
 ```
 
@@ -742,41 +1217,41 @@ git push
 
 ## 3.1 Instalar ZSH
 
-Instala o ZSH:
+Instala o pacote `zsh`:
 
 ```bash
-sudo apt install zsh -y
+sudo apt install -y zsh
 ```
 
-Verifica a versão:
+Verifica a versão instalada:
 
 ```bash
 zsh --version
 ```
 
-Define o ZSH como shell padrão:
+Define o ZSH como shell padrão do usuário:
 
 ```bash
-chsh -s $(which zsh)
+chsh -s "$(command -v zsh)"
 ```
 
 > Após `chsh`, encerre a sessão do usuário e faça login novamente para ativar o ZSH como shell padrão.
 
 ## 3.2 Instalar Curl e Git
 
-Instala o Curl e o Git:
+Atualiza e instala `curl` e `git`:
 
 ```bash
-sudo apt install curl git -y
+sudo apt install -y curl git
 ```
 
-Verifica a versão do Curl:
+Verifica a versão do `curl`:
 
 ```bash
 curl --version
 ```
 
-Verifica a versão do Git:
+Verifica a versão do `git`:
 
 ```bash
 git --version
@@ -784,44 +1259,46 @@ git --version
 
 ## 3.3 Instalar Oh My Zsh
 
-Instala o Oh My Zsh:
+Instala o Oh My Zsh em modo não-interativo:
 
 ```bash
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+sh -c "$(curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
 ```
 
-Abre a configuração do ZSH:
+Abre o arquivo `~/.zshrc` para inspeção:
 
 ```bash
 nano ~/.zshrc
 ```
 
-Recarrega as configurações:
+Recarrega as configurações do ZSH:
 
 ```bash
 source ~/.zshrc
 ```
 
-## 3.4 Instalar plugins
+## 3.4 Instalar plugins (opcional sem Zinit)
 
 > 💡 **Nota:** Esta etapa é **opcional** se você utilizar o **Zinit** (Seções 3.5 e 3.7). Evite ativar o mesmo plugin simultaneamente no Oh My Zsh e no Zinit.
 
-Syntax highlighting:
+Instala `zsh-syntax-highlighting` no Oh My Zsh:
 
 ```bash
-git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
+git clone https://github.com/zsh-users/zsh-syntax-highlighting.git "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting"
 ```
 
-Sugestões automáticas:
+Instala `zsh-autosuggestions` no Oh My Zsh:
 
 ```bash
-git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
+git clone https://github.com/zsh-users/zsh-autosuggestions "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-autosuggestions"
 ```
 
 ## 3.5 Instalar Zinit
 
+Clona o repositório oficial do Zinit:
+
 ```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/zdharma-continuum/zinit/HEAD/scripts/install.sh)"
+git clone --depth=1 https://github.com/zdharma-continuum/zinit.git "${XDG_DATA_HOME:-$HOME/.local/share}/zinit/zinit.git"
 ```
 
 ## 3.6 Instalar Starship
@@ -829,10 +1306,10 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/zdharma-continuum/zinit/
 Instala o Starship Prompt:
 
 ```bash
-curl -fsSL https://starship.rs/install.sh | sh
+curl --proto '=https' --tlsv1.2 -fsSL https://starship.rs/install.sh | sh -s -- -y
 ```
 
-Verifica a instalação:
+Verifica a versão do Starship:
 
 ```bash
 starship --version
@@ -840,43 +1317,77 @@ starship --version
 
 ## 3.7 Configurar o `~/.zshrc`
 
-Abra o arquivo:
+Você pode copiar diretamente o arquivo otimizado [`dotfiles/.zshrc`](../dotfiles/.zshrc) deste repositório ou editar `~/.zshrc` manualmente:
 
 ```bash
 nano ~/.zshrc
 ```
 
-Adicione ao final do arquivo:
+Conteúdo completo recomendado (alinhado com [`dotfiles/.zshrc`](../dotfiles/.zshrc)):
 
 ```zsh
-### Plugins via Zinit
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_THEME=""
+
+COMPLETION_WAITING_DOTS="true"
+DISABLE_UNTRACKED_FILES_DIRTY="true"
+ZSH_DISABLE_COMPFIX="true"
+
+plugins=(git sudo)
+[[ -f "$ZSH/oh-my-zsh.sh" ]] && source "$ZSH/oh-my-zsh.sh"
+
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=10000
+SAVEHIST=10000
+setopt HIST_IGNORE_ALL_DUPS
+setopt HIST_FIND_NO_DUPS
+setopt HIST_IGNORE_SPACE
+setopt HIST_SAVE_NO_DUPS
+setopt SHARE_HISTORY
+setopt INC_APPEND_HISTORY
 
 ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
-[[ -f "${ZINIT_HOME}/zinit.zsh" ]] && source "${ZINIT_HOME}/zinit.zsh"
+if [[ -f "${ZINIT_HOME}/zinit.zsh" ]]; then
+    source "${ZINIT_HOME}/zinit.zsh"
+    zinit light zdharma-continuum/fast-syntax-highlighting
+    zinit light zsh-users/zsh-autosuggestions
+    zinit light zsh-users/zsh-completions
+    zinit light zsh-users/zsh-history-substring-search
+    zinit light hlissner/zsh-autopair
+    # Opcionais (fzf-tab requer o pacote fzf instalado):
+    # zinit light Aloxaf/fzf-tab
+    # zinit light agkozak/zsh-z
+    # zinit light zdharma-continuum/history-search-multi-word
+fi
 
-zinit light zdharma-continuum/fast-syntax-highlighting
-zinit light zsh-users/zsh-autosuggestions
-zinit light zsh-users/zsh-completions
-zinit light zsh-users/zsh-history-substring-search
-zinit light hlissner/zsh-autopair
-# Opcionais (fzf-tab requer o pacote fzf instalado):
-# zinit light Aloxaf/fzf-tab
-# zinit light agkozak/zsh-z
-# zinit light zdharma-continuum/history-search-multi-word
+if command -v starship &> /dev/null; then
+    eval "$(starship init zsh)"
+fi
 
-### Starship Prompt
-
-eval "$(starship init zsh)"
-
-### SDKMAN
+export EDITOR="nano"
+typeset -U path
+for dir in /usr/local/go/bin "$HOME/.cargo/bin" "$HOME/bin" "$HOME/.local/bin"; do
+    [[ -d "$dir" ]] && path=("$dir" $path)
+done
+export PATH
 
 export SDKMAN_DIR="$HOME/.sdkman"
 [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+
+alias cp="cp -i"
+alias mv="mv -i"
+alias rm="rm -I"
+alias l="ls -la"
+alias ll="ls -lh"
+alias la="ls -A"
+alias ..="cd .."
+alias ...="cd ../.."
+alias c="clear"
+alias zshconfig="$EDITOR ~/.zshrc"
+alias reload="source ~/.zshrc"
 ```
 
-Salve no Nano: `Ctrl + O` → `Enter` → `Ctrl + X`.
-
-Recarrega as configurações:
+Salve no Nano (`Ctrl + O` → `Enter` → `Ctrl + X`) e recarregue:
 
 ```bash
 source ~/.zshrc
@@ -890,7 +1401,7 @@ Cria a pasta de fontes do usuário:
 mkdir -p ~/.local/share/fonts
 ```
 
-Entra na pasta:
+Entra na pasta de fontes:
 
 ```bash
 cd ~/.local/share/fonts
@@ -899,16 +1410,22 @@ cd ~/.local/share/fonts
 Baixa a JetBrains Mono Nerd Font:
 
 ```bash
-wget https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip
+wget -O JetBrainsMono.zip https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip
 ```
 
-Extrai:
+Extrai as fontes sobrescrevendo arquivos anteriores:
 
 ```bash
-unzip JetBrainsMono.zip
+unzip -o JetBrainsMono.zip
 ```
 
-Atualiza o cache de fontes:
+Remove o arquivo `.zip` temporário após extrair:
+
+```bash
+rm -f JetBrainsMono.zip
+```
+
+Atualiza o cache de fontes do sistema:
 
 ```bash
 fc-cache -fv
@@ -924,20 +1441,20 @@ Cria a pasta de configuração:
 mkdir -p ~/.config
 ```
 
-Cria e abre o arquivo de configuração:
+Abre o arquivo de configuração do Starship:
 
 ```bash
 nano ~/.config/starship.toml
 ```
 
-### Tema original
+### Tema original (alinhado com [`dotfiles/starship.toml`](../dotfiles/starship.toml))
 
 ```toml
 command_timeout = 1000
 
 format = """
 [░▒▓](#a3aed2)\
-[  ](bg:#a3aed2 fg:#090c0c)\
+[  ](bg:#a3aed2 fg:#090c0c)\
 [](bg:#769ff0 fg:#a3aed2)\
 $directory\
 [](fg:#769ff0 bg:#394260)\
@@ -1004,6 +1521,8 @@ format = '[[  $time ](fg:#a0a9cb bg:#1d2230)]($style)'
 ### Tema azul alternativo
 
 ```toml
+command_timeout = 1000
+
 format = """
 [░▒▓](#021644)\
 [   ](bg:#021644 fg:#E6ECFF)\
@@ -1013,6 +1532,7 @@ $directory\
 $git_branch\
 $git_status\
 [](fg:#0F2F73 bg:#081D4A)\
+$nodejs\
 $rust\
 $golang\
 $php\
@@ -1071,43 +1591,48 @@ format = '[[  $time ](fg:#C6D4FF bg:#061738)]($style)'
 
 ---
 
-## 📌 Observações finais
-
-Este guia fornece uma base robusta e atualizada para gerenciar e preparar máquinas baseadas no ecossistema **Debian/Ubuntu** para desenvolvimento de software de alta produtividade.
-
-> 💡 **Dica:** Realize as instalações sequencialmente por seções para validar as dependências de sistema antes dos frameworks.
-
----
-
 # 4. 🎨 Guia Completo — GRUB + Tema Vimix (Ubuntu / Debian)
-
-> **Ambiente de Referência:** Ubuntu 26.04.1 LTS / Debian e derivados.
 
 > [!WARNING]
 > **Aviso Importante & Gestão de Risco:**
-> Esta seção de customização do GRUB e instalação do tema Vimix **não é estritamente necessária** para o funcionamento do sistema operacional ou para a configuração do ambiente de desenvolvimento. Trata-se de uma alteração estética e de organização avançada do bootloader.
-> 
-> **Riscos envolvidos:**
-> - **Incapacidade de Inicialização (*Boot Loop* / Tela Preta):** Editar scripts em `/etc/grub.d/` (como o `10_linux`) ou alterar parâmetros como `GRUB_GFXMODE` pode impedir o carregamento do menu gráfico ou do próprio kernel.
-> - **Perda de Opções de Recuperação (*Recovery Mode*):** A remoção de submenus de kernels adicionais e do *Recovery Mode* elimina as vias padrão de contingência do sistema caso ocorra uma falha após atualização de drivers de vídeo ou do kernel.
-> - **Acesso Restrito ao Firmware:** Desabilitar a entrada `30_uefi-firmware` remove o atalho para as configurações de BIOS/UEFI diretamente pelo menu do GRUB.
-> - **Remoção Incorreta de Kernels:** Purgar pacotes de kernel ativos sem verificar a versão em uso (`uname -r`) pode deixar a máquina sem um kernel funcional.
-> 
-> 💡 **Recomendação:** Crie o backup recomendado (Passo 1), execute todas as verificações antes do *reboot* e tenha um pendrive de boot (*Live USB*) à mão para eventuais recuperações via `chroot`.
+> Esta seção de customização do GRUB e instalação do tema Vimix **é opcional** e envolve alterações avançadas do bootloader:
+> - Editar `/etc/grub.d/10_linux` (que pode ser sobrescrito em atualizações de `grub-common`) ou alterar `GRUB_GFXMODE` pode causar falha de inicialização se mal configurado.
+> - Remover o *Recovery Mode* ou desabilitar `30_uefi-firmware` reduz opções rápidas de contingência no boot.
+> - Purgar pacotes de kernel sem confirmar a versão ativa (`uname -r`) pode deixar o sistema sem kernel inicializável.
+>
+> 💡 **Recomendação:** Crie o backup completo (Passo 1) e tenha um Live USB à mão antes de reiniciar.
 
 ---
 
 ### 1. Criar backup do GRUB
 
+Cria a pasta de backup:
+
 ```bash
 mkdir -p ~/backup-grub
+```
 
+Faz backup de `/etc/default/grub`:
+
+```bash
 sudo cp -a /etc/default/grub ~/backup-grub/grub
+```
+
+Faz backup de `/boot/grub/grub.cfg`:
+
+```bash
 sudo cp -a /boot/grub/grub.cfg ~/backup-grub/grub.cfg
+```
+
+Faz backup da pasta `/etc/grub.d`:
+
+```bash
 sudo cp -a /etc/grub.d ~/backup-grub/grub.d
 ```
 
 ### 2. Verificar o backup
+
+Confirma os arquivos salvos no backup:
 
 ```bash
 ls -lah ~/backup-grub
@@ -1115,63 +1640,97 @@ ls -lah ~/backup-grub
 
 ### 3. Atualizar o GRUB antes da instalação do tema
 
+Regenera a configuração atual do GRUB:
+
 ```bash
 sudo update-grub
 ```
 
 ### 4. Verificar se o Windows está sendo detectado
 
+Verifica se há entrada do Windows no `grub.cfg`:
+
 ```bash
 sudo grep -i "windows" /boot/grub/grub.cfg
 ```
 
-### 5. Ir para o diretório do tema
+### 5. Clonar e acessar o repositório do tema Vimix
+
+Clona o repositório oficial `grub2-themes` em `~/Downloads`:
 
 ```bash
-cd ~/Documentos/codes/grub2-themes
+git clone --depth=1 https://github.com/vinceliuice/grub2-themes.git ~/Downloads/grub2-themes
 ```
 
-### 6. Verificar o repositório
+Entra na pasta do tema:
+
+```bash
+cd ~/Downloads/grub2-themes
+```
+
+### 6. Verificar o repositório clonado
+
+Confere o estado do repositório:
 
 ```bash
 git status
+```
+
+Confere a origem remota:
+
+```bash
 git remote -v
 ```
 
 ### 7. Verificar as opções do instalador
+
+Exibe os parâmetros aceitos pelo script do tema:
 
 ```bash
 ./install.sh --help
 ```
 
 ### 8. Instalar o ImageMagick
-> Necessário para o processamento das imagens do tema.
+
+Atualiza o índice do APT:
 
 ```bash
 sudo apt update
+```
+
+Instala o ImageMagick (usado para processar as imagens do tema):
+
+```bash
 sudo apt install -y imagemagick
 ```
 
 ### 9. Confirmar a instalação do ImageMagick
 
+Verifica a versão (ImageMagick 6 usa `convert`; ImageMagick 7+ usa `magick`):
+
 ```bash
-magick --version
+convert --version
 ```
 
-### 10. Verificar a pasta de temas
+### 10. Verificar a pasta de temas do GRUB
+
+Lista os temas atualmente instalados:
 
 ```bash
 ls -lah /usr/share/grub/themes
 ```
 
 ### 11. Instalar o Tema Vimix
-> **Opções utilizadas:** `vimix` (tema escolhido), `color` (ícones coloridos), `1080p` (resolução).
+
+Instala o tema `vimix` com ícones coloridos em resolução `1080p`:
 
 ```bash
 sudo ./install.sh -t vimix -i color -s 1080p
 ```
 
-### 12. Confirmar a configuração criada pelo tema
+### 12. Confirmar a configuração aplicada pelo tema
+
+Exibe os parâmetros relevantes no `/etc/default/grub`:
 
 ```bash
 grep -E '^(GRUB_DEFAULT|GRUB_TIMEOUT_STYLE|GRUB_TIMEOUT|GRUB_THEME|GRUB_GFXMODE|GRUB_CMDLINE_LINUX_DEFAULT|GRUB_CMDLINE_LINUX)=' /etc/default/grub
@@ -1179,19 +1738,23 @@ grep -E '^(GRUB_DEFAULT|GRUB_TIMEOUT_STYLE|GRUB_TIMEOUT|GRUB_THEME|GRUB_GFXMODE|
 
 ### 13. Verificar os arquivos do Tema Vimix
 
+Lista os arquivos instalados em `/usr/share/grub/themes/vimix`:
+
 ```bash
 ls -lah /usr/share/grub/themes/vimix
 ```
 
-### 14. Criar backup específico do `10_linux`
-> Esse arquivo será modificado para remover submenus, kernels adicionais e Recovery Mode.
+### 14. Criar backup específico do `10_linux` (opcional)
+
+Cria cópia de segurança do script `10_linux`:
 
 ```bash
 sudo cp -a /etc/grub.d/10_linux /etc/grub.d/10_linux.vimix-backup
 ```
 
 ### 15. Impedir que o backup seja executado pelo GRUB
-> Arquivos executáveis em `/etc/grub.d` são processados pelo `grub-mkconfig`. O backup deve permanecer apenas como cópia de segurança.
+
+Remove a permissão de execução do backup:
 
 ```bash
 sudo chmod -x /etc/grub.d/10_linux.vimix-backup
@@ -1199,25 +1762,23 @@ sudo chmod -x /etc/grub.d/10_linux.vimix-backup
 
 ### 16. Confirmar as permissões dos scripts
 
+Lista as permissões de `10_linux` e do backup:
+
 ```bash
 ls -l /etc/grub.d/10_linux*
-
-# Resultado esperado:
-# -rwxr-xr-x ... /etc/grub.d/10_linux
-# -rw-r--r-- ... /etc/grub.d/10_linux.vimix-backup
 ```
 
-### 17. Editar o `10_linux`
-> Alteração feita: manter somente a primeira versão do kernel como entrada principal "Ubuntu". Isso elimina entradas secundárias e submenus.
+### 17. Editar o `10_linux` (opcional — remove submenus/recovery)
+
+Abre `/etc/grub.d/10_linux` no editor:
 
 ```bash
 sudo vim /etc/grub.d/10_linux
 ```
 
-### 18. Alteração no final do `/etc/grub.d/10_linux`
-O bloco original que criava o submenu e Recovery Mode foi substituído por:
+Substitua o bloco final de submenu/recovery do arquivo `/etc/grub.d/10_linux` por:
 
-```bash
+```sh
 if [ "x$is_top_level" = xtrue ]; then
   linux_entry "${OS}" "${version}" simple \
               "${GRUB_CMDLINE_LINUX} ${GRUB_CMDLINE_LINUX_DEFAULT}"
@@ -1229,169 +1790,112 @@ done
 echo "$title_correction_code"
 ```
 
-### 19. Confirmar o final do `10_linux`
+Confirma as últimas 30 linhas de `/etc/grub.d/10_linux`:
 
 ```bash
 tail -n 30 /etc/grub.d/10_linux
 ```
 
-### 20. Remover Memtest86+ do menu
+### 18. Desabilitar Memtest86+ e UEFI Firmware Settings (opcional)
+
+Abre `/etc/default/grub` para adicionar `GRUB_DISABLE_MEMTEST=true`:
 
 ```bash
 sudo vim /etc/default/grub
 ```
 
-Adicionar/manter a linha:
+Linha a adicionar/manter em `/etc/default/grub`:
+
 ```env
 GRUB_DISABLE_MEMTEST=true
 ```
 
-### 21. Desabilitar "UEFI Firmware Settings"
-> O arquivo continua existindo, mas deixa de ser executável.
+Remove a permissão de execução de `30_uefi-firmware`:
 
 ```bash
 sudo chmod -x /etc/grub.d/30_uefi-firmware
 ```
 
-### 22. Confirmar que UEFI Firmware Settings está desabilitado
+Confirma que `30_uefi-firmware` está sem bit de execução (`-rw-r--r--`):
 
 ```bash
 ls -l /etc/grub.d/30_uefi-firmware
-
-# Deve aparecer sem "x" nas permissões:
-# -rw-r--r--
 ```
 
-### 23. Verificar os parâmetros finais do GRUB
+### 19. Verificar os parâmetros finais do GRUB
+
+Exibe os parâmetros configurados em `/etc/default/grub`:
 
 ```bash
 grep -E '^(GRUB_DEFAULT|GRUB_TIMEOUT_STYLE|GRUB_TIMEOUT|GRUB_DISABLE_MEMTEST|GRUB_THEME|GRUB_GFXMODE|GRUB_CMDLINE_LINUX_DEFAULT|GRUB_CMDLINE_LINUX)=' /etc/default/grub
-
-# Configuração esperada:
-# GRUB_DEFAULT=0
-# GRUB_TIMEOUT_STYLE=menu
-# GRUB_TIMEOUT=30
-# GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"
-# GRUB_CMDLINE_LINUX=""
-# GRUB_DISABLE_MEMTEST=true
-# GRUB_GFXMODE=1920x1080,auto
-# GRUB_THEME="/usr/share/grub/themes/vimix/theme.txt"
 ```
 
-### 24. Verificar o kernel atual
+### 20. Verificar e limpar kernels antigos com segurança
+
+Exibe a versão do kernel atualmente em execução (NUNCA remova esta versão):
 
 ```bash
 uname -r
-# Exemplo retornado: 7.0.0-31-generic
 ```
 
-### 25. Verificar os kernels instalados
+Lista todos os pacotes de kernel e headers instalados no sistema:
 
 ```bash
-dpkg -l | grep -E 'linux-image|linux-headers' | grep -E '7\.0\.0'
+dpkg -l | grep -E 'linux-image|linux-headers'
 ```
 
-### 26. Remover o kernel antigo
-> ⚠️ **ATENÇÃO:** Executar somente se o sistema estiver funcionando normalmente com o kernel atual.
+Remove um kernel antigo específico que não esteja em uso (substitua `<VERSAO_ANTIGA>` pela versão antiga confirmada acima):
 
 ```bash
-sudo apt purge \
-linux-image-7.0.0-30-generic \
-linux-headers-7.0.0-30 \
-linux-headers-7.0.0-30-generic
+sudo apt purge -y "linux-image-<VERSAO_ANTIGA>*" "linux-headers-<VERSAO_ANTIGA>*"
 ```
 
-### 27. Remover pacotes restantes do kernel antigo
-
-```bash
-sudo apt purge \
-linux-image-unsigned-7.0.0-30-generic \
-linux-main-modules-zfs-7.0.0-30-generic \
-linux-modules-7.0.0-30-generic \
-linux-tools-7.0.0-30 \
-linux-tools-7.0.0-30-generic
-```
-
-### 28. Limpar dependências desnecessárias
+Remove dependências de kernel não mais utilizadas:
 
 ```bash
 sudo apt autoremove -y
 ```
 
-### 29. Confirmar que somente o kernel atual está no `/boot`
+Confirma os arquivos de kernel restantes em `/boot`:
 
 ```bash
 ls -lah /boot | grep -E 'vmlinuz|initrd'
 ```
 
-### 30. Gerar a configuração final do GRUB
+### 21. Gerar a configuração final e validar entradas
+
+Regenera o arquivo `/boot/grub/grub.cfg`:
 
 ```bash
 sudo update-grub
 ```
 
-### 31. Verificar as entradas do menu
+Lista as entradas principais e submenus gerados:
 
 ```bash
 sudo grep -E "^(menuentry|submenu)" /boot/grub/grub.cfg
-
-# Resultado esperado:
-# menuentry 'Ubuntu' ...
-# menuentry 'Windows Boot Manager (on /dev/nvme0n1p1)' ...
 ```
 
-### 32. Confirmar remoção do "Advanced options"
-
-```bash
-sudo grep -F "Advanced options for Ubuntu" /boot/grub/grub.cfg
-# (Não deve retornar nada)
-```
-
-### 33. Confirmar remoção do Recovery Mode
+Confirma ausência de entradas de `recovery mode`:
 
 ```bash
 sudo grep -F "recovery mode" /boot/grub/grub.cfg
-# (Não deve retornar nada)
 ```
 
-### 34. Confirmar remoção do Memtest
-
-```bash
-sudo grep -i "memory test" /boot/grub/grub.cfg
-# (Não deve retornar nada)
-```
-
-### 35. Confirmar remoção do UEFI Firmware Settings
-
-```bash
-sudo grep -F "UEFI Firmware Settings" /boot/grub/grub.cfg
-# (Não deve retornar nada)
-```
-
-### 36. Confirmar novamente a entrada do Windows
+Confirma presença da entrada do Windows (em dual boot):
 
 ```bash
 sudo grep -i "Windows Boot Manager" /boot/grub/grub.cfg
 ```
 
-### 37. Confirmar ativação do Tema Vimix
+Confirma ativação do Tema Vimix em `/etc/default/grub`:
 
 ```bash
 grep -F 'GRUB_THEME="/usr/share/grub/themes/vimix/theme.txt"' /etc/default/grub
 ```
 
-### 38. Resultado Final Esperado
-
-O menu do GRUB deverá apresentar somente:
-* **Ubuntu**
-* **Windows Boot Manager**
-
-Sem entradas para *Advanced options*, *Recovery Mode*, *Memtest86+* ou *UEFI Firmware Settings*.
-
-### 39. Reiniciar o sistema
-> ⚠️ **Executar somente depois de todas as verificações acima.**
+Reinicia o sistema após validar todas as checagens acima:
 
 ```bash
 sudo reboot
 ```
-

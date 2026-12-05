@@ -73,56 +73,97 @@
 
 No Fedora, o gerenciador de pacotes principal é o **DNF**.
 
+Atualiza os metadados e todos os pacotes do sistema:
+
 ```bash
-# Atualiza os metadados e todos os pacotes do sistema
 sudo dnf upgrade --refresh -y
+```
 
-# Instala um pacote
+Instala um pacote:
+
+```bash
 sudo dnf install nome-do-pacote -y
+```
 
-# Remove um pacote
+Remove um pacote:
+
+```bash
 sudo dnf remove nome-do-pacote -y
+```
 
-# Procura um pacote nos repositórios
+Procura um pacote nos repositórios:
+
+```bash
 dnf search nome-do-pacote
+```
 
-# Mostra informações detalhadas de um pacote
+Mostra informações detalhadas de um pacote:
+
+```bash
 dnf info nome-do-pacote
+```
 
-# Lista pacotes instalados
-dnf list installed
+Lista pacotes instalados (sintaxe **DNF5**, padrão no Fedora 41+):
 
-# Remove dependências não utilizadas
+```bash
+dnf list --installed
+```
+
+Remove dependências não utilizadas:
+
+```bash
 sudo dnf autoremove -y
+```
 
-# Limpa o cache do DNF
+Limpa o cache do DNF:
+
+```bash
 sudo dnf clean all
 ```
 
 ### 🔄 Reiniciar e desligar
 
-```bash
-# Reinicia o computador
-sudo reboot
+Reinicia o computador:
 
-# Desliga o computador imediatamente
+```bash
+sudo reboot
+```
+
+Desliga o computador imediatamente:
+
+```bash
 sudo shutdown now
 ```
 
 ### 🖥️ Configurações do GNOME
 
+Define a opacidade do perfil padrão do Ptyxis para 55%:
+
 ```bash
-# Define a opacidade do perfil padrão do Ptyxis para 55%
 gsettings set org.gnome.Ptyxis.Profile:/org/gnome/Ptyxis/Profiles/$(gsettings get org.gnome.Ptyxis default-profile-uuid | tr -d \')/ opacity 0.55
+```
 
-# Desativa áreas de trabalho dinâmicas
+Desativa áreas de trabalho dinâmicas:
+
+```bash
 gsettings set org.gnome.mutter dynamic-workspaces false
+```
 
-# Define 5 áreas de trabalho
+Define 5 áreas de trabalho fixas:
+
+```bash
 gsettings set org.gnome.desktop.wm.preferences num-workspaces 5
+```
 
-# Verifica as configurações
+Verifica a configuração de áreas dinâmicas:
+
+```bash
 gsettings get org.gnome.mutter dynamic-workspaces
+```
+
+Verifica a quantidade de áreas de trabalho:
+
+```bash
 gsettings get org.gnome.desktop.wm.preferences num-workspaces
 ```
 
@@ -132,67 +173,109 @@ gsettings get org.gnome.desktop.wm.preferences num-workspaces
 
 ## 2.1 🧰 Dependências básicas
 
-```bash
-# Atualiza o sistema
-sudo dnf upgrade --refresh -y
+Atualiza o sistema:
 
-# Instala utilitários de compilação, download, compactação e ferramentas básicas
+```bash
+sudo dnf upgrade --refresh -y
+```
+
+Instala utilitários de compilação, download, compactação e ferramentas básicas (inclui `util-linux-user` necessário para `chsh`):
+
+```bash
 sudo dnf install -y \
-curl \
-wget \
-git \
-ca-certificates \
-gnupg2 \
-tar \
-unzip \
-gcc \
-gcc-c++ \
-make \
-python3
+    curl \
+    wget \
+    git \
+    ca-certificates \
+    gnupg2 \
+    tar \
+    unzip \
+    util-linux-user \
+    gcc \
+    gcc-c++ \
+    make \
+    python3
 ```
 
 ## 2.2 🖥️ Ferramentas do sistema
 
+Estrutura de diretórios em árvore:
+
 ```bash
-# Estrutura de diretórios em árvore
 sudo dnf install tree -y
+```
 
-# Personalização do GNOME
+Personalização do GNOME:
+
+```bash
 sudo dnf install gnome-tweaks -y
+```
 
-# Gerenciador de extensões do GNOME
+Gerenciador de extensões do GNOME:
+
+```bash
 sudo dnf install gnome-extensions-app -y
+```
 
-# Informações do sistema e hardware
+Informações do sistema e hardware:
+
+```bash
 sudo dnf install fastfetch -y
+```
 
-# Backup do sistema
+Backup do sistema:
+
+```bash
 sudo dnf install timeshift -y
+```
 
-# Efeito Matrix no terminal
+Efeito Matrix no terminal:
+
+```bash
 sudo dnf install cmatrix -y
+```
 
-# Visualização de áudio
+Visualização de áudio:
+
+```bash
 sudo dnf install cava -y
+```
 
-# Monitoramento de processos
+Monitoramento de processos:
+
+```bash
 sudo dnf install htop -y
+```
 
-# Monitor interativo de recursos via terminal (gtop — execute após instalar Node.js/npm na Seção 2.3)
-sudo npm install -g gtop
+Monitor interativo moderno de recursos via terminal (substituto recomendado para o antigo `gtop`):
 
-# Gerenciador de partições de disco
+```bash
+sudo dnf install btop -y
+```
+
+Gerenciador de partições de disco:
+
+```bash
 sudo dnf install gparted -y
 ```
 
 ## 2.3 🟢 Node.js e npm
 
-```bash
-# Instala Node.js e npm dos repositórios oficiais do Fedora
-sudo dnf install nodejs npm -y
+Instala Node.js e npm dos repositórios oficiais do Fedora:
 
-# Verifica as versões instaladas
+```bash
+sudo dnf install nodejs npm -y
+```
+
+Verifica a versão do Node.js:
+
+```bash
 node -v
+```
+
+Verifica a versão do npm:
+
+```bash
 npm -v
 ```
 
@@ -200,17 +283,27 @@ npm -v
 
 O **Antigravity CLI** (`agy`) é o assistente inteligente avançado de terminal e desenvolvimento.
 
+Instala o Antigravity CLI via HTTPS seguro:
+
 ```bash
-# Instala o Antigravity CLI
-curl -fsSL https://antigravity.google/cli/install.sh | bash
+curl --proto '=https' --tlsv1.2 -fsSL https://antigravity.google/cli/install.sh | bash
+```
 
-# Adiciona os binários locais ao PATH do ZSH
+Adiciona os binários locais ao `PATH` do Zsh:
+
+```bash
 echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
+```
 
-# Recarrega o ZSH
+Recarrega a configuração do Zsh:
+
+```bash
 source ~/.zshrc
+```
 
-# Verifica a instalação
+Verifica a instalação:
+
+```bash
 agy --version
 ```
 
@@ -218,27 +311,49 @@ agy --version
 
 ### Instalação pelo repositório RPM oficial da Microsoft
 
+Importa a chave GPG oficial da Microsoft:
+
 ```bash
-# Importa a chave GPG da Microsoft
 sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
+```
 
-# Adiciona o repositório do VS Code
-sudo sh -c 'echo -e "[code]\nname=Visual Studio Code\nbaseurl=https://packages.microsoft.com/yumrepos/vscode\nenabled=1\nautorefresh=1\nrepo_gpgcheck=1\ngpgcheck=1\ngpgkey=https://packages.microsoft.com/keys/microsoft.asc" > /etc/yum.repos.d/vscode.repo'
+Adiciona o repositório do VS Code compatível com DNF5 (`type=rpm-md`):
 
-# Atualiza os metadados do DNF
-sudo dnf check-update
+```bash
+sudo tee /etc/yum.repos.d/vscode.repo > /dev/null <<'EOF'
+[code]
+name=Visual Studio Code
+baseurl=https://packages.microsoft.com/yumrepos/vscode
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://packages.microsoft.com/keys/microsoft.asc
+EOF
+```
 
-# Instala o VS Code
+Verifica atualizações e atualiza metadados no DNF5 (código de saída `100` indica que há atualizações disponíveis):
+
+```bash
+sudo dnf check-upgrade
+```
+
+Instala o VS Code:
+
+```bash
 sudo dnf install code -y
+```
 
-# Verifica a versão
+Verifica a versão instalada:
+
+```bash
 code --version
 ```
 
 ## 2.6 🔀 Meld e Sublime Merge
 
+Instala o Meld (oficial):
+
 ```bash
-# Meld (Oficial)
 sudo dnf install meld -y
 ```
 
@@ -246,39 +361,62 @@ sudo dnf install meld -y
 
 ## 2.7 🐳 Docker Engine e Docker Compose
 
+Remove eventuais versões conflitantes antigas:
+
 ```bash
-# Remove versões conflitantes antigas caso existam
-sudo dnf remove docker \
-docker-client \
-docker-client-latest \
-docker-common \
-docker-latest \
-docker-latest-logrotate \
-docker-logrotate \
-docker-selinux \
-docker-engine-selinux \
-docker-engine -y
+sudo dnf remove -y \
+    docker \
+    docker-client \
+    docker-client-latest \
+    docker-common \
+    docker-latest \
+    docker-latest-logrotate \
+    docker-logrotate \
+    docker-selinux \
+    docker-engine-selinux \
+    docker-engine
+```
 
-# Adiciona o repositório oficial do Docker para Fedora
-# Se estiver no Fedora 41+ (DNF5 padrão):
-sudo dnf config-manager addrepo --from-repofile=https://download.docker.com/linux/fedora/docker-ce.repo 2>/dev/null || \
-sudo dnf config-manager --add-repo https://download.docker.com/linux/fedora/docker-ce.repo
+Adiciona o repositório oficial do Docker (sintaxe **DNF5**, padrão no Fedora 41+; em versões anteriores use `sudo dnf config-manager --add-repo ...`):
 
-# Instala Docker Engine, CLI, containerd, Buildx e Compose
+```bash
+sudo dnf config-manager addrepo --from-repofile=https://download.docker.com/linux/fedora/docker-ce.repo
+```
+
+Instala Docker Engine, CLI, containerd, Buildx e Compose:
+
+```bash
 sudo dnf install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
+```
 
-# Inicia e habilita o serviço do Docker no inicializador
+Habilita e inicia o serviço do Docker:
+
+```bash
 sudo systemctl enable --now docker
+```
 
-# Verifica as instalações
+Verifica a versão do Docker:
+
+```bash
 docker --version
+```
+
+Verifica a versão do Docker Compose:
+
+```bash
 docker compose version
+```
 
-# Testa a execução do Docker
+Testa a execução do Docker:
+
+```bash
 sudo docker run hello-world
+```
 
-# Permite executar Docker sem sudo
-sudo usermod -aG docker $USER
+Adiciona seu usuário ao grupo `docker` para executar sem `sudo`:
+
+```bash
+sudo usermod -aG docker "$USER"
 ```
 
 > Após adicionar seu usuário ao grupo `docker`, encerre a sessão ou execute `newgrp docker` para aplicar a alteração.
@@ -287,63 +425,127 @@ sudo usermod -aG docker $USER
 
 No Fedora, a opção mais prática e mantida para o Discord é o **Flatpak** via Flathub.
 
-```bash
-# Instala o Discord pelo Flathub
-flatpak install flathub com.discordapp.Discord -y
+Instala o Discord pelo Flathub:
 
-# Executa
+```bash
+flatpak install flathub com.discordapp.Discord -y
+```
+
+Executa o Discord:
+
+```bash
 flatpak run com.discordapp.Discord
 ```
 
 ## 2.9 ☕ Java / OpenJDK
 
+Instala o OpenJDK 21 LTS (ou substitua pelo pacote `java-latest-openjdk-devel` caso queira a versão mais recente):
+
 ```bash
-# Instala a versão LTS do OpenJDK (ex: OpenJDK 21) ou versão mais recente (java-latest-openjdk)
 sudo dnf install java-21-openjdk-devel -y
+```
 
-# Para a versão mais recente disponível:
-# sudo dnf install java-latest-openjdk-devel -y
+Verifica a versão do runtime Java:
 
-# Verifica o Java e o compilador
+```bash
 java --version
-javac --version
+```
 
-# Verifica o caminho dos executáveis
-which java
-which javac
-readlink -f "$(which java)"
+Verifica a versão do compilador `javac`:
+
+```bash
+javac --version
+```
+
+Verifica o caminho do executável `java`:
+
+```bash
+command -v java
+```
+
+Verifica o caminho do executável `javac`:
+
+```bash
+command -v javac
+```
+
+Resolve o caminho real do binário Java:
+
+```bash
+readlink -f "$(command -v java)"
 ```
 
 ## 2.10 🐍 Anaconda
 
+Atualiza o sistema:
+
 ```bash
-# Atualiza o sistema e instala dependências
 sudo dnf upgrade --refresh -y
+```
+
+Instala as dependências do instalador:
+
+```bash
 sudo dnf install -y curl wget bzip2 ca-certificates
+```
 
-# Vai para Downloads
+Vai para a pasta `Downloads`:
+
+```bash
 cd ~/Downloads
+```
 
-# Baixa o instalador do Anaconda
-wget https://repo.anaconda.com/archive/Anaconda3-2024.10-1-Linux-x86_64.sh -O Anaconda3-latest.sh
+Baixa o instalador oficial do Anaconda (substitua a versão se houver lançamento mais recente):
 
-# Executa o instalador
+```bash
+curl --proto '=https' --tlsv1.2 -fLo Anaconda3-latest.sh https://repo.anaconda.com/archive/Anaconda3-2026.07-1-Linux-x86_64.sh
+```
+
+Verifica o hash SHA-256 do instalador antes de executar (compare com o hash oficial da Anaconda):
+
+```bash
+sha256sum Anaconda3-latest.sh
+```
+
+Executa o instalador interativo:
+
+```bash
 bash Anaconda3-latest.sh
+```
 
-# Inicializa o Conda para ZSH
+Inicializa o Conda para Zsh:
+
+```bash
 ~/anaconda3/bin/conda init zsh
+```
 
-# Aplica as alterações
+Aplica as alterações no shell atual:
+
+```bash
 source ~/.zshrc
+```
 
-# Desativa a inicialização automática do ambiente base
+Desativa a ativação automática do ambiente `base`:
+
+```bash
 conda config --set auto_activate_base false
+```
 
-# Desativa o ambiente base da sessão atual
+Desativa o ambiente `base` da sessão atual:
+
+```bash
 conda deactivate
+```
 
-# Verifica a instalação
+Verifica a versão do Conda:
+
+```bash
 conda --version
+```
+
+Exibe o diretório base do Conda:
+
+```bash
 conda info --base
 ```
 
@@ -351,50 +553,80 @@ conda info --base
 
 O Fedora Workstation já vem com o Flatpak integrado por padrão. Ative o Flathub para acessar todo o repositório:
 
+Garante que o pacote Flatpak está instalado:
+
 ```bash
-# Instala Flatpak caso não esteja instalado
 sudo dnf install flatpak -y
+```
 
-# Adiciona o repositório Flathub
+Adiciona o repositório oficial Flathub:
+
+```bash
 sudo flatpak remote-add --if-not-exists flathub \
-https://flathub.org/repo/flathub.flatpakrepo
+    https://flathub.org/repo/flathub.flatpakrepo
+```
 
-# Lista repositórios configurados
+Lista os repositórios configurados:
+
+```bash
 flatpak remotes
 ```
 
 ### Apps Flatpak recomendados
 
+Discord:
+
 ```bash
-# Discord
 flatpak install flathub com.discordapp.Discord -y
+```
 
-# OBS Studio
+OBS Studio:
+
+```bash
 flatpak install flathub com.obsproject.Studio -y
+```
 
-# IntelliJ IDEA Community
+IntelliJ IDEA (ou gerencie pela JetBrains Toolbox na seção 2.15):
+
+```bash
 flatpak install flathub com.jetbrains.IntelliJ-IDEA-Community -y
+```
 
-# PyCharm Community
+PyCharm (versão unificada / Community no Flathub):
+
+```bash
 flatpak install flathub com.jetbrains.PyCharm-Community -y
+```
 
-# CLion
+CLion:
+
+```bash
 flatpak install flathub com.jetbrains.CLion -y
+```
 
-# PhpStorm
+PhpStorm:
+
+```bash
 flatpak install flathub com.jetbrains.PhpStorm -y
+```
 
-# Android Studio
+Android Studio:
+
+```bash
 flatpak install flathub com.google.AndroidStudio -y
 ```
 
 ## 2.12 🎥 OBS Studio
 
-```bash
-# Instala o OBS Studio pelo Flathub (recomendado para Fedora)
-flatpak install flathub com.obsproject.Studio -y
+Instala o OBS Studio pelo Flathub (recomendado no Fedora):
 
-# Executa o OBS Studio
+```bash
+flatpak install flathub com.obsproject.Studio -y
+```
+
+Executa o OBS Studio:
+
+```bash
 flatpak run com.obsproject.Studio
 ```
 
@@ -402,50 +634,75 @@ flatpak run com.obsproject.Studio
 
 ### Opção 1: Via repositórios oficiais (DNF)
 
-```bash
-# Instala o qBittorrent pelo DNF
-sudo dnf install qbittorrent -y
+Instala o qBittorrent pelo DNF:
 
-# Verifica a versão instalada
+```bash
+sudo dnf install qbittorrent -y
+```
+
+Verifica a versão instalada:
+
+```bash
 qbittorrent --version
 ```
 
 ### Opção 2: Via Flatpak (Flathub)
 
-```bash
-# Instala o qBittorrent pelo Flathub
-flatpak install flathub org.qbittorrent.qBittorrent -y
+Instala o qBittorrent pelo Flathub:
 
-# Executa via Flatpak
+```bash
+flatpak install flathub org.qbittorrent.qBittorrent -y
+```
+
+Executa via Flatpak:
+
+```bash
 flatpak run org.qbittorrent.qBittorrent
 ```
 
-## 2.14 🛠️ GRUB Customizer
+## 2.14 🛠️ Bootloader e `grubby` (substituindo o GRUB Customizer)
 
-> ⚠️ O GRUB Customizer altera as configurações do gerenciador de boot. No Fedora, verifique a disponibilidade nos repositórios habilitados antes de instalar.
+> [!WARNING]
+> **GRUB Customizer não recomendado no Fedora (BLS):** O Fedora utiliza **Boot Loader Specification (BLS)** por padrão (`/boot/loader/entries/*.conf`). O `grub-customizer` frequentemente quebra esse modelo após atualizações de kernel e foi removido/desencorajado na maioria das configurações modernas.
+
+Para inspecionar e gerenciar entradas de kernel com segurança no Fedora, utilize o utilitário nativo `grubby`:
 
 ```bash
-# Pesquisa o pacote
-dnf search grub-customizer
-
-# Se disponível:
-sudo dnf install grub-customizer -y
+sudo grubby --info=ALL
 ```
+
+Para ajustes visuais ou de configuração do `/etc/default/grub`, siga a **Seção 4** com backup prévio.
 
 ## 2.15 🧰 JetBrains Toolbox
 
+Acessa a pasta `Downloads`:
+
 ```bash
 cd ~/Downloads
+```
 
-# Baixa o JetBrains Toolbox
-wget https://download.jetbrains.com/toolbox/jetbrains-toolbox-2.8.0.51918.tar.gz
+Baixa a versão mais recente do JetBrains Toolbox pelo endpoint oficial:
 
-# Extrai
-tar -xzf jetbrains-toolbox-*.tar.gz
+```bash
+curl --proto '=https' --tlsv1.2 -fLo jetbrains-toolbox.tar.gz "https://data.services.jetbrains.com/products/download?platform=linux&code=TBA"
+```
 
-# Entra na pasta e executa
-cd jetbrains-toolbox-*/
-./jetbrains-toolbox
+Extrai o pacote compactado:
+
+```bash
+tar -xzf jetbrains-toolbox.tar.gz
+```
+
+Remove o arquivo `.tar.gz` baixado:
+
+```bash
+rm -f jetbrains-toolbox.tar.gz
+```
+
+Executa o JetBrains Toolbox (substitua `<VERSAO>` pela pasta extraída):
+
+```bash
+./jetbrains-toolbox-<VERSAO>/bin/jetbrains-toolbox
 ```
 
 ## 2.16 📱 Android Studio
@@ -466,20 +723,33 @@ Na primeira inicialização, instale:
 
 ### Criar/configurar uma chave SSH
 
+Verifica se já existem chaves SSH:
+
 ```bash
-# Verifica se já existem chaves
 ls -la ~/.ssh
+```
 
-# Cria uma nova chave SSH
+Cria uma nova chave SSH Ed25519:
+
+```bash
 ssh-keygen -t ed25519 -C "SEU_EMAIL_REAL"
+```
 
-# Inicia o agente SSH
+Inicia o agente SSH:
+
+```bash
 eval "$(ssh-agent -s)"
+```
 
-# Adiciona a chave ao agente
+Adiciona a chave privada ao agente SSH:
+
+```bash
 ssh-add ~/.ssh/id_ed25519
+```
 
-# Exibe a chave pública para copiar
+Exibe a chave pública para copiar no GitHub:
+
+```bash
 cat ~/.ssh/id_ed25519.pub
 ```
 
@@ -498,19 +768,41 @@ ssh -T git@github.com
 
 ### Configurar identidade global do Git
 
+Define seu nome global no Git:
+
 ```bash
 git config --global user.name "SEU NOME"
-git config --global user.email "SEU_EMAIL_REAL"
+```
 
-# Verifica a configuração
+Define seu e-mail global no Git:
+
+```bash
+git config --global user.email "SEU_EMAIL_REAL"
+```
+
+Verifica a configuração global aplicada:
+
+```bash
 git config --global --list
 ```
 
 ### Configurar repositório para SSH
 
+Entra no diretório do projeto:
+
 ```bash
 cd CAMINHO/DO/SEU/REPOSITORIO
+```
+
+Altera o remoto `origin` para usar SSH:
+
+```bash
 git remote set-url origin git@github.com:USUARIO/REPOSITORIO.git
+```
+
+Confirma as URLs configuradas:
+
+```bash
 git remote -v
 ```
 
@@ -535,7 +827,7 @@ zsh --version
 Define o ZSH como shell padrão:
 
 ```bash
-chsh -s $(which zsh)
+chsh -s "$(command -v zsh)"
 ```
 
 > Encerre a sessão e faça login novamente para ativar o ZSH.
@@ -549,7 +841,7 @@ sudo dnf install curl git -y
 ## 3.3 Instalar Oh My Zsh
 
 ```bash
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+sh -c "$(curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 ```
 
 ## 3.4 Instalar plugins
@@ -559,19 +851,19 @@ sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/too
 Syntax Highlighting:
 
 ```bash
-git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
+git clone https://github.com/zsh-users/zsh-syntax-highlighting.git "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting"
 ```
 
 Autosuggestions:
 
 ```bash
-git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
+git clone https://github.com/zsh-users/zsh-autosuggestions "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-autosuggestions"
 ```
 
 ## 3.5 Instalar Zinit
 
 ```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/zdharma-continuum/zinit/HEAD/scripts/install.sh)"
+bash -c "$(curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/zdharma-continuum/zinit/HEAD/scripts/install.sh)"
 ```
 
 ## 3.6 Instalar Starship Prompt
@@ -579,7 +871,7 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/zdharma-continuum/zinit/
 Instala o Starship Prompt:
 
 ```bash
-curl -fsSL https://starship.rs/install.sh | sh
+curl --proto '=https' --tlsv1.2 -fsSL https://starship.rs/install.sh | sh
 ```
 
 Verifica a instalação:
@@ -644,16 +936,22 @@ Entra na pasta:
 cd ~/.local/share/fonts
 ```
 
-Baixa a JetBrains Mono Nerd Font:
+Baixa a JetBrains Mono Nerd Font via HTTPS seguro:
 
 ```bash
-wget https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip
+curl --proto '=https' --tlsv1.2 -fLO https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip
 ```
 
 Extrai:
 
 ```bash
-unzip JetBrainsMono.zip
+unzip -o JetBrainsMono.zip
+```
+
+Remove o arquivo compactado após extrair:
+
+```bash
+rm -f JetBrainsMono.zip
 ```
 
 Atualiza o cache de fontes:
@@ -757,9 +1055,11 @@ format = """
 [   ](bg:#021644 fg:#E6ECFF)\
 [](bg:#0A2A66 fg:#021644)\
 $directory\
+[](fg:#0A2A66 bg:#0F2F73)\
 $git_branch\
 $git_status\
 [](fg:#0F2F73 bg:#081D4A)\
+$nodejs\
 $rust\
 $golang\
 $php\
@@ -828,6 +1128,10 @@ Este guia fornece uma base atualizada e robusta para o ambiente **Fedora Linux**
 
 > **Ambiente de Referência:** Fedora Linux / RHEL e derivados.
 
+> [!NOTE]
+> **Boot Loader Specification (BLS) no Fedora:**
+> O Fedora moderno utiliza **BLS** (`GRUB_ENABLE_BLSCFG=true` em `/etc/default/grub`), armazenando as entradas de kernel em `/boot/loader/entries/*.conf` em vez de blocos `menuentry` estáticos gerados pelo `10_linux` dentro de `/boot/grub2/grub.cfg`. Caso utilize BLS ativo, personalize entradas e parâmetros do kernel com `sudo grubby` antes de recorrer à edição manual do `10_linux`.
+
 > [!WARNING]
 > **Aviso Importante & Gestão de Risco:**
 > Esta seção de customização do GRUB e instalação do tema Vimix **não é estritamente necessária** para o funcionamento do sistema operacional ou para a configuração do ambiente de desenvolvimento. Trata-se de uma alteração estética e de organização avançada do bootloader.
@@ -844,11 +1148,27 @@ Este guia fornece uma base atualizada e robusta para o ambiente **Fedora Linux**
 
 ### 1. Criar backup do GRUB
 
+Cria o diretório de backup:
+
 ```bash
 mkdir -p ~/backup-grub
+```
 
+Faz backup do arquivo `/etc/default/grub`:
+
+```bash
 sudo cp -a /etc/default/grub ~/backup-grub/grub
+```
+
+Faz backup do `/boot/grub2/grub.cfg` (ou do caminho EFI se necessário):
+
+```bash
 sudo cp -a /boot/grub2/grub.cfg ~/backup-grub/grub.cfg 2>/dev/null || sudo cp -a /boot/efi/EFI/fedora/grub.cfg ~/backup-grub/grub.cfg
+```
+
+Faz backup dos scripts em `/etc/grub.d`:
+
+```bash
 sudo cp -a /etc/grub.d ~/backup-grub/grub.d
 ```
 
@@ -870,16 +1190,31 @@ sudo grub2-mkconfig -o /boot/grub2/grub.cfg
 sudo grep -i "windows" /boot/grub2/grub.cfg
 ```
 
-### 5. Ir para o diretório do tema
+### 5. Obter e acessar o diretório do tema
+
+Clona o repositório oficial do `grub2-themes`:
 
 ```bash
-cd ~/Documentos/codes/grub2-themes
+git clone https://github.com/vinceliuice/grub2-themes.git ~/grub2-themes
+```
+
+Entra no diretório do tema:
+
+```bash
+cd ~/grub2-themes
 ```
 
 ### 6. Verificar o repositório
 
+Verifica o status do repositório:
+
 ```bash
 git status
+```
+
+Verifica os remotos configurados:
+
+```bash
 git remote -v
 ```
 
@@ -953,9 +1288,9 @@ sudo vim /etc/grub.d/10_linux
 ```
 
 ### 18. Alteração no final do `/etc/grub.d/10_linux`
-O bloco original que criava o submenu e Recovery Mode foi substituído por:
+O bloco original do arquivo `/etc/grub.d/10_linux` que criava o submenu e Recovery Mode foi substituído por:
 
-```bash
+```sh
 if [ "x$is_top_level" = xtrue ]; then
   linux_entry "${OS}" "${version}" simple \
               "${GRUB_CMDLINE_LINUX} ${GRUB_CMDLINE_LINUX_DEFAULT}"

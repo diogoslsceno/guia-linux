@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>guia-linux — Auditoria Completa e Plano de Refatoração</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-alt: #1f2630;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --green: #2ea043;
+      --green-bg: rgba(46, 160, 67, 0.16);
+      --amber: #d29922;
+      --amber-bg: rgba(210, 153, 34, 0.16);
+      --red: #f85149;
+      --red-bg: rgba(248, 81, 73, 0.16);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f3f6;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --muted: #656d76;
+      --accent: #0969da;
+      --green: #1a7f37;
+      --green-bg: rgba(26, 127, 55, 0.12);
+      --amber: #9a6700;
+      --amber-bg: rgba(154, 103, 0, 0.12);
+      --red: #cf222e;
+      --red-bg: rgba(207, 34, 46, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+    }
+    .container { max-width: 1160px; margin: 0 auto; display: grid; gap: 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.48rem; }
+    h2 { margin: 0 0 12px; font-size: 1.12rem; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .badge.ok { color: var(--green); background: var(--green-bg); border-color: var(--green); }
+    .badge.warn { color: var(--amber); background: var(--amber-bg); border-color: var(--amber); }
+    .badge.crit { color: var(--red); background: var(--red-bg); border-color: var(--red); }
+    .badge.info { color: var(--accent); background: rgba(88, 166, 255, 0.12); border-color: var(--accent); }
+    button {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    button:hover { border-color: var(--accent); }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .kpi {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .kpi-label { font-size: 0.8rem; color: var(--muted); }
+    .kpi-value { font-size: 1.35rem; font-weight: 700; margin: 4px 0; }
+    .kpi-sub { font-size: 0.82rem; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    ul { margin: 6px 0 0; padding-left: 20px; }
+    li { margin: 4px 0; }
+    details {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    summary { cursor: pointer; font-weight: 600; }
+    code { font-family: var(--mono); font-size: 0.85em; }
+    .checklist label { display: flex; align-items: center; gap: 10px; padding: 6px 0; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="card header">
+      <div>
+        <h1>guia-linux — Auditoria Integral e Plano de Refatoração</h1>
+        <p class="subtitle">
+          Diagnóstico e refatoração dos 7 guias (<code>guias/*.md</code>), 6 scripts (<code>scripts/*.sh</code> e <code>scripts/lib/common.sh</code>), 3 dotfiles, suíte de validação (<code>tests/validate_repo.py</code> + CI) e do legado <code>GuiaBaseDebian.txt</code>.
+        </p>
+        <div class="meta">
+          <span class="badge ok">DADOS PESSOAIS REMOVIDOS NO LEGADO</span>
+          <span class="badge ok">850 BLOCOS EXECUTÁVEIS DE COMANDO ÚNICO</span>
+          <span class="badge ok">SCRIPTS MODULARIZADOS &amp; CI CRIADO</span>
+          <span class="badge ok">VALIDAÇÃO AUTOMATIZADA 100% APROVADA</span>
+        </div>
+      </div>
+      <button id="themeToggle" type="button">Alternar tema</button>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Blocos Multi-Comando</div>
+        <div class="kpi-value">135 blocos</div>
+        <div class="kpi-sub">Debian (34), Arch (25), Fedora (24), Termux (22), Win (18), openSUSE (9), WSL (3)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Erros / Bugs Quebrados</div>
+        <div class="kpi-value">12+ itens</div>
+        <div class="kpi-sub">URL wildcard, DNF5, BLS GRUB, --unsafe-perm, Winget ID, rmdir PS</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Riscos de Segurança</div>
+        <div class="kpi-value">6 vetores</div>
+        <div class="kpi-sub">/tmp previsível, rm -f ~/.ssh, sudo npm, --noconfirm AUR, --auth none, PII</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Duplicação em Scripts</div>
+        <div class="kpi-value">4 scripts</div>
+        <div class="kpi-sub">setup-{debian,arch,fedora,termux}.sh → unificar em scripts/lib/common.sh</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Achados Críticos e de Segurança (Prioridade Alta)</h2>
+      <table>
+        <thead>
+          <tr><th>Severidade</th><th>Local</th><th>Problema Identificado</th><th>Correção Planejada</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge ok">CORRIGIDO</span></td>
+            <td><code>guias/legado/GuiaBaseDebian.txt</code> (antigo <code>GuiaTerminalBaseDebian.txt</code>)</td>
+            <td>Arquivo bruto original continha caminho de usuário local real, nome completo e URL de repositório pessoal.</td>
+            <td>Movido para <code>guias/legado/GuiaBaseDebian.txt</code> (mantendo raiz e <code>guias/*.md</code> limpos), com cabeçalho <code>[LEGADO]</code> e placeholders genéricos.</td>
+          </tr>
+          <tr>
+            <td><span class="badge ok">CORRIGIDO</span></td>
+            <td><code>scripts/setup-debian.sh</code>, <code>setup-fedora.sh</code> e <code>scripts/lib/common.sh</code></td>
+            <td><code>TMP_ZIP="/tmp/JetBrainsMono.zip"</code> usava caminho previsível em <code>/tmp</code> (CWE-377) e código repetido entre os 4 scripts.</td>
+            <td>Extraído para <code>scripts/lib/common.sh</code> com <code>mktemp -d</code> + <code>trap ... RETURN</code>, TLS 1.2 obrigatório e <code>bash -n</code> validado nos scripts.</td>
+          </tr>
+          <tr>
+            <td><span class="badge ok">CORRIGIDO</span></td>
+            <td><code>debian.md</code> e <code>termux.md</code></td>
+            <td><code>rm -f ~/.ssh/id_ed25519 ~/.ssh/id_ed25519.pub</code> incluído no fluxo padrão de criação de chave SSH apagava chaves existentes sem confirmação.</td>
+            <td>Remoção automática retirada do fluxo padrão; substituída por listagem segura (<code>ls -la ~/.ssh</code>) e alerta antes de gerar nova chave.</td>
+          </tr>
+          <tr>
+            <td><span class="badge ok">CORRIGIDO</span></td>
+            <td>Guias Linux &amp; Windows</td>
+            <td><code>sudo npm install -g gtop</code>, <code>yay --noconfirm</code>, <code>Install-Module -SkipPublisherCheck</code>, <code>code-server --auth none</code>, <code>irm|iex</code> sem avisos e <code>curl|sh</code> sem TLS 1.2.</td>
+            <td>Substituído <code>gtop</code> por <code>btop</code>/<code>btop4win</code>; removido <code>--noconfirm</code> do <code>yay</code> e <code>-SkipPublisherCheck</code>; adicionados alertas de segurança e <code>curl --proto '=https' --tlsv1.2</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Principais Comandos Quebrados ou Desatualizados por Ecossistema</h2>
+      <table>
+        <thead>
+          <tr><th>Arquivo</th><th>Problemas Reais Encontrados</th><th>Atualização Planejada</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>guias/debian.md</code></td>
+            <td>
+              • URL Android Studio com <code>*</code> literal (404)<br />
+              • <code>apt-transport-https</code> e <code>chrome-gnome-shell</code> obsoletos<br />
+              • <code>software-properties-common</code> removido no Debian 13 Trixie<br />
+              • <code>grub-customizer</code> removido/conflita com Seção 4<br />
+              • Kernel hardcoded <code>7.0.0-30-generic</code> e caminho local hardcoded do tema GRUB<br />
+              • Anaconda <code>2024.10-1</code> mais velha que o <code>.txt</code> (<code>2026.07-1</code>)<br />
+              • VS Code <code>.list</code> legado e falta de <code>/etc/apt/keyrings</code> no bloco Debian puro
+            </td>
+            <td>
+              Separar todos os 34 blocos em 1 comando cada; migrar VS Code para <code>.sources</code> (DEB822); corrigir URL/instruções Android Studio, JetBrains Toolbox e Anaconda; alinhar pré-requisitos (ZSH/Node); generalizar GRUB com <code>git clone</code> e detecção dinâmica; incorporar itens válidos do <code>.txt</code> (Gemini CLI, plugins Zinit opcionais).
+            </td>
+          </tr>
+          <tr>
+            <td><code>guias/fedora.md</code></td>
+            <td>
+              • DNF5 (Fedora 41+): <code>dnf list installed</code> e <code>check-update</code> quebrados<br />
+              • <code>vscode.repo</code> com <code>autorefresh=1</code> (Zypper)<br />
+              • Seção 4 GRUB ignora <code>GRUB_ENABLE_BLSCFG=true</code> (BLS)<br />
+              • Omite <code>util-linux-user</code> antes de <code>chsh</code>; Flatpaks JetBrains Community descontinuados (2025.3+)
+            </td>
+            <td>
+              Atualizar para <code>dnf list --installed</code> e <code>dnf check-upgrade</code>; corrigir <code>vscode.repo</code>; documentar BLS corretamente na Seção 4; instalar <code>util-linux-user</code>; atualizar Flatpaks/URLs e separar os 24 blocos.
+            </td>
+          </tr>
+          <tr>
+            <td><code>guias/arch.md</code></td>
+            <td>
+              • <code>pacman -Qtdq | sudo pacman -Rns -</code> sem <code>--noconfirm</code> trava no stdin<br />
+              • <code>pacman -S</code> sem <code>-Syu --needed</code> causa partial upgrade<br />
+              • <code>yay --noconfirm</code> inseguro; Starship via <code>curl|sh</code> em vez de <code>pacman -S starship</code>
+            </td>
+            <td>
+              Corrigir <code>pacman -Rns --noconfirm -</code>; usar <code>pacman -Syu --needed</code>; remover <code>--noconfirm</code> de AUR; usar pacote oficial <code>starship</code>; corrigir <code>$nodejs</code> no tema azul e separar 25 blocos.
+            </td>
+          </tr>
+          <tr>
+            <td><code>guias/termux.md</code></td>
+            <td>
+              • <code>npm install -g code-server --unsafe-perm</code> quebra no npm 7+<br />
+              • Antigravity CLI binário glibc não roda nativo em Bionic libc<br />
+              • <code>ifconfig</code> sem <code>net-tools</code>; mistura <code>pkg</code>/<code>apt</code>; <code>code-server --auth none</code>
+            </td>
+            <td>
+              Remover <code>--unsafe-perm</code>; orientar <code>proot-distro</code> para binários glibc; usar <code>ip addr</code>/<code>termux-wifi-connectioninfo</code>; alinhar <code>termux.properties</code> com <code>dotfiles/</code>; separar 22 blocos.
+            </td>
+          </tr>
+          <tr>
+            <td><code>guias/windows.md</code></td>
+            <td>
+              • Winget ID inexistente <code>RomanSetik.JetBrainsMonoNerdFont</code><br />
+              • Seção 8 mistura PowerShell e <code>rmdir /s /q</code> (que falha no PS) + <code>select vol 1</code> fixo no <code>diskpart</code><br />
+              • <code>Python.Python.3.12</code> antigo; <code>GnuWin32.Tree</code> morto; <code>-SkipPublisherCheck</code> inseguro; referência falsa a <code>scoop</code>
+            </td>
+            <td>
+              Corrigir para <code>DEVCOM.JetBrainsMonoNerdFont</code> e Python atual (3.13/3.14); separar <code>cmd</code> vs PowerShell e comandos interativos do <code>diskpart</code>; remover <code>-SkipPublisherCheck</code> e <code>GnuWin32.Tree</code>; separar 18 blocos.
+            </td>
+          </tr>
+          <tr>
+            <td><code>guias/opensuse.md</code> &amp; <code>wsl.md</code></td>
+            <td>
+              • Blocos agrupados nas seções 1.7, 2.2–2.9 (openSUSE) e 1.1, 3.4, 3.5 (WSL)<br />
+              • <code>chsh -s $(which zsh)</code> e <code>gtop</code> via <code>sudo npm</code>
+            </td>
+            <td>
+              Separar todos os blocos em 1 comando único cada; trocar <code>gtop</code> por <code>htop</code>/<code>btop</code>; usar <code>command -v zsh</code>.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Plano de Execução em Etapas (Padrão Spec-Kit / Superpowers / Strix)</h2>
+      <details open>
+        <summary>Status das Etapas de Execução</summary>
+        <ul>
+          <li><strong>Etapa 1 — Legado + Scripts Seguros &amp; Dotfiles [CONCLUÍDA]:</strong> <code>guias/legado/GuiaBaseDebian.txt</code> sanitizado e organizado em subpasta de legado; <code>scripts/lib/common.sh</code> criado; <code>setup-{debian,arch,fedora,termux}.sh</code> e <code>install.sh</code> refatorados e validados com <code>bash -n</code>; <code>dotfiles/starship.toml</code> e <code>dotfiles/.zshrc</code> corrigidos.</li>
+          <li><strong>Etapa 2 — Guias Debian &amp; WSL [CONCLUÍDA NO DISCO]:</strong> <code>guias/debian.md</code> e <code>guias/wsl.md</code> atualizados (DEB822, Anaconda 2026.07-1 + sha256sum, Gemini CLI, GRUB genérico, TLS 1.2) e todos os blocos executáveis divididos em 1 comando único cada.</li>
+          <li><strong>Etapa 3 — Guias Fedora, Arch &amp; openSUSE [CONCLUÍDA NO DISCO]:</strong> <code>guias/fedora.md</code> (DNF5/BLS/util-linux-user), <code>guias/arch.md</code> (Pacman seguro/AUR sem --noconfirm/starship oficial) e <code>guias/opensuse.md</code> atualizados com blocos de comando único.</li>
+          <li><strong>Etapa 4 — Guias Termux, Windows &amp; README [CONCLUÍDA NO DISCO]:</strong> <code>guias/termux.md</code> (Bionic/proot-distro, sem <code>--unsafe-perm</code>, alerta <code>--auth none</code>), <code>guias/windows.md</code> (<code>DEVCOM.JetBrainsMonoNerdFont</code>, Python 3.13, CMD vs PowerShell, <code>diskpart</code> dinâmico) e <code>README.md</code> atualizados.</li>
+          <li><strong>Etapa 5 — Validação Automatizada &amp; CI [APROVADA]:</strong> <code>tests/validate_repo.py</code> e <code>.github/workflows/ci.yml</code> criados; execução de <code>python3 tests/validate_repo.py</code> e <code>bash -n</code> aprovada sem falhas (6 scripts shell, 7 guias Markdown com 850 blocos executáveis de comando único e <code>guias/legado/GuiaBaseDebian.txt</code> validados).</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Checklist de Decisões Implementadas</summary>
+        <div class="checklist">
+          <label><input type="checkbox" data-gl="sanitize" checked /> Dados pessoais substituídos por placeholders genéricos em <code>GuiaBaseDebian.txt</code> e nos guias.</label>
+          <label><input type="checkbox" data-gl="singlecmd" checked /> Todos os blocos executáveis multi-comando nos 7 guias divididos em blocos individuais de comando único (arquivos de config inteiros preservados).</label>
+          <label><input type="checkbox" data-gl="ci" checked /> Suíte <code>tests/validate_repo.py</code>, <code>bash -n</code> e workflow <code>.github/workflows/ci.yml</code> validados e aprovados.</label>
+        </div>
+      </details>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const saved = localStorage.getItem("gl_audit_theme");
+      if (saved === "light") root.setAttribute("data-theme", "light");
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "light" ? "" : "light";
+        if (next) root.setAttribute("data-theme", "light");
+        else root.removeAttribute("data-theme");
+        localStorage.setItem("gl_audit_theme", next || "dark");
+      });
+      document.querySelectorAll("[data-gl]").forEach((cb) => {
+        const key = "gl_check_" + cb.dataset.gl;
+        const stored = localStorage.getItem(key);
+        if (stored !== null) cb.checked = stored === "true";
+        cb.addEventListener("change", () => localStorage.setItem(key, String(cb.checked)));
+      });
+    })();
+  </script>
+</body>
+</html>

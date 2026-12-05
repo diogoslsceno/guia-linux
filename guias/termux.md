@@ -62,12 +62,21 @@
 
 No Termux, o usuário padrão gerencia seu próprio diretório `$HOME` sem necessidade de `sudo`.
 
-```bash
-# Adiciona permissão de execução a um script
-chmod +x script.sh
+Adiciona permissão de execução a um script:
 
-# Permissões de leitura e escrita padrão
+```bash
+chmod +x script.sh
+```
+
+Permissão padrão para arquivos de texto/configuração (`rw-r--r--`):
+
+```bash
 chmod 644 arquivo.txt
+```
+
+Permissão padrão para diretórios (`rwxr-xr-x`):
+
+```bash
 chmod 755 pasta/
 ```
 
@@ -95,53 +104,91 @@ O Termux possui combinações especiais utilizando os botões físicos de volume
 
 ### 🛠️ Comandos de controle da sessão
 
+Limpa o buffer da tela:
+
 ```bash
-# Limpa o buffer da tela
 clear
+```
 
-# Mostra o histórico de comandos digitados
+Mostra o histórico de comandos digitados:
+
+```bash
 history
+```
 
-# Recarrega as configurações do ZSH
+Recarrega as configurações do ZSH:
+
+```bash
 source ~/.zshrc
+```
 
-# Recarrega configurações visuais e propriedades do Termux
+Recarrega configurações visuais e propriedades do Termux:
+
+```bash
 termux-reload-settings
+```
 
-# Encerra a sessão do terminal
+Encerra a sessão do terminal:
+
+```bash
 exit
 ```
 
-## 1.7 📦 Gerenciamento de pacotes com PKG e APT
+## 1.7 📦 Gerenciamento de pacotes com PKG
 
-No Termux, o utilitário recomendado é o **`pkg`**, que funciona como um invólucro (*wrapper*) inteligente e otimizado sobre o `apt`.
+No Termux, o utilitário recomendado é o **`pkg`**, que funciona como um invólucro (*wrapper*) otimizado sobre o `apt` (escolhendo mirrors ativos automaticamente).
+
+Atualiza os índices de repositórios:
 
 ```bash
-# Atualiza os índices de repositórios e todos os pacotes instalados
-pkg update && pkg upgrade -y
+pkg update
+```
 
-# Alternativa direta com APT
-apt update && apt full-upgrade -y
+Atualiza todos os pacotes instalados:
 
-# Instala um pacote
+```bash
+pkg upgrade -y
+```
+
+Instala um pacote:
+
+```bash
 pkg install nome-do-pacote -y
+```
 
-# Remove um pacote
+Remove um pacote:
+
+```bash
 pkg uninstall nome-do-pacote
+```
 
-# Remove pacotes e dependências órfãs
+Remove dependências órfãs (via `apt`):
+
+```bash
 apt autoremove -y
+```
 
-# Procura um pacote nos repositórios
+Procura um pacote nos repositórios:
+
+```bash
 pkg search nome-do-pacote
+```
 
-# Exibe informações detalhadas de um pacote
+Exibe informações detalhadas de um pacote:
+
+```bash
 pkg show nome-do-pacote
+```
 
-# Lista todos os pacotes instalados
+Lista todos os pacotes instalados:
+
+```bash
 pkg list-installed
+```
 
-# Limpa o cache de pacotes baixados
+Limpa o cache de pacotes baixados:
+
+```bash
 pkg clean
 ```
 
@@ -158,14 +205,21 @@ termux-change-repo
 
 O ecossistema Termux disponibiliza repositórios adicionais mantidos pela comunidade:
 
+Repositório com ferramentas de ambiente gráfico X11:
+
 ```bash
-# Repositório com ferramentas de ambiente gráfico X11
 pkg install x11-repo -y
+```
 
-# Repositório de utilitários para dispositivos com root
+Repositório de utilitários para dispositivos com root:
+
+```bash
 pkg install root-repo -y
+```
 
-# Termux User Repository (TUR) - Pacotes comunitários extras
+Termux User Repository (TUR — pacotes comunitários extras):
+
+```bash
 pkg install tur-repo -y
 ```
 
@@ -194,64 +248,103 @@ Após conceder a permissão no pop-up do Android, o diretório `~/storage` será
 
 Pacotes fundamentais para downloads, certificados, manipulação de arquivos e compilações:
 
+Atualiza os índices dos repositórios do Termux:
+
 ```bash
-pkg update && pkg install -y \
-curl \
-wget \
-git \
-ca-certificates \
-gnupg \
-tar \
-unzip \
-zip \
-jq \
-build-essential \
-clang \
-make
+pkg update
+```
+
+Instala os pacotes base necessários para downloads, certificados, compactação e compilação:
+
+```bash
+pkg install -y \
+    curl \
+    wget \
+    git \
+    ca-certificates \
+    gnupg \
+    tar \
+    unzip \
+    zip \
+    jq \
+    build-essential \
+    clang \
+    make
 ```
 
 ## 2.2 🖥️ Ferramentas CLI do sistema
 
+Estrutura de diretórios em árvore:
+
 ```bash
-# Estrutura de diretórios em árvore
 pkg install tree -y
+```
 
-# Informações detalhadas do sistema e hardware
+Informações detalhadas do sistema e hardware:
+
+```bash
 pkg install fastfetch -y
+```
 
-# Monitor interativo de processos
+Monitor interativo de processos:
+
+```bash
 pkg install htop -y
+```
 
-# Monitor interativo de recursos via terminal (gtop — execute após instalar Node.js/npm na Seção 2.3)
-npm install -g gtop
+Monitor interativo moderno de recursos via terminal (substituto recomendado para o antigo `gtop`):
 
-# Multiplexador de terminal (essencial para dividir tela e manter sessões ativas)
+```bash
+pkg install btop -y
+```
+
+Multiplexador de terminal (essencial para dividir tela e manter sessões ativas):
+
+```bash
 pkg install tmux -y
+```
 
-# Analisador interativo de uso de disco
+Analisador interativo de uso de disco:
+
+```bash
 pkg install ncdu -y
+```
 
-# Editor moderno de terminal
+Editor moderno de terminal:
+
+```bash
 pkg install micro -y
+```
 
-# Efeito Matrix no terminal
+Efeito Matrix no terminal:
+
+```bash
 pkg install cmatrix -y
+```
 
-# Ferramentas nativas do Termux
+Ferramentas nativas do Termux:
+
+```bash
 pkg install termux-tools -y
 ```
 
 ## 2.3 🟢 Node.js e npm
 
+Instala o Node.js versão LTS (recomendada; ou troque `nodejs-lts` por `nodejs` para a versão Current):
+
 ```bash
-# Instala o Node.js versão LTS (recomendada)
 pkg install nodejs-lts -y
+```
 
-# Caso prefira a versão Current mais recente:
-# pkg install nodejs -y
+Verifica a versão do Node.js:
 
-# Verifica as versões instaladas
+```bash
 node -v
+```
+
+Verifica a versão do npm:
+
+```bash
 npm -v
 ```
 
@@ -262,17 +355,30 @@ npm -v
 
 O **Antigravity CLI** (`agy`) é o assistente inteligente avançado de terminal e desenvolvimento.
 
+> [!NOTE]
+> **Compatibilidade Bionic libc no Android:** O Termux utiliza a biblioteca C do Android (**Bionic**) em vez da **glibc** padrão de distribuições Linux desktop. Caso o binário nativo do instalador exija glibc no seu dispositivo ARM/Android, execute-o dentro de uma distribuição Debian/Ubuntu configurada via **`proot-distro`** (Seção 2.9).
+
+Instala o Antigravity CLI via HTTPS seguro:
+
 ```bash
-# Instala o Antigravity CLI
-curl -fsSL https://antigravity.google/cli/install.sh | bash
+curl --proto '=https' --tlsv1.2 -fsSL https://antigravity.google/cli/install.sh | bash
+```
 
-# Garante a inclusão dos diretórios locais no PATH
+Garante a inclusão dos diretórios locais no `PATH`:
+
+```bash
 echo 'export PATH="$HOME/.local/bin:$PREFIX/bin:$PATH"' >> ~/.zshrc
+```
 
-# Aplica as alterações
+Recarrega as configurações do Zsh:
+
+```bash
 source ~/.zshrc
+```
 
-# Verificação da ferramenta
+Verifica a instalação da ferramenta:
+
+```bash
 agy --version
 ```
 
@@ -282,29 +388,41 @@ Como o VS Code tradicional é um aplicativo desktop (Electron), a forma mais est
 
 ### Opção 1: Instalação via TUR (Termux User Repository) — Recomendado
 
-```bash
-# Ativa o repositório TUR
-pkg install tur-repo -y
+Ativa o repositório TUR:
 
-# Instala o code-server compilado nativamente para Termux
+```bash
+pkg install tur-repo -y
+```
+
+Instala o `code-server` compilado nativamente para Termux:
+
+```bash
 pkg install code-server -y
 ```
 
 ### Opção 2: Instalação via npm
 
-```bash
-# Instala dependências de compilação
-pkg install python make clang nodejs-lts -y
+Instala dependências de compilação nativas:
 
-# Instala o code-server globalmente
-npm install -g code-server --unsafe-perm
+```bash
+pkg install python make clang nodejs-lts -y
+```
+
+Instala o `code-server` globalmente (sem flag `--unsafe-perm`, removida nas versões modernas do npm):
+
+```bash
+npm install -g code-server
 ```
 
 ### Executar e acessar o VS Code
 
+> [!WARNING]
+> **Segurança ao executar o `code-server`:** Evite usar `--auth none` se o seu dispositivo estiver conectado em redes compartilhadas ou se alterar `--bind-addr` para `0.0.0.0`. Para acesso apenas local, mantenha sempre `127.0.0.1:8080` ou utilize a senha padrão gerada em `~/.config/code-server/config.yaml`.
+
+Inicia o `code-server` restrito ao endereço local (`127.0.0.1:8080`) com a autenticação padrão habilitada:
+
 ```bash
-# Inicia o code-server sem autenticação para uso local no celular
-code-server --auth none --bind-addr 127.0.0.1:8080
+code-server --bind-addr 127.0.0.1:8080
 ```
 
 Abra o navegador do Android (Chrome, Firefox, Brave) e acesse:
@@ -318,24 +436,45 @@ http://localhost:8080
 
 ### Criar e configurar chave SSH no dispositivo
 
+Cria o diretório `~/.ssh` caso ainda não exista:
+
 ```bash
-# Cria o diretório .ssh com as permissões corretas
 mkdir -p ~/.ssh
+```
+
+Aplica a permissão restrita obrigatória na pasta `.ssh`:
+
+```bash
 chmod 700 ~/.ssh
+```
 
-# Remove chaves antigas se necessário
-rm -f ~/.ssh/id_ed25519 ~/.ssh/id_ed25519.pub
+Lista chaves já existentes para não sobrescrever uma chave em uso:
 
-# Gera uma nova chave Ed25519 (substitua pelo seu e-mail do GitHub)
+```bash
+ls -la ~/.ssh
+```
+
+Gera uma nova chave Ed25519 (substitua pelo seu e-mail do GitHub):
+
+```bash
 ssh-keygen -t ed25519 -C "SEU_EMAIL_REAL"
+```
 
-# Inicia o SSH Agent
+Inicia o SSH Agent:
+
+```bash
 eval "$(ssh-agent -s)"
+```
 
-# Adiciona a chave ao agente
+Adiciona a chave privada ao agente:
+
+```bash
 ssh-add ~/.ssh/id_ed25519
+```
 
-# Exibe a chave pública para copiar
+Exibe a chave pública para copiar no GitHub:
+
+```bash
 cat ~/.ssh/id_ed25519.pub
 ```
 
@@ -360,71 +499,159 @@ but GitHub does not provide shell access.
 
 ### Configurar identidade do Git:
 
+Define o nome global do autor de commits:
+
 ```bash
 git config --global user.name "SEU NOME"
-git config --global user.email "SEU_EMAIL_REAL"
-git config --global init.defaultBranch main
+```
 
-# Verifica a configuração
+Define o e-mail global do Git:
+
+```bash
+git config --global user.email "SEU_EMAIL_REAL"
+```
+
+Define `main` como branch padrão ao iniciar novos repositórios:
+
+```bash
+git config --global init.defaultBranch main
+```
+
+Verifica a configuração aplicada:
+
+```bash
 git config --global --list
 ```
 
 ### Fluxo de trabalho com repositórios:
 
+Clona um projeto via SSH:
+
 ```bash
-# Clone um projeto via SSH
 git clone git@github.com:USUARIO/REPOSITORIO.git
+```
 
-# Acesso ao diretório
+Acessa o diretório clonado:
+
+```bash
 cd REPOSITORIO
+```
 
-# Status, add, commit e push
+Verifica os arquivos modificados:
+
+```bash
 git status
+```
+
+Adiciona as alterações ao stage:
+
+```bash
 git add .
+```
+
+Registra o commit local:
+
+```bash
 git commit -m "feat: implementa nova funcionalidade via Termux"
+```
+
+Envia os commits para o repositório remoto:
+
+```bash
 git push
 ```
 
 ## 2.7 🐍 Python & Ambientes Virtuais
 
+Instala Python 3 e pip:
+
 ```bash
-# Instala Python 3, pip e ferramentas de compilação de wheels
 pkg install python python-pip -y
+```
 
-# Instala suporte para compilação de pacotes científicos/C
+Instala bibliotecas C necessárias para compilação de wheels científicos:
+
+```bash
 pkg install libxml2 libxslt libffi -y
+```
 
-# Verifica versões
+Verifica a versão do Python:
+
+```bash
 python --version
+```
+
+Verifica a versão do pip:
+
+```bash
 pip --version
+```
 
-# Cria um ambiente virtual isolado
+Cria um ambiente virtual isolado:
+
+```bash
 python -m venv ~/meu-env
+```
 
-# Ativa o ambiente virtual
+Ativa o ambiente virtual:
+
+```bash
 source ~/meu-env/bin/activate
+```
 
-# Desativa o ambiente
+Desativa o ambiente virtual:
+
+```bash
 deactivate
 ```
 
 ## 2.8 ☕ Java / OpenJDK & Outras Linguagens
 
+Instala o OpenJDK 21 LTS no Termux (ou `openjdk-17` caso prefira):
+
 ```bash
-# Instala o OpenJDK 21 LTS no Termux (ou openjdk-17 caso prefira)
 pkg install openjdk-21 -y
+```
 
-# Verifica as versões do Java
+Verifica a versão do Java:
+
+```bash
 java -version
+```
+
+Verifica a versão do compilador `javac`:
+
+```bash
 javac -version
+```
 
-# Rust
+Instala o compilador Rust e Cargo:
+
+```bash
 pkg install rust -y
-rustc --version
-cargo --version
+```
 
-# Golang
+Verifica a versão do compilador Rust:
+
+```bash
+rustc --version
+```
+
+Verifica a versão do Cargo:
+
+```bash
+cargo --version
+```
+
+Instala o compilador Go:
+
+```bash
 pkg install golang -y
+```
+
+Verifica a versão do Go:
+
+```bash
 go version
 ```
 
@@ -432,17 +659,27 @@ go version
 
 O `proot-distro` é uma ferramenta oficial que permite executar sistemas operacionais Linux completos (como Debian, Ubuntu, Arch Linux, Alpine, Fedora) isolados dentro do Termux sem necessidade de desbloqueio de bootloader ou root.
 
+Instala o `proot-distro`:
+
 ```bash
-# Instala o proot-distro
 pkg install proot-distro -y
+```
 
-# Lista as distribuições disponíveis para instalação
+Lista as distribuições disponíveis para instalação:
+
+```bash
 proot-distro list
+```
 
-# Instala o Debian (ou ubuntu, archlinux, etc.)
+Instala o Debian (ou substitua por `ubuntu`, `archlinux`, etc.):
+
+```bash
 proot-distro install debian
+```
 
-# Entra na distribuição instalada
+Entra na distribuição instalada:
+
+```bash
 proot-distro login debian
 ```
 
@@ -453,36 +690,62 @@ Dentro da distribuição PRoot, você tem um ambiente Linux com padrão FHS (`/u
 O pacote `termux-api` permite controlar o hardware do smartphone por meio de scripts e comandos no terminal (requer a instalação do app companheiro **Termux:API** via F-Droid).
 
 ```bash
-# Instala as ferramentas de linha de comando da API
 pkg install termux-api -y
 ```
 
 ### Exemplos práticos de uso da API:
 
+Mostra o status detalhado da bateria (formato JSON):
+
 ```bash
-# Mostra o status detalhado da bateria (formato JSON)
 termux-battery-status
+```
 
-# Lê o conteúdo da área de transferência do Android
+Lê o conteúdo da área de transferência do Android:
+
+```bash
 termux-clipboard-get
+```
 
-# Copia um texto para a área de transferência
+Copia um texto para a área de transferência:
+
+```bash
 termux-clipboard-set "Texto copiado direto do terminal!"
+```
 
-# Emite uma notificação nativa no Android
+Emite uma notificação nativa no Android:
+
+```bash
 termux-notification --title "Termux Alerta" --content "Script finalizado com sucesso!"
+```
 
-# Exibe uma mensagem flutuante (Toast)
+Exibe uma mensagem flutuante (Toast):
+
+```bash
 termux-toast "Compilação concluída!"
+```
 
-# Vibra o smartphone por 500 milissegundos
+Vibra o smartphone por 500 milissegundos:
+
+```bash
 termux-vibrate -d 500
+```
 
-# Liga/desliga a lanterna do celular
+Liga a lanterna do celular:
+
+```bash
 termux-torch on
-termux-torch off
+```
 
-# Informações da conexão Wi-Fi atual
+Desliga a lanterna do celular:
+
+```bash
+termux-torch off
+```
+
+Informações da conexão Wi-Fi atual:
+
+```bash
 termux-wifi-connectioninfo
 ```
 
@@ -535,7 +798,7 @@ git --version
 Instala o Oh My Zsh sem intervenção interativa imediata:
 
 ```bash
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
+sh -c "$(curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
 ```
 
 Abre o arquivo de configuração para edição:
@@ -557,13 +820,13 @@ source ~/.zshrc
 Destaque de sintaxe (`zsh-syntax-highlighting`):
 
 ```bash
-git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
+git clone https://github.com/zsh-users/zsh-syntax-highlighting.git "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting"
 ```
 
 Sugestões automáticas baseadas no histórico (`zsh-autosuggestions`):
 
 ```bash
-git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
+git clone https://github.com/zsh-users/zsh-autosuggestions "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-autosuggestions"
 ```
 
 ## 3.5 Instalar Zinit
@@ -661,13 +924,13 @@ cd ~/.termux
 Instala ferramentas de download e descompactação:
 
 ```bash
-pkg install wget unzip -y
+pkg install curl unzip -y
 ```
 
-Baixa a release mais recente da JetBrains Mono Nerd Font:
+Baixa a release mais recente da JetBrains Mono Nerd Font via HTTPS seguro:
 
 ```bash
-wget -q "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip" -O jb.zip
+curl --proto '=https' --tlsv1.2 -fLo jb.zip "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip"
 ```
 
 Extrai exclusivamente o arquivo regular da fonte:
@@ -791,6 +1054,7 @@ $directory\
 $git_branch\
 $git_status\
 [](fg:#0F2F73 bg:#081D4A)\
+$nodejs\
 $rust\
 $golang\
 $php\
@@ -857,15 +1121,26 @@ Como o Termux opera sobre o kernel do Android, não há inicializador GRUB a ser
 
 Crie uma barra de botões virtuais acima do teclado touch para agilizar a navegação com teclas essenciais (`ESC`, `TAB`, `CTRL`, `ALT`, aspas, barras e setas):
 
+Garante a existência do diretório `~/.termux`:
+
 ```bash
 mkdir -p ~/.termux
+```
+
+Abre o arquivo de propriedades para edição:
+
+```bash
 nano ~/.termux/termux.properties
 ```
 
-Cole a seguinte configuração:
+Cole a seguinte configuração (arquivo também disponível em `dotfiles/termux.properties` neste repositório):
 
 ```properties
-# Configuração de Teclas Extras Virtuais do Termux
+# Configuração de Teclas Extras Virtuais e Preferências do Termux
+bell-character = ignore
+fullscreen = false
+use-black-ui = true
+
 extra-keys = [ \
   ['ESC', 'TAB', 'CTRL', 'ALT', {key: '-', popup: '_'}, {key: '/', popup: '\\'}, 'HOME', 'UP', 'END'], \
   ['QUOTE', 'APOSTROPHE', 'TILDE', 'PIPE', {key: '(', popup: ')'}, {key: '[', popup: ']'}, 'LEFT', 'DOWN', 'RIGHT'] \
@@ -897,15 +1172,18 @@ Digite e confirme uma senha segura.
 
 ### 3. Verificar o usuário e o IP local do celular
 
-```bash
-# Mostra o nome de usuário do Termux
-whoami
+Mostra o nome de usuário do Termux:
 
-# Mostra o endereço IP do smartphone na rede Wi-Fi local
-ifconfig wlan0 | grep "inet "
-# Ou através do termux-api:
-# termux-wifi-connectioninfo
+```bash
+whoami
 ```
+
+Mostra o endereço IP local do smartphone (ou utilize `termux-wifi-connectioninfo` com a API):
+
+```bash
+ip -4 addr show wlan0
+```
+
 > O IP será algo no formato `192.168.1.X` ou `192.168.0.X`.
 
 ### 4. Iniciar o servidor SSH
@@ -940,9 +1218,12 @@ ssh-copy-id -p 8022 SEU_USUARIO@IP_DO_CELULAR
 ```
 
 > 🔒 **Segurança das Chaves no Termux:**
-> Certifique-se de que as permissões do diretório e do arquivo de chaves autorizadas estejam restritas:
+> Certifique-se de que as permissões do diretório `.ssh` estejam restritas a você:
 > ```bash
 > chmod 700 ~/.ssh
+> ```
+> E restrinja também o arquivo `authorized_keys`:
+> ```bash
 > chmod 600 ~/.ssh/authorized_keys
 > ```
 
@@ -952,11 +1233,15 @@ Por padrão, o Android suspende processos de aplicativos em segundo plano para e
 
 ### 1. Prevenir suspensão via terminal (Wake-lock)
 
-```bash
-# Impede o Android de suspender o Termux enquanto a tela estiver desligada
-termux-wake-lock
+Impede o Android de suspender o Termux enquanto a tela estiver desligada:
 
-# Libera o bloqueio quando terminar
+```bash
+termux-wake-lock
+```
+
+Libera o bloqueio quando terminar:
+
+```bash
 termux-wake-unlock
 ```
 
@@ -968,9 +1253,15 @@ A partir do Android 12, o sistema operacional introduziu um monitor que encerra 
 
 Para desativar essa limitação via computador com **ADB (Android Debug Bridge)** conectado via USB com depuração ativada:
 
+Desabilita a sincronização de device_config nos testes (executar no terminal do PC):
+
 ```bash
-# Executar no terminal do PC (Linux, macOS ou Windows):
 adb shell "/system/bin/device_config set_sync_disabled_for_tests persistent"
+```
+
+Amplia o limite máximo de processos filhos do Activity Manager (executar no terminal do PC):
+
+```bash
 adb shell "/system/bin/device_config put activity_manager max_phantom_processes 2147483647"
 ```
 
@@ -980,18 +1271,25 @@ adb shell "/system/bin/device_config put activity_manager max_phantom_processes 
 
 Com o aplicativo **Termux:Boot** (F-Droid), é possível iniciar servidores automaticamente ao ligar o celular:
 
-```bash
-# Cria o diretório de inicialização do Termux:Boot
-mkdir -p ~/.termux/boot
+Cria o diretório de inicialização do Termux:Boot:
 
-# Cria um script de inicialização
+```bash
+mkdir -p ~/.termux/boot
+```
+
+Cria o script de inicialização automática:
+
+```bash
 cat << 'EOF' > ~/.termux/boot/start-services.sh
 #!/data/data/com.termux/files/usr/bin/sh
 termux-wake-lock
 sshd
 EOF
+```
 
-# Concede permissão de execução
+Concede permissão de execução ao script criado:
+
+```bash
 chmod +x ~/.termux/boot/start-services.sh
 ```
 

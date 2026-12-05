@@ -59,9 +59,9 @@ fi
 # ------------------------------------------------------------------------------
 export EDITOR="nano"
 
-# Inclui binários locais do usuário, Cargo (Rust), Go e Termux no PATH (apenas se existirem)
+# Inclui binários locais do usuário, Cargo (Rust), Go e Termux no PATH (em ordem de prioridade)
 typeset -U path # Garante que entradas duplicadas não sejam inseridas no PATH
-for dir in "$HOME/.local/bin" "$HOME/bin" "$HOME/.cargo/bin" "/usr/local/go/bin"; do
+for dir in /usr/local/go/bin "$HOME/.cargo/bin" "$HOME/bin" "$HOME/.local/bin"; do
     [[ -d "$dir" ]] && path=("$dir" $path)
 done
 
