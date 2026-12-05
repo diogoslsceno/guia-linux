@@ -68,6 +68,7 @@
 | `history` | Mostra o histórico de comandos digitados. |
 | `man comando` | Mostra o manual de um comando. Ex.: `man ls`. |
 | `source ~/.zshrc` | Recarrega as configurações do ZSH. |
+| `exec zsh` | Reinicia a sessão do ZSH do zero (ideal após alterar plugins/`PATH`). |
 
 ## 1.7 📦 Gerenciamento de pacotes com APT
 
@@ -207,6 +208,12 @@ Monitor clássico de processos no terminal:
 
 ```bash
 sudo apt install -y htop
+```
+
+Buscador interativo *fuzzy* no terminal (necessário para ativar o plugin `fzf-tab` no ZSH):
+
+```bash
+sudo apt install -y fzf
 ```
 
 Gerenciador gráfico de partições e discos:
@@ -1420,6 +1427,12 @@ Salve no Nano (`Ctrl + O` → `Enter` → `Ctrl + X`) e recarregue:
 
 ```bash
 source ~/.zshrc
+```
+
+Ou reinicie a sessão do ZSH do zero (recomendado após alterar plugins, `PATH` ou ao migrar do Bash):
+
+```bash
+exec zsh
 ```
 
 ## 3.8 🔤 Nerd Font — opcional

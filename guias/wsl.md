@@ -253,3 +253,9 @@ Ativa o Starship no `~/.zshrc`:
 ```bash
 echo 'eval "$(starship init zsh)"' >> ~/.zshrc
 ```
+
+Reinicia a sessão do ZSH do zero para aplicar as alterações:
+
+```bash
+exec zsh
+```

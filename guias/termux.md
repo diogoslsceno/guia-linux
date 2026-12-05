@@ -122,6 +122,12 @@ Recarrega as configurações do ZSH:
 source ~/.zshrc
 ```
 
+Reinicia a sessão do ZSH do zero (ideal após alterar plugins ou `PATH`):
+
+```bash
+exec zsh
+```
+
 Recarrega configurações visuais e propriedades do Termux:
 
 ```bash
@@ -296,6 +302,12 @@ Monitor interativo moderno de recursos via terminal (substituto recomendado para
 
 ```bash
 pkg install btop -y
+```
+
+Buscador interativo *fuzzy* no terminal (necessário para ativar o plugin `fzf-tab` no ZSH):
+
+```bash
+pkg install fzf -y
 ```
 
 Multiplexador de terminal (essencial para dividir tela e manter sessões ativas):
@@ -921,6 +933,12 @@ Recarregue as configurações:
 
 ```bash
 source ~/.zshrc
+```
+
+Ou reinicie a sessão do ZSH do zero (recomendado após alterar plugins ou ao migrar do Bash):
+
+```bash
+exec zsh
 ```
 
 ## 3.8 🔤 Nerd Font e Estética no Termux

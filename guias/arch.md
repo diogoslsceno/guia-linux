@@ -68,6 +68,7 @@
 | `history` | Mostra o histórico de comandos digitados. |
 | `man comando` | Mostra o manual de um comando. Ex.: `man ls`. |
 | `source ~/.zshrc` | Recarrega as configurações do ZSH. |
+| `exec zsh` | Reinicia a sessão do ZSH do zero (ideal após alterar plugins/`PATH`). |
 
 ## 1.7 📦 Gerenciamento de pacotes com Pacman & AUR (Yay)
 
@@ -303,6 +304,12 @@ Monitor interativo moderno de recursos via terminal (substituto recomendado para
 
 ```bash
 sudo pacman -S --needed btop
+```
+
+Buscador interativo *fuzzy* no terminal (necessário para ativar o plugin `fzf-tab` no ZSH):
+
+```bash
+sudo pacman -S --needed fzf
 ```
 
 Gerenciador de partições:
@@ -964,6 +971,12 @@ Recarrega as configurações:
 
 ```bash
 source ~/.zshrc
+```
+
+Ou reinicie a sessão do ZSH do zero (recomendado após alterar plugins, `PATH` ou ao migrar do Bash):
+
+```bash
+exec zsh
 ```
 
 ## 3.8 🔤 Nerd Font (JetBrains Mono)

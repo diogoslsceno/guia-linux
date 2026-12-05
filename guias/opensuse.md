@@ -64,6 +64,7 @@
 | `exit` | Encerra a sessão do terminal. |
 | `history` | Mostra histórico de comandos. |
 | `source ~/.zshrc` | Recarrega as configurações do ZSH. |
+| `exec zsh` | Reinicia a sessão do ZSH do zero (ideal após alterar plugins/`PATH`). |
 
 ## 1.7 📦 Gerenciamento de pacotes com Zypper
 
@@ -148,6 +149,7 @@ sudo zypper install -y \
     fastfetch \
     htop \
     btop \
+    fzf \
     gparted
 ```
 
@@ -398,6 +400,12 @@ curl --proto '=https' --tlsv1.2 -fsSL https://starship.rs/install.sh | sh -s -- 
 ```
 
 > Os dotfiles completos estão em `dotfiles/.zshrc` e `dotfiles/starship.toml` na raiz deste repositório.
+
+Reinicia a sessão do ZSH do zero para ativar todos os plugins (como `fzf-tab`) e configurações:
+
+```bash
+exec zsh
+```
 
 ## 3.3 Nerd Fonts (JetBrains Mono)
 
