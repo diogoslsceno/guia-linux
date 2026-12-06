@@ -43,15 +43,16 @@ if [[ -f "${ZINIT_HOME}/zinit.zsh" ]]; then
     (( ${+_comps} )) && _comps[zinit]=_zinit
 
     zinit wait lucid light-mode for \
-        zdharma-continuum/fast-syntax-highlighting \
-        zsh-users/zsh-autosuggestions \
-        zsh-users/zsh-completions \
-        zsh-users/zsh-history-substring-search \
-        hlissner/zsh-autopair \
-        agkozak/zsh-z
-
-    # Carrega fzf-tab automaticamente apenas se o binário fzf estiver instalado
-    (( $+commands[fzf] )) && zinit wait lucid light-mode for Aloxaf/fzf-tab
+        blockf atload"ZINIT[COMPINIT_OPTS]=-C; zicompinit; zicdreplay" \
+            zsh-users/zsh-completions \
+        if'(( $+commands[fzf] ))' \
+            Aloxaf/fzf-tab \
+            zdharma-continuum/fast-syntax-highlighting \
+            zsh-users/zsh-history-substring-search \
+            hlissner/zsh-autopair \
+            agkozak/zsh-z \
+        atload"!_zsh_autosuggest_start" \
+            zsh-users/zsh-autosuggestions
 fi
 
 # ------------------------------------------------------------------------------
