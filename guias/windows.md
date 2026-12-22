@@ -500,7 +500,7 @@ winget install --id DEVCOM.JetBrainsMonoNerdFont -e
 1. Abra o **Windows Terminal**.
 2. Pressione `Ctrl + ,` para abrir as **Configurações**.
 3. No menu lateral, acesse **Perfis** → **Padrões** → **Aparência**.
-4. No campo **Tipo de Letra** (Font face), selecione `JetBrainsMono Nerd Font`.
+4. No campo **Tipo de Letra** (Font face), selecione **`JetBrainsMono Nerd Font`** *(evite a `JetBrains Mono` padrão sem ícones Nerd Font, que quebra os símbolos do Starship)*.
 5. Clique em **Salvar**.
 
 ---

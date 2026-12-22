@@ -233,7 +233,7 @@ qbittorrent-nox
 # 4. 🐚 ZSH, Starship e Windows Terminal
 
 1. **Instale a fonte JetBrains Mono Nerd Font no Windows** para que os glifos apareçam corretamente no **Windows Terminal**.
-2. No Windows Terminal, acesse **Configurações → Perfis → Sua Distro → Aparência → Tipo de Letra** e selecione `JetBrainsMono Nerd Font`.
+2. No Windows Terminal, acesse **Configurações → Perfis → Sua Distro → Aparência → Tipo de Letra** e selecione **`JetBrainsMono Nerd Font`** *(evite selecionar a `JetBrains Mono` comum sem ícones Nerd Font, pois os símbolos do Starship ficarão quebrados)*.
 3. Configure ZSH e Starship normalmente no WSL:
 
 Instala o Oh My Zsh:

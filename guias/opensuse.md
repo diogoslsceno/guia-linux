@@ -399,7 +399,7 @@ Instala o Starship Prompt:
 curl --proto '=https' --tlsv1.2 -fsSL https://starship.rs/install.sh | sh -s -- -y
 ```
 
-> Os dotfiles completos estão em `dotfiles/.zshrc` e `dotfiles/starship.toml` na raiz deste repositório.
+> Os dotfiles completos estão em `dotfiles/.zshrc` (incluindo *lazy-loading* para NVM, Conda e SDKMAN) e `dotfiles/starship.toml` na raiz deste repositório. Se instalar o Anaconda, basta rodar `~/anaconda3/bin/conda config --set auto_activate false` — não é necessário executar `conda init zsh`.
 
 Reinicia a sessão do ZSH do zero para ativar todos os plugins (como `fzf-tab`) e configurações:
 
@@ -443,6 +443,14 @@ Atualiza o cache de fontes:
 
 ```bash
 fc-cache -fv
+```
+
+Nas configurações do emulador de terminal, selecione **`JetBrainsMono Nerd Font`** — evite a `JetBrains Mono` padrão sem ícones Nerd Font, pois símbolos do Starship podem sumir ou ficar quebrados.
+
+Se estiver usando **Ptyxis** (GNOME), você pode aplicar a fonte direto pelo terminal:
+
+```bash
+gsettings set org.gnome.Ptyxis font-name 'JetBrainsMono Nerd Font 10'
 ```
 
 ---

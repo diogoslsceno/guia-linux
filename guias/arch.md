@@ -524,7 +524,9 @@ Executa o instalador interativo:
 bash Anaconda3-latest.sh
 ```
 
-Inicializa o Conda para Zsh:
+> 💡 **Performance com ZSH:** se você usa o [`dotfiles/.zshrc`](../dotfiles/.zshrc) deste repositório (que já traz *lazy-loading* automático para o Conda), **não execute `conda init zsh`** — ele adiciona um hook síncrono que desacelera a abertura do terminal. Use `conda init zsh` apenas se não utilizar o `.zshrc` do repositório.
+
+Inicializa o Conda para Zsh (apenas se não usar o *lazy-loading* do `dotfiles/.zshrc`):
 
 ```bash
 ~/anaconda3/bin/conda init zsh
@@ -536,10 +538,10 @@ Aplica as alterações no terminal atual:
 source ~/.zshrc
 ```
 
-Desativa a inicialização automática do ambiente `base`:
+Desativa a inicialização automática do ambiente `base` (no Conda 26.5+, `auto_activate` substitui o alias legado `auto_activate_base`):
 
 ```bash
-conda config --set auto_activate_base false
+~/anaconda3/bin/conda config --set auto_activate false
 ```
 
 Desativa o ambiente `base` da sessão atual:
@@ -957,9 +959,41 @@ fi
 
 (( $+commands[starship] )) && eval "$(starship init zsh)"
 
-### PATH Limpo & Lazy-Loading (SDKMAN)
+### PATH Limpo & Lazy-Loading (NVM, Conda e SDKMAN)
 
 typeset -U path PATH
+export NVM_DIR="$HOME/.nvm"
+if [[ -s "$NVM_DIR/nvm.sh" ]]; then
+    nvm() {
+        unset -f nvm
+        source "$NVM_DIR/nvm.sh"
+        [[ -s "$NVM_DIR/bash_completion" ]] && source "$NVM_DIR/bash_completion"
+        nvm "$@"
+    }
+fi
+
+for _conda_prefix in "$HOME/anaconda3" "$HOME/miniconda3" "$HOME/miniforge3"; do
+    if [[ -x "$_conda_prefix/bin/conda" ]]; then
+        export _CONDA_BIN="$_conda_prefix/bin/conda"
+        export _CONDA_SH="$_conda_prefix/etc/profile.d/conda.sh"
+        conda() {
+            unset -f conda
+            if [[ -n "${_CONDA_BIN:-}" ]]; then
+                local __conda_setup
+                __conda_setup="$("$_CONDA_BIN" 'shell.zsh' 'hook' 2>/dev/null)"
+                if [[ $? -eq 0 ]]; then
+                    eval "$__conda_setup"
+                elif [[ -f "${_CONDA_SH:-}" ]]; then
+                    source "$_CONDA_SH"
+                fi
+            fi
+            conda "$@"
+        }
+        break
+    fi
+done
+unset _conda_prefix
+
 export SDKMAN_DIR="$HOME/.sdkman"
 if [[ -s "$SDKMAN_DIR/bin/sdkman-init.sh" ]]; then
     sdk() {
@@ -1030,7 +1064,13 @@ Atualiza o cache de fontes:
 fc-cache -fv
 ```
 
-Após instalar, configure o seu emulador de terminal para usar a fonte `JetBrainsMono Nerd Font`.
+Após instalar, configure o seu emulador de terminal para usar **`JetBrainsMono Nerd Font`** — evite selecionar a `JetBrains Mono` padrão, pois ela não possui os ícones Nerd Font e quebra símbolos do Starship.
+
+Para aplicar direto via linha de comando no **Ptyxis** (GNOME):
+
+```bash
+gsettings set org.gnome.Ptyxis font-name 'JetBrainsMono Nerd Font 10'
+```
 
 ## 3.9 ⭐ Configurar o Starship
 
