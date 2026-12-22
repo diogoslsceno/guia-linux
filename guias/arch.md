@@ -1358,6 +1358,12 @@ ls -lah /usr/share/grub/themes
 sudo ./install.sh -t vimix -i color -s 1080p
 ```
 
+> ⚠️ **Raiz `/` criptografada (LUKS/LVM) com `/boot` separado:** o GRUB não lê `/usr/share/grub/themes` antes de descriptografar `/`. Use a flag `-b` para instalar diretamente em `/boot/grub/themes/vimix`:
+
+```bash
+sudo ./install.sh -b -t vimix -i color -s 1080p
+```
+
 ### 12. Confirmar a configuração criada pelo tema
 
 ```bash
@@ -1365,38 +1371,70 @@ grep -E '^(GRUB_DEFAULT|GRUB_TIMEOUT_STYLE|GRUB_TIMEOUT|GRUB_THEME|GRUB_GFXMODE|
 ```
 
 ### 13. Verificar os arquivos do Tema Vimix
+> Caso tenha usado `-b`, verifique `/boot/grub/themes/vimix`.
 
 ```bash
 ls -lah /usr/share/grub/themes/vimix
 ```
 
-### 14. Criar backup específico do `10_linux`
-> Esse arquivo será modificado para remover submenus, kernels adicionais e Recovery Mode.
+### 14. Limpar entradas e ajustar tempo de boot via `/etc/default/grub` (recomendado)
+> 💡 **Método seguro (dispensa editar `/etc/grub.d/10_linux`):** as diretivas nativas em `/etc/default/grub` removem submenus, recovery e Memtest86+, habilitam a detecção do Windows em dual boot e não são sobrescritas por atualizações do GRUB.
+
+```bash
+sudo vim /etc/default/grub
+```
+
+Adicionar/manter as linhas:
+```env
+GRUB_DEFAULT=0
+GRUB_TIMEOUT_STYLE=menu
+GRUB_TIMEOUT=30
+GRUB_DISABLE_OS_PROBER=false
+GRUB_DISABLE_SUBMENU=y
+GRUB_DISABLE_RECOVERY="true"
+GRUB_DISABLE_MEMTEST=true
+```
+
+### 15. Desabilitar "UEFI Firmware Settings" (opcional)
+
+```bash
+sudo chmod -x /etc/grub.d/30_uefi-firmware
+```
+
+Confirmar permissões (`-rw-r--r--`):
+
+```bash
+ls -l /etc/grub.d/30_uefi-firmware
+```
+
+### 16. Alternativa avançada: editar `/etc/grub.d/10_linux` (opcional)
+> Use apenas se não utilizar `GRUB_DISABLE_SUBMENU=y` acima.
+
+Criar backup específico do `10_linux`:
 
 ```bash
 sudo cp -a /etc/grub.d/10_linux /etc/grub.d/10_linux.vimix-backup
 ```
 
-### 15. Impedir que o backup seja executado pelo GRUB
+Impedir que o backup seja executado pelo GRUB:
 
 ```bash
 sudo chmod -x /etc/grub.d/10_linux.vimix-backup
 ```
 
-### 16. Confirmar as permissões dos scripts
+Confirmar permissões dos scripts:
 
 ```bash
 ls -l /etc/grub.d/10_linux*
 ```
 
-### 17. Editar o `10_linux`
+Editar `/etc/grub.d/10_linux`:
 
 ```bash
 sudo vim /etc/grub.d/10_linux
 ```
 
-### 18. Alteração no final do `/etc/grub.d/10_linux`
-O bloco original do arquivo `/etc/grub.d/10_linux` que criava o submenu e Recovery Mode foi substituído por:
+Substituir o bloco final que criava o submenu e Recovery Mode por:
 
 ```sh
 if [ "x$is_top_level" = xtrue ]; then
@@ -1410,100 +1448,75 @@ done
 echo "$title_correction_code"
 ```
 
-### 19. Confirmar o final do `10_linux`
+Confirmar o final do `10_linux`:
 
 ```bash
 tail -n 30 /etc/grub.d/10_linux
 ```
 
-### 20. Remover Memtest86+ do menu
+### 17. Verificar os parâmetros finais do GRUB
 
 ```bash
-sudo vim /etc/default/grub
+grep -E '^(GRUB_DEFAULT|GRUB_TIMEOUT_STYLE|GRUB_TIMEOUT|GRUB_DISABLE_OS_PROBER|GRUB_DISABLE_SUBMENU|GRUB_DISABLE_RECOVERY|GRUB_DISABLE_MEMTEST|GRUB_THEME|GRUB_GFXMODE|GRUB_CMDLINE_LINUX_DEFAULT|GRUB_CMDLINE_LINUX)=' /etc/default/grub
 ```
 
-Adicionar/manter a linha:
-```env
-GRUB_DISABLE_MEMTEST=true
-```
+### 18. Verificar e limpar kernels antigos (Pacman)
 
-### 21. Desabilitar "UEFI Firmware Settings"
-
-```bash
-sudo chmod -x /etc/grub.d/30_uefi-firmware
-```
-
-### 22. Confirmar permissões do UEFI Firmware Settings
-
-```bash
-ls -l /etc/grub.d/30_uefi-firmware
-```
-
-### 23. Verificar os parâmetros finais do GRUB
-
-```bash
-grep -E '^(GRUB_DEFAULT|GRUB_TIMEOUT_STYLE|GRUB_TIMEOUT|GRUB_DISABLE_MEMTEST|GRUB_THEME|GRUB_GFXMODE|GRUB_CMDLINE_LINUX_DEFAULT|GRUB_CMDLINE_LINUX)=' /etc/default/grub
-```
-
-### 24. Verificar o kernel atual
+Verificar o kernel atual:
 
 ```bash
 uname -r
 ```
 
-### 25. Verificar os kernels instalados (Pacman)
+Verificar os kernels instalados:
 
 ```bash
 pacman -Q | grep -E 'linux'
 ```
 
-### 26. Remover kernels antigos ou não utilizados (Pacman)
+Remover kernels antigos ou não utilizados:
 
 ```bash
 sudo pacman -Rns linux-lts # (exemplo, se aplicável)
 ```
 
-### 27. Limpar pacotes órfãos desnecessários
+Limpar pacotes órfãos desnecessários:
 
 ```bash
 pacman -Qtdq | sudo pacman -Rns --noconfirm -
 ```
 
-### 28. Confirmar imagens no `/boot`
+Confirmar imagens no `/boot`:
 
 ```bash
 ls -lah /boot | grep -E 'vmlinuz|initramfs'
 ```
 
-### 29. Gerar a configuração final do GRUB (Arch)
+### 19. Gerar a configuração final e validar entradas (Arch)
 
 ```bash
 sudo grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
-### 30. Verificar as entradas do menu
+Verificar as entradas do menu:
 
 ```bash
 sudo grep -E "^(menuentry|submenu)" /boot/grub/grub.cfg
 ```
 
-### 31. Confirmar remoção de submenus e recovery
+Confirmar remoção de submenus e fallback:
 
 ```bash
 sudo grep -F "fallback" /boot/grub/grub.cfg
 ```
 
-### 32. Confirmar ativação do Tema Vimix
+Confirmar ativação do Tema Vimix (`/usr/share/grub/themes/vimix` ou `/boot/grub/themes/vimix`):
 
 ```bash
-grep -F 'GRUB_THEME="/usr/share/grub/themes/vimix/theme.txt"' /etc/default/grub
+grep -E '^GRUB_THEME=' /etc/default/grub
 ```
 
-### 33. Resultado Final Esperado
-
-O menu do GRUB apresentará layout limpo com o tema Vimix e entradas essenciais do sistema.
-
-### 34. Reiniciar o sistema
+### 20. Reiniciar o sistema
 > ⚠️ **Executar somente depois de todas as verificações acima.**
 
 ```bash

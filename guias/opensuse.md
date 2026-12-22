@@ -459,6 +459,10 @@ gsettings set org.gnome.Ptyxis font-name 'JetBrainsMono Nerd Font 10'
 
 O openSUSE utiliza o GRUB2 integrado com snapshots do **Btrfs** e **Snapper**. Caso deseje personalizar o tema ou as entradas do bootloader:
 
+> 💡 **Dicas para `/etc/default/grub` e LUKS:**
+> - Se a partição `/` for criptografada (LUKS) com `/boot` separado, instale temas (como o `grub2-themes` / Vimix) usando a flag `-b` para gravar em `/boot/grub2/themes/`.
+> - Para ajustar o tempo de escolha e limpar o menu sem editar scripts em `/etc/grub.d/`, use diretivas nativas em `/etc/default/grub` (`GRUB_TIMEOUT_STYLE=menu`, `GRUB_TIMEOUT=30`, `GRUB_DISABLE_OS_PROBER=false`, `GRUB_DISABLE_SUBMENU=y`, `GRUB_DISABLE_RECOVERY="true"`).
+
 Atualiza a configuração do GRUB usando a ferramenta nativa do openSUSE:
 
 ```bash

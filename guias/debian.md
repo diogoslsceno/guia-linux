@@ -1796,10 +1796,16 @@ ls -lah /usr/share/grub/themes
 
 ### 11. Instalar o Tema Vimix
 
-Instala o tema `vimix` com ícones coloridos em resolução `1080p`:
+Instala o tema `vimix` com ícones coloridos em resolução `1080p` (instalação padrão em `/usr/share/grub/themes/vimix`):
 
 ```bash
 sudo ./install.sh -t vimix -i color -s 1080p
+```
+
+> ⚠️ **Raiz `/` criptografada (LUKS/LVM) com `/boot` separado:** o GRUB não consegue ler `/usr/share/grub/themes` antes de descriptografar `/`. Nesse caso, use a flag `-b` para instalar diretamente em `/boot/grub/themes/vimix`:
+
+```bash
+sudo ./install.sh -b -t vimix -i color -s 1080p
 ```
 
 ### 12. Confirmar a configuração aplicada pelo tema
@@ -1812,13 +1818,47 @@ grep -E '^(GRUB_DEFAULT|GRUB_TIMEOUT_STYLE|GRUB_TIMEOUT|GRUB_THEME|GRUB_GFXMODE|
 
 ### 13. Verificar os arquivos do Tema Vimix
 
-Lista os arquivos instalados em `/usr/share/grub/themes/vimix`:
+Lista os arquivos instalados (ou `/boot/grub/themes/vimix` se usou `-b`):
 
 ```bash
 ls -lah /usr/share/grub/themes/vimix
 ```
 
-### 14. Criar backup específico do `10_linux` (opcional)
+### 14. Limpar entradas e ajustar tempo de boot via `/etc/default/grub` (recomendado)
+
+> 💡 **Método seguro (dispensa editar `/etc/grub.d/10_linux`):** usar as diretivas nativas em `/etc/default/grub` mantém o menu apenas com Linux e Windows (em dual boot), sobrevive a atualizações do GRUB e evita erros de sintaxe em scripts do sistema.
+
+Abre `/etc/default/grub` no editor:
+
+```bash
+sudo vim /etc/default/grub
+```
+
+Linhas recomendadas para adicionar/manter em `/etc/default/grub`:
+
+```env
+GRUB_DEFAULT=0
+GRUB_TIMEOUT_STYLE=menu
+GRUB_TIMEOUT=30
+GRUB_DISABLE_OS_PROBER=false
+GRUB_DISABLE_SUBMENU=y
+GRUB_DISABLE_RECOVERY="true"
+GRUB_DISABLE_MEMTEST=true
+```
+
+Remove a permissão de execução de `30_uefi-firmware` (opcional — oculta "UEFI Firmware Settings"; reversível com `chmod +x`):
+
+```bash
+sudo chmod -x /etc/grub.d/30_uefi-firmware
+```
+
+Confirma que `30_uefi-firmware` está sem bit de execução (`-rw-r--r--`):
+
+```bash
+ls -l /etc/grub.d/30_uefi-firmware
+```
+
+### 15. Alternativa avançada: editar `/etc/grub.d/10_linux` (opcional — apenas se não usar `GRUB_DISABLE_SUBMENU=y`)
 
 Cria cópia de segurança do script `10_linux`:
 
@@ -1826,23 +1866,17 @@ Cria cópia de segurança do script `10_linux`:
 sudo cp -a /etc/grub.d/10_linux /etc/grub.d/10_linux.vimix-backup
 ```
 
-### 15. Impedir que o backup seja executado pelo GRUB
-
 Remove a permissão de execução do backup:
 
 ```bash
 sudo chmod -x /etc/grub.d/10_linux.vimix-backup
 ```
 
-### 16. Confirmar as permissões dos scripts
-
 Lista as permissões de `10_linux` e do backup:
 
 ```bash
 ls -l /etc/grub.d/10_linux*
 ```
-
-### 17. Editar o `10_linux` (opcional — remove submenus/recovery)
 
 Abre `/etc/grub.d/10_linux` no editor:
 
@@ -1870,41 +1904,15 @@ Confirma as últimas 30 linhas de `/etc/grub.d/10_linux`:
 tail -n 30 /etc/grub.d/10_linux
 ```
 
-### 18. Desabilitar Memtest86+ e UEFI Firmware Settings (opcional)
-
-Abre `/etc/default/grub` para adicionar `GRUB_DISABLE_MEMTEST=true`:
-
-```bash
-sudo vim /etc/default/grub
-```
-
-Linha a adicionar/manter em `/etc/default/grub`:
-
-```env
-GRUB_DISABLE_MEMTEST=true
-```
-
-Remove a permissão de execução de `30_uefi-firmware`:
-
-```bash
-sudo chmod -x /etc/grub.d/30_uefi-firmware
-```
-
-Confirma que `30_uefi-firmware` está sem bit de execução (`-rw-r--r--`):
-
-```bash
-ls -l /etc/grub.d/30_uefi-firmware
-```
-
-### 19. Verificar os parâmetros finais do GRUB
+### 16. Verificar os parâmetros finais do GRUB
 
 Exibe os parâmetros configurados em `/etc/default/grub`:
 
 ```bash
-grep -E '^(GRUB_DEFAULT|GRUB_TIMEOUT_STYLE|GRUB_TIMEOUT|GRUB_DISABLE_MEMTEST|GRUB_THEME|GRUB_GFXMODE|GRUB_CMDLINE_LINUX_DEFAULT|GRUB_CMDLINE_LINUX)=' /etc/default/grub
+grep -E '^(GRUB_DEFAULT|GRUB_TIMEOUT_STYLE|GRUB_TIMEOUT|GRUB_DISABLE_OS_PROBER|GRUB_DISABLE_SUBMENU|GRUB_DISABLE_RECOVERY|GRUB_DISABLE_MEMTEST|GRUB_THEME|GRUB_GFXMODE|GRUB_CMDLINE_LINUX_DEFAULT|GRUB_CMDLINE_LINUX)=' /etc/default/grub
 ```
 
-### 20. Verificar e limpar kernels antigos com segurança
+### 17. Verificar e limpar kernels antigos com segurança
 
 Exibe a versão do kernel atualmente em execução (NUNCA remova esta versão):
 
@@ -1936,7 +1944,7 @@ Confirma os arquivos de kernel restantes em `/boot`:
 ls -lah /boot | grep -E 'vmlinuz|initrd'
 ```
 
-### 21. Gerar a configuração final e validar entradas
+### 18. Gerar a configuração final e validar entradas
 
 Regenera o arquivo `/boot/grub/grub.cfg`:
 
@@ -1962,10 +1970,10 @@ Confirma presença da entrada do Windows (em dual boot):
 sudo grep -i "Windows Boot Manager" /boot/grub/grub.cfg
 ```
 
-Confirma ativação do Tema Vimix em `/etc/default/grub`:
+Confirma ativação do Tema Vimix em `/etc/default/grub` (`/usr/share/grub/themes/vimix` ou `/boot/grub/themes/vimix`):
 
 ```bash
-grep -F 'GRUB_THEME="/usr/share/grub/themes/vimix/theme.txt"' /etc/default/grub
+grep -E '^GRUB_THEME=' /etc/default/grub
 ```
 
 Reinicia o sistema após validar todas as checagens acima:
